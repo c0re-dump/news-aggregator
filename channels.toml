@@ -44,6 +44,16 @@ name = "Дарик (Darik Plus)"
 handle = "@darikplus"
 id = "UC6wklqaP14zYZ_zbS5QDKmA"
 
+[[channel]]
+name = "NOVA"
+handle = "@novatv.official"
+id = "UCKe2NUqtkmsbnaNG63L7hCQ"
+
+[[channel]]
+name = "Извън Ефир"
+handle = "@izvanefir"
+id = "UCkzoyzMjivuA6t_Zo1Gz1DA"
+
 # BNT uploads its morning show as one 2.5-hour video.
 # `include` keeps only that show; `segment` splits it into timed parts
 # (subtitles via yt-dlp, split by Claude; see src/news_app/segmenter.py).
