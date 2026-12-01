@@ -45,6 +45,17 @@ CATEGORIES: dict[str, tuple[str, str]] = {
     "other": ("Друго", "Anything that fits none of the above."),
 }
 
+# Different spellings of one show -> the name to use. Keys are compared case-insensitively.
+SHOW_ALIASES: dict[str, str] = {
+    "Euronews Primetime": "Euronews PrimeTime",
+    "PrimeTime": "Euronews PrimeTime",
+    "Извън ефир с Мария Цънцарова": "Извън ефир",
+    "Новините обяснени": "Новините на Дарик обяснени",
+    "BTV Новините": "bTV Новините",
+    "BTV Времето": "bTV Времето",
+    "BTV Светът": "bTV Светът",
+}
+
 FORMATS: dict[str, str] = {
     "interview": "Интервю / гост в студио",
     "report": "Репортаж / новина",
@@ -61,6 +72,7 @@ class Channel:
     enabled: bool = True
     include: str = ""       # keep only videos whose title contains this text
     segment: bool = False   # split long full-show videos into timed segments
+    show: str = ""          # every video of this channel belongs to this show (e.g. a morning-show channel)
 
 
 def load_channels() -> list[Channel]:

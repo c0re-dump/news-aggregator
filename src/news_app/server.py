@@ -71,12 +71,16 @@ def meta():
 @app.get("/api/videos")
 def videos(span: str = "day", category: str | None = None, channel: str | None = None,
            topic: str | None = None, q: str | None = None,
-           format: str | None = None):
+           format: str | None = None, show: str | None = None):
     # Counts and topic list use every filter except the category itself,
     # so the category chips show how many videos each tab would contain.
     base = db.query_videos(span, None, channel, topic, q)
     if format:
         base = [v for v in base if v["format"] == format]
+    # The show list ignores the show filter, so the user can switch to another show.
+    shows = Counter(v["show"] for v in base if v["show"])
+    if show:
+        base = [v for v in base if v["show"] == show]
     counts = Counter(v["category"] or "pending" for v in base)
     rows = [v for v in base if not category or v["category"] == category]
     topics = Counter(t for v in rows for t in v["topics"])
@@ -84,6 +88,7 @@ def videos(span: str = "day", category: str | None = None, channel: str | None =
         "videos": rows,
         "counts": counts,
         "topics": [{"name": t, "count": n} for t, n in topics.most_common(40) if n > 1 or len(topics) < 15],
+        "shows": [{"name": s, "count": n} for s, n in sorted(shows.items(), key=lambda x: (-x[1], x[0]))],
         "status": status,
     }
 

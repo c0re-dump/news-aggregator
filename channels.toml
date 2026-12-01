@@ -2,12 +2,14 @@
 # `id` is the channel ID (starts with "UC"). Find it with:
 #   uv run news-app resolve @SomeHandle
 # Set `enabled = false` to keep a channel in the list but skip it.
+# Set `show` when every video of the channel belongs to one TV show.
 # All channels below were checked on 2026-11-25 and upload actively.
 
 [[channel]]
 name = "Здравей, България (NOVA)"
 handle = "@Zdravei_Bulgaria"
 id = "UCyZmvViq01D4S14hYgbNkiA"
+show = "Здравей, България"
 
 [[channel]]
 name = "bTV Media Group"
@@ -62,4 +64,5 @@ name = "БНТ · Денят започва"
 handle = "@BNT1"
 id = "UC8jnuRbBzMICRHsC0qqVd9Q"
 include = "Денят започва"
+show = "Денят започва"
 segment = true

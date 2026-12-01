@@ -1,4 +1,4 @@
-"""Put each video into a category, a format, and a few topic tags.
+"""Put each video into a category, a format, a few topic tags, and its TV show.
 
 Uses Claude when Anthropic credentials are available. Otherwise it falls back
 to simple Bulgarian keyword rules, so the app still works without a key.
@@ -13,7 +13,7 @@ from collections import Counter
 import anthropic
 
 from . import db
-from .config import CATEGORIES, CLAUDE_MODEL, FORMATS
+from .config import CATEGORIES, CLAUDE_MODEL, FORMATS, load_channels
 
 log = logging.getLogger(__name__)
 BATCH = 25
@@ -21,7 +21,8 @@ BATCH = 25
 # ---------------------------------------------------------------- Claude
 
 SYSTEM = f"""You sort Bulgarian TV news and talk-show videos from YouTube.
-For each video you get its id, channel, title and the start of its description.
+For each video you get its id, channel, title, the start of its description, and "hints":
+hashtags, quoted names and social-media page names found anywhere in the description.
 
 Return for every video:
 - category: the single best fit, one of:
@@ -32,6 +33,13 @@ Return for every video:
   across channels. Use people's full names ("Благомир Коцев"), places ("Варна"), or named issues
   ("Бюджет 2027", "Еврозона", "Войната в Украйна"). Nominative case, no hashtags, no generic words
   like "политика" or "новини". Reuse a tag from the "known topics" list when it is the same story.
+- show: the name of the TV/radio program (broadcast series) the video comes from, for example
+  "Пресечна точка", "Събуди се...", "120 минути", "На фокус", "Бизнес старт", "Демокрацията", "Неудобно".
+  Use the program's own name only: no host name ("с Боби Ваклинов"), no date, no quotes.
+  Use the evidence in the title, description and hints (e.g. hashtag #събудисе -> "Събуди се...").
+  A newscast is a show too ("Новините на Евроком", "bTV Новините"). Use the exact spelling from the
+  "known shows" list of that channel when it is the same program.
+  Return "" when there is no clear evidence. Never guess from the topic alone.
 
 Return one result per input video, with the same id."""
 
@@ -47,8 +55,9 @@ SCHEMA = {
                     "category": {"type": "string", "enum": list(CATEGORIES)},
                     "format": {"type": "string", "enum": list(FORMATS)},
                     "topics": {"type": "array", "items": {"type": "string"}},
+                    "show": {"type": "string"},
                 },
-                "required": ["id", "category", "format", "topics"],
+                "required": ["id", "category", "format", "topics", "show"],
                 "additionalProperties": False,
             },
         }
@@ -75,14 +84,30 @@ def _known_topics(limit: int = 120) -> list[str]:
     return [t for t, _ in c.most_common(limit)]
 
 
+_BOILERPLATE = re.compile(r"novaofficial|btv|youtube|subscribe|абонирай|популярни|актуалнитеми", re.I)
+
+
+def show_hints(description: str) -> list[str]:
+    """Short show evidence that often sits far down in the description."""
+    d = description or ""
+    hints = [h for h in re.findall(r"#[\w-]+", d) if not _BOILERPLATE.search(h)]
+    hints += re.findall(r"[„\"«]([^“\"»\n]{3,40})[“\"»]", d)
+    hints += re.findall(r"(?:Facebook|Instagram|TikTok):\s*(\S+)", d)
+    return list(dict.fromkeys(h.strip() for h in hints))[:12]
+
+
 def classify_with_claude(client: anthropic.Anthropic, rows: list) -> list[dict]:
     items = [{
         "id": r["id"], "channel": r["channel_name"], "title": r["title"],
         "description": (r["description"] or "")[:400],
+        **({"hints": h} if (h := show_hints(r["description"])) else {}),
         **({"duration_min": round(r["duration_s"] / 60)} if r["duration_s"] else {}),
     } for r in rows]
     known = _known_topics()
+    names = {r["channel_id"]: r["channel_name"] for r in rows}
+    shows = {names[cid]: s[:40] for cid, s in db.known_shows(set(names)).items()}
     user = (f"Known topics: {json.dumps(known, ensure_ascii=False)}\n\n" if known else "") + \
+        (f"Known shows per channel: {json.dumps(shows, ensure_ascii=False)}\n\n" if shows else "") + \
         "Videos:\n" + json.dumps(items, ensure_ascii=False, indent=1)
 
     # If the model declines a request, the API retries it on a fallback model.
@@ -140,7 +165,7 @@ def classify_with_keywords(r) -> dict:
         fmt = "report"
 
     tags = [t.strip("#").capitalize() for t in re.findall(r"#[\w-]+", r["title"])][:4]
-    return {"id": r["id"], "category": category, "format": fmt, "topics": tags}
+    return {"id": r["id"], "category": category, "format": fmt, "topics": tags, "show": ""}
 
 
 # ---------------------------------------------------------------- entry point
@@ -151,6 +176,7 @@ def classify_pending(limit: int = 500) -> int:
         return 0
     done = 0
     client = anthropic.Anthropic() if claude_available() else None
+    fixed_show = {c.id: c.show for c in load_channels() if c.show}
     for i in range(0, len(rows), BATCH):
         batch = rows[i:i + BATCH]
         results, by = None, "keywords"
@@ -170,7 +196,9 @@ def classify_pending(limit: int = 500) -> int:
         for res in results:
             if res["id"] not in valid_ids:
                 continue
-            db.save_classification(res["id"], res["category"], res["format"], res["topics"], by)
+            ch = next(r["channel_id"] for r in batch if r["id"] == res["id"])
+            show = fixed_show.get(ch) or res.get("show", "")
+            db.save_classification(res["id"], res["category"], res["format"], res["topics"], by, show)
             done += 1
         log.info("classified %d/%d (%s)", min(i + BATCH, len(rows)), len(rows), by)
     return done

@@ -1,0 +1,842 @@
+{
+ "GET /api/meta": {
+  "categories": {
+   "domestic_politics": "Вътрешна политика",
+   "elections": "Избори",
+   "local": "Местни новини",
+   "world": "Световни новини",
+   "economy": "Икономика и бизнес",
+   "justice_crime": "Съд и криминални",
+   "society": "Общество",
+   "incidents": "Инциденти и бедствия",
+   "tech_science": "Технологии и наука",
+   "culture_lifestyle": "Култура и лайфстайл",
+   "sport": "Спорт",
+   "other": "Друго"
+  },
+  "formats": {
+   "interview": "Интервю / гост в студио",
+   "report": "Репортаж / новина",
+   "panel": "Дискусия / коментар",
+   "full_show": "Цяло предаване / емисия"
+  },
+  "channels": [
+   {
+    "id": "UCyZmvViq01D4S14hYgbNkiA",
+    "name": "Здравей, България (NOVA)",
+    "handle": "@Zdravei_Bulgaria"
+   },
+   {
+    "id": "UCgGUFNM1VuzCSZlcJCTBZpA",
+    "name": "bTV Media Group",
+    "handle": "@bTVMediaGroup"
+   },
+   {
+    "id": "UCbWF7ElHb7wbZkEs2mDvoaw",
+    "name": "Bulgaria ON AIR",
+    "handle": "@BulgariaONAIR"
+   },
+   {
+    "id": "UCU1i6qBMjY9El6q5L2OK8hA",
+    "name": "Euronews Bulgaria",
+    "handle": "@EuronewsBulgaria"
+   },
+   {
+    "id": "UCTJe8dA3UVlPV96m31A6EmA",
+    "name": "Bloomberg TV Bulgaria",
+    "handle": "@BloombergTVBulgaria"
+   },
+   {
+    "id": "UCYRY_SSdXPpeV8oxI96Q51w",
+    "name": "Евроком",
+    "handle": "@eurocomtv"
+   },
+   {
+    "id": "UCV-JNw2dFvDNUPQUVVjoHRw",
+    "name": "TV1 Bulgaria",
+    "handle": "@TV1Bulgaria"
+   },
+   {
+    "id": "UC6wklqaP14zYZ_zbS5QDKmA",
+    "name": "Дарик (Darik Plus)",
+    "handle": "@darikplus"
+   },
+   {
+    "id": "UCKe2NUqtkmsbnaNG63L7hCQ",
+    "name": "NOVA",
+    "handle": "@novatv.official"
+   },
+   {
+    "id": "UCkzoyzMjivuA6t_Zo1Gz1DA",
+    "name": "Извън Ефир",
+    "handle": "@izvanefir"
+   },
+   {
+    "id": "UC8jnuRbBzMICRHsC0qqVd9Q",
+    "name": "БНТ · Денят започва",
+    "handle": "@BNT1"
+   }
+  ],
+  "status": {
+   "last_refresh": null,
+   "running": false,
+   "last_error": null
+  },
+  "llm": true
+ },
+ "GET /api/videos?span=month (trimmed)": {
+  "_note": "Real response of GET /api/videos?span=month, trimmed: videos shortened to 12 items (normal, without show, and BNT segments); descriptions cut to 300 chars.",
+  "videos": [
+   {
+    "id": "qpAosoMXo-g",
+    "channel_id": "UC6wklqaP14zYZ_zbS5QDKmA",
+    "channel_name": "Дарик (Darik Plus)",
+    "title": "Изглежда ми здрав. Значи няма ППИ, нали? | „Питай без срам със Surecheck“",
+    "description": "Изглежда напълно здрав. Но означава ли това, че няма полово предавана инфекция? Може ли ХИВ или HPV да протичат без симптоми? И кога е време да се изследваме?\n\nВ шестия епизод на „Питай без срам със Surecheck“ говорим за сексуално предаваните инфекции, митовете за ХИВ, риска от HPV, ваксинацията, из",
+    "published_at": "2026-12-01T10:00:33+00:00",
+    "thumbnail": "https://i2.ytimg.com/vi/qpAosoMXo-g/hqdefault.jpg",
+    "duration_s": 2974,
+    "is_short": 0,
+    "category": "society",
+    "format": "interview",
+    "topics": [
+     "ХИВ",
+     "HPV"
+    ],
+    "classified_by": "claude:claude-haiku-5-5",
+    "fetched_at": "2026-12-01T10:29:56+00:00",
+    "show": "Питай без срам",
+    "guests": [],
+    "start_s": null,
+    "end_s": null
+   },
+   {
+    "id": "lcglNuGV1DA",
+    "channel_id": "UC6wklqaP14zYZ_zbS5QDKmA",
+    "channel_name": "Дарик (Darik Plus)",
+    "title": "6 пъти повече роми с висше образование | Тръст за социална алтернатива | Каузите на ДАРИК",
+    "description": "Шест пъти. Точно толкова се е увеличил броят на ромите с висше образование в България за последните години. И все пак едва 2,4 процента от ромите у нас завършват университет. В същото време всяко пето дете в България прекрачва прага на първи клас, говорейки език, различен от българския (по данни на ",
+    "published_at": "2026-12-01T09:26:15+00:00",
+    "thumbnail": "https://i1.ytimg.com/vi/lcglNuGV1DA/hqdefault.jpg",
+    "duration_s": 1689,
+    "is_short": 0,
+    "category": "society",
+    "format": "report",
+    "topics": [
+     "Образование",
+     "Роми"
+    ],
+    "classified_by": "claude:claude-haiku-5-5",
+    "fetched_at": "2026-12-01T10:29:56+00:00",
+    "show": "Каузите на Дарик",
+    "guests": [],
+    "start_s": null,
+    "end_s": null
+   },
+   {
+    "id": "cV5VuIRA8Hw",
+    "channel_id": "UCgGUFNM1VuzCSZlcJCTBZpA",
+    "channel_name": "bTV Media Group",
+    "title": "Д-р Стоян Стефанов: Защо случаите на инфаркт се увеличават при младите хора",
+    "description": "Инфарктът дълго се смята за болест на зрялата възраст, но кардиолозите все по-често лекуват хора под 40 години. Проучване, представено от Американския колеж по кардиология (ACC), с над 2000 пациенти до 50-годишна възраст, преживели инфаркт, установява, че всеки пети е на 40 или по-млад, а делът на т",
+    "published_at": "2026-12-01T09:16:34+00:00",
+    "thumbnail": "https://i4.ytimg.com/vi/cV5VuIRA8Hw/hqdefault.jpg",
+    "duration_s": 2139,
+    "is_short": 0,
+    "category": "society",
+    "format": "interview",
+    "topics": [
+     "Стоян Стефанов",
+     "Инфаркт"
+    ],
+    "classified_by": "claude:claude-haiku-5-5",
+    "fetched_at": "2026-12-01T10:29:55+00:00",
+    "show": "Подкаст за здраве",
+    "guests": [],
+    "start_s": null,
+    "end_s": null
+   },
+   {
+    "id": "ppljIpIVdrg",
+    "channel_id": "UC6wklqaP14zYZ_zbS5QDKmA",
+    "channel_name": "Дарик (Darik Plus)",
+    "title": "Можем ли да предотвратим рака на дебелото черво? | Д-р Герасим Темелков",
+    "description": "Подуване на корема, промени в храносмилането, наднормено тегло – кога тези симптоми са сигнал за по-сериозен здравословен проблем и кога трябва да потърсим специалист?\n\nВ този епизод на „Дарик Хелт“ гостува д-р Герасим Темелков, специалист по гастроентерология и вътрешни болести с богат професионале",
+    "published_at": "2026-12-01T09:15:42+00:00",
+    "thumbnail": "https://i1.ytimg.com/vi/ppljIpIVdrg/hqdefault.jpg",
+    "duration_s": 1680,
+    "is_short": 0,
+    "category": "society",
+    "format": "interview",
+    "topics": [
+     "Здравеопазване"
+    ],
+    "classified_by": "claude:claude-haiku-5-5",
+    "fetched_at": "2026-12-01T10:29:56+00:00",
+    "show": "Дарик Хелт",
+    "guests": [],
+    "start_s": null,
+    "end_s": null
+   },
+   {
+    "id": "Mhlb6v_mM-c",
+    "channel_id": "UCU1i6qBMjY9El6q5L2OK8hA",
+    "channel_name": "Euronews Bulgaria",
+    "title": "Транспортният министър заплаши със спиране на концесията на столичното летище",
+    "description": "",
+    "published_at": "2026-12-01T09:07:26+00:00",
+    "thumbnail": "https://i2.ytimg.com/vi/Mhlb6v_mM-c/hqdefault.jpg",
+    "duration_s": 133,
+    "is_short": 0,
+    "category": "economy",
+    "format": "report",
+    "topics": [
+     "Летище София"
+    ],
+    "classified_by": "claude:claude-haiku-5-5",
+    "fetched_at": "2026-12-01T10:29:55+00:00",
+    "show": "Euronews Bulgaria",
+    "guests": [],
+    "start_s": null,
+    "end_s": null
+   },
+   {
+    "id": "dt06ne4foCg",
+    "channel_id": "UCV-JNw2dFvDNUPQUVVjoHRw",
+    "channel_name": "TV1 Bulgaria",
+    "title": "Брандовете на България - годишна среща на БНАЕМП церемонията Annual Industry Summit Awards 2026 г.",
+    "description": "https://www.paypal.com/donate/?hosted_button_id=75FZJE3D289WS\n\nЗдравейте, зрители на „Брандовете на България“! Добре дошли в нашата специална рубрика „Лицата в козметичната индустрия“. Днес не сме в студиото, а в самото сърце на бизнеса в Пловдив. Аз съм Мария Василева. Тук сме, за да ви покажем отб",
+    "published_at": "2026-12-01T09:01:48+00:00",
+    "thumbnail": "https://i1.ytimg.com/vi/dt06ne4foCg/hqdefault.jpg",
+    "duration_s": 2195,
+    "is_short": 0,
+    "category": "economy",
+    "format": "interview",
+    "topics": [
+     "Брандовете на България",
+     "Пловдив"
+    ],
+    "classified_by": "claude:claude-haiku-5-5",
+    "fetched_at": "2026-12-01T10:29:56+00:00",
+    "show": "Брандовете на България",
+    "guests": [],
+    "start_s": null,
+    "end_s": null
+   },
+   {
+    "id": "T4uZR_PEsQE",
+    "channel_id": "UC6wklqaP14zYZ_zbS5QDKmA",
+    "channel_name": "Дарик (Darik Plus)",
+    "title": "Могат ли децата да учат с желание? Intria и бъдещето на българското образование",
+    "description": "Какво би се случило, ако образователната система се адаптира към детето, вместо детето да се адаптира към системата?\n\nВ студиото на Дарик радио Искрен Митев разговаря с Албена Йотова, основател на Intria, и Константин Веселинов, инвеститор в проекта, за бъдещето на образованието, функционалната негр",
+    "published_at": "2026-12-01T09:30:14+00:00",
+    "thumbnail": "https://i1.ytimg.com/vi/T4uZR_PEsQE/hqdefault.jpg",
+    "duration_s": 3942,
+    "is_short": 0,
+    "category": "society",
+    "format": "interview",
+    "topics": [
+     "Образование",
+     "Intria"
+    ],
+    "classified_by": "claude:claude-haiku-5-5",
+    "fetched_at": "2026-12-01T10:29:56+00:00",
+    "show": "",
+    "guests": [],
+    "start_s": null,
+    "end_s": null
+   },
+   {
+    "id": "uIa9RD_LaRQ",
+    "channel_id": "UCgGUFNM1VuzCSZlcJCTBZpA",
+    "channel_name": "bTV Media Group",
+    "title": "Опит за убийство ли е нападението над феновете на „Левски“ в Марсилия?",
+    "description": "📱 Следете всичко най-важно на https://btvnovinite.bg/ и https://btvplus.bg/\n\n#️⃣ #btv #btvnews #btvnovinitebg #btvdigital",
+    "published_at": "2026-12-01T09:14:58+00:00",
+    "thumbnail": "https://i2.ytimg.com/vi/uIa9RD_LaRQ/hqdefault.jpg",
+    "duration_s": 607,
+    "is_short": 0,
+    "category": "sport",
+    "format": "report",
+    "topics": [
+     "Левски",
+     "Марсилия"
+    ],
+    "classified_by": "claude:claude-haiku-5-5",
+    "fetched_at": "2026-12-01T10:29:55+00:00",
+    "show": "",
+    "guests": [],
+    "start_s": null,
+    "end_s": null
+   },
+   {
+    "id": "6nknKKuS50I",
+    "channel_id": "UCU1i6qBMjY9El6q5L2OK8hA",
+    "channel_name": "Euronews Bulgaria",
+    "title": "Разселените в Газа се готвят за още една тежка зима",
+    "description": "Десетки хиляди разселени палестинци в ивицата Газа се подготвят за зимния сезон и предстоящите бури в палаткави лагери. Въпреки че Израел съобщава за доставени сто хиляди палатки през изминалата седмица, местните жители продължават да сигнализират за остър недостиг. Разселените граждани призовават з",
+    "published_at": "2026-12-01T08:46:22+00:00",
+    "thumbnail": "https://i3.ytimg.com/vi/6nknKKuS50I/hqdefault.jpg",
+    "duration_s": 79,
+    "is_short": 0,
+    "category": "world",
+    "format": "report",
+    "topics": [
+     "Газа",
+     "Израел"
+    ],
+    "classified_by": "claude:claude-haiku-5-5",
+    "fetched_at": "2026-12-01T10:29:55+00:00",
+    "show": "",
+    "guests": [],
+    "start_s": null,
+    "end_s": null
+   },
+   {
+    "video_id": "FEVN90OdmqQ",
+    "start_s": 611,
+    "end_s": 865,
+    "title": "Щедрият вторник и Международният ден на мъжа",
+    "guests": [],
+    "summary": "Водещите обсъждат Щедрия вторник като противовес на шопинга и празниците на мъжа.",
+    "category": "society",
+    "format": "panel",
+    "topics": [
+     "Благотворителност"
+    ],
+    "classified_by": "claude:claude-haiku-5-5",
+    "channel_id": "UC8jnuRbBzMICRHsC0qqVd9Q",
+    "channel_name": "БНТ · Денят започва",
+    "published_at": "2026-12-01T07:55:13+00:00",
+    "thumbnail": "https://i3.ytimg.com/vi/FEVN90OdmqQ/hqdefault.jpg",
+    "show_title": "Политиките в Бюджет 2027. За инвестициите и позициите на България в ЕС, Денят започва, 01.12.2026",
+    "show": "Денят започва",
+    "id": "FEVN90OdmqQ",
+    "description": "Водещите обсъждат Щедрия вторник като противовес на шопинга и празниците на мъжа.",
+    "is_short": 0,
+    "duration_s": 254
+   },
+   {
+    "video_id": "FEVN90OdmqQ",
+    "start_s": 865,
+    "end_s": 1154,
+    "title": "Световният ден за борба с ХИВ: тестване и превенция",
+    "guests": [],
+    "summary": "Здравните инспекции отбелязват Световния ден за борба с ХИВ с безплатно тестване и информационни кампании.",
+    "category": "society",
+    "format": "panel",
+    "topics": [
+     "Здравеопазване"
+    ],
+    "classified_by": "claude:claude-haiku-5-5",
+    "channel_id": "UC8jnuRbBzMICRHsC0qqVd9Q",
+    "channel_name": "БНТ · Денят започва",
+    "published_at": "2026-12-01T07:55:13+00:00",
+    "thumbnail": "https://i3.ytimg.com/vi/FEVN90OdmqQ/hqdefault.jpg",
+    "show_title": "Политиките в Бюджет 2027. За инвестициите и позициите на България в ЕС, Денят започва, 01.12.2026",
+    "show": "Денят започва",
+    "id": "FEVN90OdmqQ",
+    "description": "Здравните инспекции отбелязват Световния ден за борба с ХИВ с безплатно тестване и информационни кампании.",
+    "is_short": 0,
+    "duration_s": 289
+   },
+   {
+    "video_id": "FEVN90OdmqQ",
+    "start_s": 1229,
+    "end_s": 2042,
+    "title": "Санкция от УЕФА за Марсилия след нападението над фенове на Левски",
+    "guests": [],
+    "summary": "Обсъжда се наказанието с празни трибуни за Марсилия, разследването и насилието срещу българските фенове.",
+    "category": "sport",
+    "format": "panel",
+    "topics": [
+     "Марсилия",
+     "Левски"
+    ],
+    "classified_by": "claude:claude-haiku-5-5",
+    "channel_id": "UC8jnuRbBzMICRHsC0qqVd9Q",
+    "channel_name": "БНТ · Денят започва",
+    "published_at": "2026-12-01T07:55:13+00:00",
+    "thumbnail": "https://i3.ytimg.com/vi/FEVN90OdmqQ/hqdefault.jpg",
+    "show_title": "Политиките в Бюджет 2027. За инвестициите и позициите на България в ЕС, Денят започва, 01.12.2026",
+    "show": "Денят започва",
+    "id": "FEVN90OdmqQ",
+    "description": "Обсъжда се наказанието с празни трибуни за Марсилия, разследването и насилието срещу българските фенове.",
+    "is_short": 0,
+    "duration_s": 813
+   }
+  ],
+  "counts": {
+   "society": 292,
+   "sport": 114,
+   "economy": 420,
+   "world": 361,
+   "other": 165,
+   "culture_lifestyle": 300,
+   "domestic_politics": 266,
+   "incidents": 243,
+   "local": 93,
+   "elections": 178,
+   "justice_crime": 136,
+   "tech_science": 111
+  },
+  "topics": [
+   {
+    "name": "Бюджет 2027",
+    "count": 205
+   },
+   {
+    "name": "Тракия",
+    "count": 124
+   },
+   {
+    "name": "Катастрофата край Загорско",
+    "count": 105
+   },
+   {
+    "name": "Пътна безопасност",
+    "count": 88
+   },
+   {
+    "name": "Доналд Тръмп",
+    "count": 82
+   },
+   {
+    "name": "Здравеопазване",
+    "count": 81
+   },
+   {
+    "name": "Черно море",
+    "count": 81
+   },
+   {
+    "name": "ВСС",
+    "count": 78
+   },
+   {
+    "name": "Войната в Украйна",
+    "count": 71
+   },
+   {
+    "name": "Изкуствен интелект",
+    "count": 69
+   },
+   {
+    "name": "Европейски съюз",
+    "count": 67
+   },
+   {
+    "name": "Русия",
+    "count": 66
+   },
+   {
+    "name": "Румен Радев",
+    "count": 64
+   },
+   {
+    "name": "Прогноза за времето",
+    "count": 63
+   },
+   {
+    "name": "САЩ",
+    "count": 62
+   }
+  ],
+  "shows": [
+   {
+    "name": "Денят започва",
+    "count": 371
+   },
+   {
+    "name": "Здравей, България",
+    "count": 187
+   },
+   {
+    "name": "Събуди се...",
+    "count": 125
+   },
+   {
+    "name": "България сутрин",
+    "count": 110
+   },
+   {
+    "name": "Бизнес старт",
+    "count": 73
+   },
+   {
+    "name": "В развитие",
+    "count": 73
+   },
+   {
+    "name": "Денят ON AIR",
+    "count": 58
+   },
+   {
+    "name": "Новините на Евроком",
+    "count": 55
+   },
+   {
+    "name": "На фокус",
+    "count": 49
+   },
+   {
+    "name": "Добро утро, Европа",
+    "count": 48
+   },
+   {
+    "name": "Централна емисия",
+    "count": 47
+   },
+   {
+    "name": "Директно",
+    "count": 31
+   },
+   {
+    "name": "Денят на Дарик",
+    "count": 30
+   },
+   {
+    "name": "Пресечна точка",
+    "count": 28
+   },
+   {
+    "name": "bTV Времето",
+    "count": 26
+   },
+   {
+    "name": "България сутрин в събота и неделя",
+    "count": 21
+   },
+   {
+    "name": "Новините на Дарик обяснени",
+    "count": 19
+   },
+   {
+    "name": "Биз(Д)нес",
+    "count": 18
+   },
+   {
+    "name": "Светът е бизнес",
+    "count": 18
+   },
+   {
+    "name": "Euronews PrimeTime",
+    "count": 17
+   },
+   {
+    "name": "Спортното шоу на Дарик",
+    "count": 17
+   },
+   {
+    "name": "Станция Европейски съюз",
+    "count": 13
+   },
+   {
+    "name": "Големите последици",
+    "count": 12
+   },
+   {
+    "name": "Извън ефир",
+    "count": 11
+   },
+   {
+    "name": "Седмицата на Дарик",
+    "count": 10
+   }
+  ],
+  "status": {
+   "last_refresh": null,
+   "running": false,
+   "last_error": null
+  }
+ },
+ "GET /api/show/{video_id}": {
+  "segments": [
+   {
+    "video_id": "FEVN90OdmqQ",
+    "start_s": 611,
+    "end_s": 865,
+    "title": "Щедрият вторник и Международният ден на мъжа",
+    "guests": [],
+    "summary": "Водещите обсъждат Щедрия вторник като противовес на шопинга и празниците на мъжа.",
+    "category": "society",
+    "format": "panel",
+    "topics": [
+     "Благотворителност"
+    ],
+    "classified_by": "claude:claude-haiku-5-5"
+   },
+   {
+    "video_id": "FEVN90OdmqQ",
+    "start_s": 865,
+    "end_s": 1154,
+    "title": "Световният ден за борба с ХИВ: тестване и превенция",
+    "guests": [],
+    "summary": "Здравните инспекции отбелязват Световния ден за борба с ХИВ с безплатно тестване и информационни кампании.",
+    "category": "society",
+    "format": "panel",
+    "topics": [
+     "Здравеопазване"
+    ],
+    "classified_by": "claude:claude-haiku-5-5"
+   },
+   {
+    "video_id": "FEVN90OdmqQ",
+    "start_s": 1229,
+    "end_s": 2042,
+    "title": "Санкция от УЕФА за Марсилия след нападението над фенове на Левски",
+    "guests": [],
+    "summary": "Обсъжда се наказанието с празни трибуни за Марсилия, разследването и насилието срещу българските фенове.",
+    "category": "sport",
+    "format": "panel",
+    "topics": [
+     "Марсилия",
+     "Левски"
+    ],
+    "classified_by": "claude:claude-haiku-5-5"
+   },
+   {
+    "video_id": "FEVN90OdmqQ",
+    "start_s": 2042,
+    "end_s": 2237,
+    "title": "Отложени мачове от Първа лига заради снега",
+    "guests": [],
+    "summary": "Българският футболен съюз отлага мачове заради снега и ниските температури, а Милан печели в Италия.",
+    "category": "sport",
+    "format": "report",
+    "topics": [
+     "Отложени мачове"
+    ],
+    "classified_by": "claude:claude-haiku-5-5"
+   },
+   {
+    "video_id": "FEVN90OdmqQ",
+    "start_s": 2237,
+    "end_s": 2700,
+    "title": "Студът и бездомните: приютът за временно настаняване във Варна",
+    "guests": [
+     "Петър Дойкински, репортер",
+     "Марко Марков, директор на приюта за временно настаняване във Варна"
+    ],
+    "summary": "Приютът във Варна има свободни места за бездомните хора в студа и подробности за правилата и услугите.",
+    "category": "society",
+    "format": "report",
+    "topics": [
+     "Варна"
+    ],
+    "classified_by": "claude:claude-haiku-5-5"
+   },
+   {
+    "video_id": "FEVN90OdmqQ",
+    "start_s": 2700,
+    "end_s": 3158,
+    "title": "Пукана тръба с гореща вода в шесто основно училище в София",
+    "guests": [
+     "Георги Радев, заместник-директор на шесто основно училище"
+    ],
+    "summary": "Заместник-директорът описва евакуацията на децата и последствията от аварията, при която три деца са пострадали.",
+    "category": "incidents",
+    "format": "interview",
+    "topics": [
+     "Топлофикация София"
+    ],
+    "classified_by": "claude:claude-haiku-5-5"
+   },
+   {
+    "video_id": "FEVN90OdmqQ",
+    "start_s": 3158,
+    "end_s": 3426,
+    "title": "Издирване на 77-годишна жена в Смолянско",
+    "guests": [
+     "Иван Демирев, комисар"
+    ],
+    "summary": "Мащабна издирвателна операция търси изчезналата Росица Тодорова край Златоград.",
+    "category": "incidents",
+    "format": "report",
+    "topics": [
+     "Златоград"
+    ],
+    "classified_by": "claude:claude-haiku-5-5"
+   },
+   {
+    "video_id": "FEVN90OdmqQ",
+    "start_s": 3426,
+    "end_s": 3932,
+    "title": "Права на пътниците при отменени полети и обезщетения",
+    "guests": [
+     "Соня Спасова, директор на Европейския потребителски център"
+    ],
+    "summary": "Говори се за правата на пътниците при отменени полети заради снега и бомбени заплахи и за обезщетенията.",
+    "category": "society",
+    "format": "interview",
+    "topics": [
+     "Летище София"
+    ],
+    "classified_by": "claude:claude-haiku-5-5"
+   },
+   {
+    "video_id": "FEVN90OdmqQ",
+    "start_s": 3932,
+    "end_s": 4373,
+    "title": "Паднали дървета и щети на автомобили в Пловдив",
+    "guests": [
+     "Иван Стоянов, заместник-кмет на Пловдив"
+    ],
+    "summary": "Общината разчиства паднали дървета, затвори Цар Симеоновата градина и предупреждава за опасни клони.",
+    "category": "local",
+    "format": "report",
+    "topics": [
+     "Пловдив"
+    ],
+    "classified_by": "claude:claude-haiku-5-5"
+   },
+   {
+    "video_id": "FEVN90OdmqQ",
+    "start_s": 4373,
+    "end_s": 4674,
+    "title": "Снегонавявания и без ток в Малко Търново",
+    "guests": [
+     "Георги Маджаров, заместник областен управител на Бургас"
+    ],
+    "summary": "Пътната обстановка в Бургаско се нормализира, а в Малко Търново има снеговалеж и временни проблеми с тока.",
+    "category": "local",
+    "format": "interview",
+    "topics": [
+     "Бургас"
+    ],
+    "classified_by": "claude:claude-haiku-5-5"
+   },
+   {
+    "video_id": "FEVN90OdmqQ",
+    "start_s": 4674,
+    "end_s": 5195,
+    "title": "Онлайн обучение в университетите заради липсата на топла вода",
+    "guests": [
+     "Димитър Димитров, ректор на УНСС"
+    ],
+    "summary": "Ректорът обяснява проблема с парното в Студентски град и мерките за онлайн обучение.",
+    "category": "society",
+    "format": "interview",
+    "topics": [
+     "Топлофикация София"
+    ],
+    "classified_by": "claude:claude-haiku-5-5"
+   },
+   {
+    "video_id": "FEVN90OdmqQ",
+    "start_s": 5195,
+    "end_s": 6109,
+    "title": "135 години Военномедицинска академия",
+    "guests": [
+     "Венцислав Мутафчийски, генерал-майор, началник на Военномедицинската академия"
+    ],
+    "summary": "Началникът на ВМА говори за традицията, кадрите, модернизацията и пострадалите от Марсилия.",
+    "category": "society",
+    "format": "interview",
+    "topics": [
+     "Отбрана"
+    ],
+    "classified_by": "claude:claude-haiku-5-5"
+   },
+   {
+    "video_id": "FEVN90OdmqQ",
+    "start_s": 6109,
+    "end_s": 7691,
+    "title": "Бюджет 2027 и позицията на България в ЕС",
+    "guests": [
+     "Слави Василев, депутат от Прогресивна България"
+    ],
+    "summary": "Депутатът говори за бюджета, санкцията на ЕК, китайските инвестиции и позицията за заема за Украйна.",
+    "category": "domestic_politics",
+    "format": "interview",
+    "topics": [
+     "Бюджет 2027",
+     "Прогресивна България",
+     "Санкция от ЕК"
+    ],
+    "classified_by": "claude:claude-haiku-5-5"
+   },
+   {
+    "video_id": "FEVN90OdmqQ",
+    "start_s": 7691,
+    "end_s": 7986,
+    "title": "Изборите в Испания и новото дясно правителство",
+    "guests": [
+     "Десислава Апостолова, кореспондент в Брюксел"
+    ],
+    "summary": "Кореспондентката от Брюксел анализира резултата от испанските избори и външната политика на Мадрид.",
+    "category": "world",
+    "format": "interview",
+    "topics": [
+     "Избори в Испания",
+     "НАТО"
+    ],
+    "classified_by": "claude:claude-haiku-5-5"
+   },
+   {
+    "video_id": "FEVN90OdmqQ",
+    "start_s": 7986,
+    "end_s": 9022,
+    "title": "Николета и Българската Коледа: лечение и недоносени бебета",
+    "guests": [
+     "Щерьо Бояджиев, началник на отделението по неонатология в болница Лозенец"
+    ],
+    "summary": "Репортаж за детето с рядко заболяване, подкрепено от Българската Коледа, и разговор за недоносените бебета.",
+    "category": "society",
+    "format": "report",
+    "topics": [
+     "Здравеопазване",
+     "Благотворителност"
+    ],
+    "classified_by": "claude:claude-haiku-5-5"
+   },
+   {
+    "video_id": "FEVN90OdmqQ",
+    "start_s": 9022,
+    "end_s": 9366,
+    "title": "Нова национална мярка за дисциплина в училищата и STEM центърът",
+    "guests": [],
+    "summary": "Комитетът одобри операция за спокойно и сигурно училище и бе представен STEM центърът в София.",
+    "category": "society",
+    "format": "report",
+    "topics": [
+     "Образование"
+    ],
+    "classified_by": "claude:claude-haiku-5-5"
+   },
+   {
+    "video_id": "FEVN90OdmqQ",
+    "start_s": 9366,
+    "end_s": 9512,
+    "title": "Спортисти от Пловдив разчистват Цар Симеоновата градина",
+    "guests": [
+     "Иван Цанков, треньор по вдигане на тежести"
+    ],
+    "summary": "Представители на спортни клубове в Пловдив се включват в разчистването на паднали дървета.",
+    "category": "local",
+    "format": "report",
+    "topics": [
+     "Пловдив"
+    ],
+    "classified_by": "claude:claude-haiku-5-5"
+   },
+   {
+    "video_id": "FEVN90OdmqQ",
+    "start_s": 9512,
+    "end_s": 9924,
+    "title": "Пожарникари от Бургас и бездомни кучета в благотворителен календар",
+    "guests": [
+     "Давид Цаконаров, репортер",
+     "Валентин Великов, главен инспектор в Бургаската пожарна"
+    ],
+    "summary": "Бургаските пожарникари позират с бездомни кучета за благотворителен календар за 2027 г.",
+    "category": "society",
+    "format": "report",
+    "topics": [
+     "Бургас"
+    ],
+    "classified_by": "claude:claude-haiku-5-5"
+   }
+  ]
+ }
+}

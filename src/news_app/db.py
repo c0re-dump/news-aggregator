@@ -1,9 +1,12 @@
 import json
+import re
 import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 
-from .config import DB_PATH
+from .config import DB_PATH, SHOW_ALIASES
+
+_ALIASES = {k.casefold(): v for k, v in SHOW_ALIASES.items()}
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS videos (
@@ -20,7 +23,8 @@ CREATE TABLE IF NOT EXISTS videos (
     format        TEXT,
     topics        TEXT NOT NULL DEFAULT '[]',  -- JSON list of strings
     classified_by TEXT,
-    fetched_at    TEXT NOT NULL
+    fetched_at    TEXT NOT NULL,
+    show          TEXT                    -- TV show / series; NULL = not checked yet, '' = unknown
 );
 CREATE INDEX IF NOT EXISTS idx_videos_published ON videos(published_at);
 CREATE INDEX IF NOT EXISTS idx_videos_category ON videos(category);
@@ -56,10 +60,18 @@ def connect():
     conn.execute("PRAGMA journal_mode=WAL")
     try:
         conn.executescript(SCHEMA)
+        _migrate(conn)
         yield conn
         conn.commit()
     finally:
         conn.close()
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(videos)")}
+    if "show" not in cols:  # databases made before shows existed
+        conn.execute("ALTER TABLE videos ADD COLUMN show TEXT")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_videos_show ON videos(show)")
 
 
 def now_iso() -> str:
@@ -100,7 +112,9 @@ def upsert_videos(videos: list[dict]) -> int:
 def unclassified(limit: int = 500) -> list[sqlite3.Row]:
     with connect() as conn:
         return conn.execute(
-            "SELECT * FROM videos WHERE category IS NULL AND is_short = 0 ORDER BY published_at DESC LIMIT ?",
+            # Grouped by channel, so each Claude batch sees one channel's show names.
+            "SELECT * FROM videos WHERE (category IS NULL OR show IS NULL) AND is_short = 0"
+            " ORDER BY channel_id, published_at DESC LIMIT ?",
             (limit,),
         ).fetchall()
 
@@ -117,12 +131,41 @@ def norm_topics(topics: list[str]) -> list[str]:
     return out[:4]
 
 
-def save_classification(video_id: str, category: str, fmt: str, topics: list[str], by: str) -> None:
+def norm_show(name: str) -> str:
+    """'„Пресечна точка“ | 20 ноем. 2026' -> 'Пресечна точка'."""
+    name = re.sub(r"[|,–-]?\s*\d{1,2}[./ ]\s*\w+\.?[./ ]?\s*\d{4}.*$", "", name or "")
+    name = name.strip().strip("\"'„“”«» ").strip()
+    if not name:
+        return ""
+    # "събуди се..." -> "Събуди се...", but keep brand spelling like "bTV Новините".
+    first = name.split()[0]
+    if first.islower():
+        name = name[0].upper() + name[1:]
+    return _ALIASES.get(name.casefold(), name)
+
+
+def save_classification(video_id: str, category: str, fmt: str, topics: list[str], by: str,
+                        show: str = "") -> None:
     with connect() as conn:
         conn.execute(
-            "UPDATE videos SET category = ?, format = ?, topics = ?, classified_by = ? WHERE id = ?",
-            (category, fmt, json.dumps(norm_topics(topics), ensure_ascii=False), by, video_id),
+            "UPDATE videos SET category = ?, format = ?, topics = ?, classified_by = ?, show = ? WHERE id = ?",
+            (category, fmt, json.dumps(norm_topics(topics), ensure_ascii=False), by, norm_show(show), video_id),
         )
+
+
+def known_shows(channel_ids: set[str]) -> dict[str, list[str]]:
+    """channel_id -> show names already used for it, most used first."""
+    if not channel_ids:
+        return {}
+    with connect() as conn:
+        rows = conn.execute(
+            f"""SELECT channel_id, show, COUNT(*) n FROM videos
+                WHERE show != '' AND channel_id IN ({','.join('?' * len(channel_ids))})
+                GROUP BY 1, 2 ORDER BY n DESC""", list(channel_ids)).fetchall()
+    out: dict[str, list[str]] = {}
+    for cid, show, _ in rows:
+        out.setdefault(cid, []).append(show)
+    return out
 
 
 def save_segments(video_id: str, segments: list[dict], by: str) -> None:
@@ -170,7 +213,7 @@ SPANS = {"day": timedelta(days=1), "week": timedelta(days=7), "month": timedelta
 
 
 def query_videos(span: str = "day", category: str | None = None, channel: str | None = None,
-                 topic: str | None = None, q: str | None = None) -> list[dict]:
+                 topic: str | None = None, q: str | None = None, show: str | None = None) -> list[dict]:
     since = (datetime.now(timezone.utc) - SPANS.get(span, SPANS["day"])).isoformat(timespec="seconds")
     # Shorts are stored (so they are not fetched again) but never listed.
     sql = "SELECT * FROM videos WHERE published_at >= ? AND is_short = 0"
@@ -185,7 +228,7 @@ def query_videos(span: str = "day", category: str | None = None, channel: str | 
     sql += " AND id NOT IN (SELECT video_id FROM segments)"
 
     seg_sql = """SELECT s.*, v.channel_id, v.channel_name, v.published_at, v.thumbnail,
-                        v.title AS show_title
+                        v.title AS show_title, v.show AS show
                  FROM segments s JOIN videos v ON v.id = s.video_id WHERE v.published_at >= ?"""
     seg_args: list = [since]
     if category:
@@ -209,6 +252,10 @@ def query_videos(span: str = "day", category: str | None = None, channel: str | 
         })
     # Newest first; parts of one show stay in broadcast order.
     rows.sort(key=lambda r: (r["published_at"], -(r["start_s"] or 0)), reverse=True)
+    for r in rows:
+        r["show"] = r.get("show") or ""
+    if show:
+        rows = [r for r in rows if r["show"] == show]
     if topic:
         t = topic.casefold()
         rows = [r for r in rows if any(t == x.casefold() for x in r["topics"])]
