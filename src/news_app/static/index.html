@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>Новини по теми</title>
+<title>Излъчено</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 48 48&quot;%3E%3Crect width=&quot;48&quot; height=&quot;48&quot; rx=&quot;9&quot; fill=&quot;%2315171C&quot;/%3E%3Cg transform=&quot;translate(4.8 4.8) scale(0.8)&quot;%3E%3Crect x=&quot;3.25&quot; y=&quot;8&quot; width=&quot;8.5&quot; height=&quot;8&quot; rx=&quot;1.2&quot; fill=&quot;%23E9773F&quot;/%3E%3Crect x=&quot;14.25&quot; y=&quot;8&quot; width=&quot;8.5&quot; height=&quot;8&quot; rx=&quot;1.2&quot; fill=&quot;%23E9773F&quot;/%3E%3Crect x=&quot;25.25&quot; y=&quot;8&quot; width=&quot;8.5&quot; height=&quot;8&quot; rx=&quot;1.2&quot; fill=&quot;%23E9773F&quot;/%3E%3Crect x=&quot;36.25&quot; y=&quot;8&quot; width=&quot;8.5&quot; height=&quot;8&quot; rx=&quot;1.2&quot; fill=&quot;%23E9773F&quot;/%3E%3Crect x=&quot;3.25&quot; y=&quot;20&quot; width=&quot;8.5&quot; height=&quot;8&quot; rx=&quot;1.2&quot; fill=&quot;%23F5F3EE&quot;/%3E%3Crect x=&quot;14.25&quot; y=&quot;20&quot; width=&quot;8.5&quot; height=&quot;8&quot; rx=&quot;1.2&quot; fill=&quot;%23F5F3EE&quot;/%3E%3Crect x=&quot;25.25&quot; y=&quot;20&quot; width=&quot;8.5&quot; height=&quot;8&quot; rx=&quot;1.2&quot; fill=&quot;%23F5F3EE&quot;/%3E%3Crect x=&quot;3.25&quot; y=&quot;32&quot; width=&quot;8.5&quot; height=&quot;8&quot; rx=&quot;1.2&quot; fill=&quot;%23F5F3EE&quot;/%3E%3Crect x=&quot;14.25&quot; y=&quot;32&quot; width=&quot;8.5&quot; height=&quot;8&quot; rx=&quot;1.2&quot; fill=&quot;%23F5F3EE&quot;/%3E%3C/g%3E%3C/svg%3E">
 <script>
   /* apply the saved theme before first paint */
   try { const t = JSON.parse(localStorage.getItem("nt:theme")); if (t) document.documentElement.dataset.theme = t; } catch {}
 </script>
 <style>
 /* ======================================================================
-   Tokens
+   Tokens (same palette as v2)
    ====================================================================== */
 :root {
   --bg: #F5F3EE; --surface: #FFFFFF; --sunk: #E9E5DC; --chip: #F0EDE6;
@@ -21,7 +22,7 @@
   --bar: #15171C; --bar-ink: #F5F3EE; --bar-muted: #B9BCC4; --bar-line: #3A3E47; --bar-acc: #E9773F; --bar-sunk: #2A2D35;
   --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Palatino Linotype", Georgia, "Noto Serif", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
-  --max: 1360px; --barh: 76px;
+  --max: 1120px; --wide: 1360px; --barh: 72px; --head: 64px;
   color-scheme: light;
 }
 :root[data-theme=dark] {
@@ -47,7 +48,7 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--sans); overflow-x: hidden; }
 a { color: var(--accent); }
 a:hover { color: var(--accent-h); }
-button, input { font: inherit; color: inherit; }
+button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -56,235 +57,290 @@ button { cursor: pointer; }
 svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 svg.f { fill: currentColor; stroke: none; }
 .kicker { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.sub { color: var(--muted); font-size: 13px; }
+.dot { width: 8px; height: 8px; border-radius: 2px; flex: none; display: inline-block; }
+.only-phone { display: none !important; }
 
 /* ======================================================================
    Header
    ====================================================================== */
 header.top { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
-.hwrap { max-width: var(--max); margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-.brand { font: 700 22px/1 var(--serif); letter-spacing: -.01em; color: var(--ink); text-decoration: none; margin-right: 8px; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.hwrap { max-width: var(--wide); margin: 0 auto; padding: 0 24px; height: var(--head); display: flex; align-items: center; gap: 18px; }
+.brand { font: 700 21px/1 var(--serif); letter-spacing: -.01em; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .brand:hover { color: var(--ink); }
-.lamp { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: none; }
-.lamp.live { display: block; animation: blink 1.2s infinite; }
+.brand .mark { width: 28px; height: 28px; flex: none; }
+.brand .mark rect.on { fill: var(--ink); }
+.brand .mark rect.off { fill: var(--line2); }
+.brand .mark .lamp rect { fill: var(--accent); }
+.lamp.live { animation: blink 1.2s infinite; }   /* the top row blinks while an update runs */
 @keyframes blink { 50% { opacity: .25; } }
-.seg { display: flex; background: var(--sunk); border-radius: 10px; padding: 3px; }
-.seg button { height: 34px; padding: 0 14px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-weight: 600; font-size: 13px; white-space: nowrap; }
-.seg button[aria-checked=true] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-.search { flex: 1 1 280px; max-width: 520px; display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line2); border-radius: 10px; padding: 0 12px; height: 40px; }
+nav.tabs { display: flex; gap: 2px; }
+nav.tabs button { height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-weight: 600; white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+nav.tabs button:hover { color: var(--ink); background: var(--chip); }
+nav.tabs button[aria-current=page] { color: var(--ink); background: var(--sunk); }
+nav.tabs .n { font-weight: 400; color: var(--muted); font-size: 12px; }
+.search { position: relative; flex: 1 1 260px; max-width: 460px; }
+.search label { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line2); border-radius: 10px; padding: 0 10px 0 12px; height: 38px; }
+.search label:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
 .search svg { color: var(--muted); width: 16px; height: 16px; }
 .search input { border: 0; outline: none; background: transparent; flex: 1; min-width: 0; }
-.search:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
 .search kbd { font: 11px var(--sans); color: var(--muted); border: 1px solid var(--line2); border-radius: 4px; padding: 1px 6px; }
+.sugg { position: absolute; left: 0; right: 0; top: calc(100% + 6px); background: var(--surface); border: 1px solid var(--line2); border-radius: 12px; box-shadow: 0 14px 40px rgba(0,0,0,.16); padding: 6px; z-index: 25; list-style: none; margin: 0; }
+.sugg[hidden] { display: none; }
+.sugg li button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 0; border-radius: 8px; background: none; text-align: left; }
+.sugg li button[aria-selected=true], .sugg li button:hover { background: var(--chip); }
+.sugg .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.sugg .ty { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.sugg .hint { padding: 6px 10px 4px; font-size: 12px; color: var(--muted); }
 .hright { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-.status { font-size: 13px; color: var(--muted); white-space: nowrap; }
-.btn { height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-weight: 600; font-size: 13px; white-space: nowrap; }
-.btn:hover { border-color: var(--muted); }
+.status { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.sel { height: 38px; padding: 0 30px 0 12px; border-radius: 10px; border: 1px solid var(--line2); background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a8d94' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center; font-weight: 600; font-size: 13px; appearance: none; -webkit-appearance: none; }
+.btn { height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-weight: 600; font-size: 13px; white-space: nowrap; text-decoration: none; }
+.btn:hover { border-color: var(--muted); color: var(--ink); }
 .btn:disabled { opacity: .5; cursor: default; }
-.btn.icon { width: 40px; padding: 0; }
+.btn.icon { width: 38px; padding: 0; }
 .btn.dark { background: var(--inv); color: var(--on-inv); border-color: var(--inv); }
 .btn.dark:hover { opacity: .9; }
-.btn.big { height: 44px; padding: 0 18px; border-radius: 12px; font-size: 14px; }
-.btn svg.f { width: 14px; height: 14px; }
-.only-phone { display: none !important; }
+.btn svg.f { width: 13px; height: 13px; }
+.btn[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
 
 /* ======================================================================
-   Layout + rail
+   Page frames
    ====================================================================== */
-.layout { max-width: var(--max); margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; align-items: start; }
-main { min-width: 0; display: flex; flex-direction: column; gap: 40px; padding-bottom: calc(var(--barh) + 40px); }
+.page { max-width: var(--max); margin: 0 auto; padding: 20px 24px calc(var(--barh) + 48px); display: flex; flex-direction: column; gap: 26px; }
+.page.wide { max-width: var(--wide); }
 main:focus { outline: none; }
-nav.rail { position: sticky; top: 92px; max-height: calc(100vh - 92px - var(--barh)); overflow-y: auto; display: flex; flex-direction: column; gap: 26px; padding-bottom: 24px; scrollbar-width: thin; }
-.rail h2 { margin: 0 0 8px 12px; }
-.navlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
-.navlist button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); text-align: left; }
-.navlist button:hover { background: var(--chip); }
-.navlist button[aria-pressed=true] { background: var(--sunk); font-weight: 600; }
-.navlist button:disabled { opacity: .4; cursor: default; background: none; }
-.navlist .l { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.navlist .l span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.navlist .n { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 400; }
-.navlist.main button { padding: 9px 12px; }
-.navlist.main button[aria-pressed=true] { background: var(--inv); color: var(--on-inv); }
-.navlist.main button[aria-pressed=true] .n { color: inherit; opacity: .7; }
-.dot { width: 8px; height: 8px; border-radius: 2px; flex: none; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 12px; }
-.chip { padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink); font-size: 13px; white-space: nowrap; }
-.chip:hover { border-color: var(--muted); }
-.chip[aria-pressed=true] { background: var(--inv); border-color: var(--inv); color: var(--on-inv); }
-.chip .n { opacity: .65; margin-left: 4px; font-variant-numeric: tabular-nums; }
-.check { display: flex; align-items: center; gap: 10px; padding-left: 12px; font-size: 13px; cursor: pointer; }
-.check input { width: 16px; height: 16px; accent-color: var(--inv); margin: 0; }
-
-/* ======================================================================
-   Overview: big stories
-   ====================================================================== */
-.h-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; margin-bottom: 14px; }
-.h-serif { margin: 0; font: 700 28px/1.1 var(--serif); letter-spacing: -.01em; }
-.sub { color: var(--muted); font-size: 13px; }
-.stories { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
-.story { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 11px; min-width: 0; }
-.story-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
-.story-top .rank { font-weight: 600; color: var(--accent); }
-.story-name { border: 0; background: none; padding: 0; text-align: left; color: var(--ink); font-size: 19px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
-.story-name:hover { color: var(--accent); }
-.cover { display: flex; flex-direction: column; gap: 6px; }
-.cover-bar { display: flex; gap: 3px; }
-.cover-bar i { flex: 1; height: 8px; border-radius: 2px; background: var(--chip); }
-.cover-lbl { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
-.cover-lbl strong { color: var(--ink); font-weight: 600; }
-.chans { display: flex; gap: 4px; flex-wrap: wrap; }
-.chans span { font-size: 11px; padding: 2px 6px; border-radius: 4px; background: var(--chip); color: var(--ink2); }
-.story .meta { font-size: 13px; color: var(--muted); }
-.story .btn { margin-top: auto; height: 38px; width: 100%; }
-
-/* ======================================================================
-   Sections + cards
-   ====================================================================== */
-.sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; border-top: 2px solid var(--ink); padding-top: 12px; flex-wrap: wrap; }
-.sec-head h2 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 10px; }
-.sec-head .n { color: var(--muted); }
-.sec-head .more-link { margin-left: auto; font-weight: 600; border: 0; background: none; color: var(--accent); padding: 0; }
-.sec-head .more-link:hover { color: var(--accent-h); }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px 18px; }
-.card { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
-.card.watched { opacity: .55; }
-.thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 10px; background: var(--sunk); overflow: hidden; }
-.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.thumb::before { content: ""; position: absolute; inset: 0 0 55% 0; background: linear-gradient(rgba(0,0,0,.45), transparent); pointer-events: none; }
-.thumb .chn { position: absolute; left: 10px; top: 8px; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: rgba(255,255,255,.92); text-transform: uppercase; }
-.thumb .from { position: absolute; left: 8px; bottom: 8px; font-size: 11px; padding: 2px 6px; border-radius: 4px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-variant-numeric: tabular-nums; }
-.thumb .dur { position: absolute; right: 8px; bottom: 8px; font-size: 11px; padding: 2px 6px; border-radius: 4px; background: rgba(0,0,0,.75); color: #fff; font-variant-numeric: tabular-nums; }
-.thumb .prog { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--accent); }
-.thumb .eq { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.45); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
-.card.playing .thumb { outline: 3px solid var(--accent); outline-offset: 2px; }
-.ttl { color: var(--ink); text-decoration: none; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
-.ttl:hover { color: var(--accent); }
-.guests { font-size: 12.5px; color: var(--ink2); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-.meta { font-size: 12.5px; color: var(--muted); }
-.meta .show { border: 0; background: none; padding: 0; color: var(--accent); font-size: inherit; text-align: left; }
-.meta .show:hover { color: var(--accent-h); text-decoration: underline; }
-.foot { display: flex; align-items: center; gap: 4px 6px; flex-wrap: wrap; }
-.fmt { font-size: 11.5px; padding: 2px 7px; border-radius: 4px; border: 1px solid var(--line2); color: var(--ink2); white-space: nowrap; }
-.tag { border: 0; background: none; padding: 0 2px; font-size: 12px; color: var(--accent); }
-.tag:hover { color: var(--accent-h); text-decoration: underline; }
-.acts { margin-left: auto; display: flex; gap: 0; }
-.act { width: 32px; height: 32px; display: grid; place-items: center; border: 0; background: transparent; border-radius: 6px; color: var(--muted); flex: none; }
-.act:hover { background: var(--chip); color: var(--ink); }
-.act[aria-pressed=true] { color: var(--accent); }
-.act[aria-pressed=true] svg.fillable { fill: currentColor; }
-.act:disabled { opacity: .35; cursor: default; background: none; }
-.btn.more { align-self: center; margin-top: 8px; }
+.h-serif { margin: 0; font: 700 24px/1.1 var(--serif); letter-spacing: -.01em; }
+.sec { display: flex; align-items: baseline; gap: 8px 14px; flex-wrap: wrap; }
+.sec .r { margin-left: auto; }
 .empty { padding: 60px 0; text-align: center; color: var(--muted); }
 .empty strong { display: block; color: var(--ink); font: 700 20px/1.3 var(--serif); margin-bottom: 6px; }
-
-/* filter pills */
-.pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: -20px; }
-.pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px 5px 12px; border-radius: 999px; border: 1px solid var(--inv); background: var(--inv); color: var(--on-inv); font-size: 13px; max-width: 100%; }
-.pill span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pill svg { width: 14px; height: 14px; }
 .linkish { border: 0; background: none; padding: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; font-size: 13px; }
 
+/* filter bar: categories + one filter menu */
+.fbar { display: flex; gap: 8px; align-items: flex-start; }
+.cats { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink); font-size: 13px; white-space: nowrap; }
+.chip:hover { border-color: var(--muted); }
+.chip[aria-pressed=true] { background: var(--inv); border-color: var(--inv); color: var(--on-inv); }
+.chip .n { opacity: .6; font-variant-numeric: tabular-nums; }
+.chip:disabled { opacity: .45; cursor: default; }
+.chip svg { width: 15px; height: 15px; }
+.fwrap { position: relative; flex: none; }
+.fbtn[aria-expanded=true] { border-color: var(--ink); }
+.fbtn .badge { background: var(--accent); color: var(--on-accent); border-radius: 999px; font-size: 11px; font-weight: 700; padding: 0 6px; }
+.fpanel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 22; width: 360px; background: var(--surface); border: 1px solid var(--line2); border-radius: 14px; box-shadow: 0 16px 48px rgba(0,0,0,.18); padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.fpanel[hidden] { display: none; }
+.fpanel .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fpanel h3 { margin: 0 0 6px; }
+.fpanel .fhead { display: flex; justify-content: space-between; align-items: center; }
+.check { display: flex; align-items: center; gap: 10px; font-size: 13.5px; cursor: pointer; }
+.check input { width: 16px; height: 16px; accent-color: var(--inv); margin: 0; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: -14px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 12px; border-radius: 999px; border: 0; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 600; max-width: 100%; }
+.pill span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pill svg { width: 14px; height: 14px; }
+
 /* ======================================================================
-   Topic + show pages
+   Big stories (compact rows)
    ====================================================================== */
-.hero { display: flex; flex-wrap: wrap; gap: 20px 24px; align-items: flex-end; justify-content: space-between; }
-.hero > div:first-child { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.hero h1 { margin: 0; font: 700 clamp(34px, 5vw, 52px)/1 var(--serif); letter-spacing: -.02em; overflow-wrap: anywhere; }
-.hero .stats { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--ink2); font-size: 15px; }
+.brief { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.brow { display: grid; grid-template-columns: 26px minmax(0, 1fr) 170px 170px 36px; gap: 16px; align-items: center; padding: 10px 14px 10px 16px; border-top: 1px solid var(--row); }
+.brow:first-child { border-top: 0; }
+.brow .n { font: 700 17px/1 var(--serif); color: var(--accent); }
+.bt { border: 0; background: none; padding: 0; text-align: left; color: var(--ink); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bt > span { font-weight: 700; font-size: 15.5px; overflow-wrap: anywhere; }
+.bt:hover > span { color: var(--accent); }
+.bt small { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.cover-bar { display: flex; gap: 2px; }
+.cover-bar i { flex: 1; height: 7px; border-radius: 1.5px; background: var(--chip); }
+.bs { font-size: 12.5px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.play { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line2); background: var(--surface); color: var(--ink); display: grid; place-items: center; flex: none; }
+.play:hover { background: var(--inv); color: var(--on-inv); border-color: var(--inv); }
+.play svg { width: 13px; height: 13px; }
+
+/* ======================================================================
+   Video rows (the same row on every page)
+   ====================================================================== */
+.fgroup { display: flex; flex-direction: column; }
+.gh { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0; padding: 0 4px 8px; border-bottom: 2px solid var(--ink); font-size: 13px; }
+.gh .l { font-weight: 700; letter-spacing: .01em; }
+.gh .r { color: var(--muted); font-weight: 400; font-size: 12.5px; }
+.gh .new { color: var(--accent); font-weight: 600; }
+.rows { list-style: none; margin: 0 0 22px; padding: 0; }
+.row { border-bottom: 1px solid var(--row); position: relative; }
+.rin { display: grid; grid-template-columns: 50px 128px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 10px 6px; background: var(--bg); border-radius: 8px; position: relative; transition: transform .18s ease; }
+.rin:hover { background: var(--chip); }
+.row.watched > .rin { opacity: .55; }
+.tm { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; padding-top: 2px; white-space: nowrap; }
+.row.new > .rin .tm::before, .part.new .tc::after { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin: 0 5px 1px 0; vertical-align: middle; }
+.part.new .tc::after { margin: 0 0 1px 5px; }
+.th { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; background: var(--sunk); overflow: hidden; }
+.th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.th .from { position: absolute; left: 4px; top: 4px; font-size: 10px; padding: 1px 4px; border-radius: 3px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.th .dur { position: absolute; right: 5px; bottom: 5px; font-size: 10.5px; padding: 1px 5px; border-radius: 3px; background: rgba(0,0,0,.78); color: #fff; font-variant-numeric: tabular-nums; }
+.th .prog { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--accent); }
+.th .eq { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.5); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+.row.playing > .rin .th { outline: 3px solid var(--accent); outline-offset: 1px; }
+.rb { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ttl { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14.5px; line-height: 1.3; overflow-wrap: anywhere; }
+.ttl:hover { color: var(--accent); }
+.guests { font-size: 12.5px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mt { font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; }
+.mt .sep::before { content: "·"; }
+.mt .ch { color: var(--ink2); font-weight: 600; }
+.mt .show { border: 0; background: none; padding: 0; color: var(--ink2); font-size: inherit; text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 3px; }
+.mt .show:hover { color: var(--accent); text-decoration-color: currentColor; }
+.tag { border: 0; background: none; padding: 0; font-size: 12.5px; color: var(--accent); }
+.tag:hover { color: var(--accent-h); text-decoration: underline; }
+.ra { display: flex; gap: 0; opacity: 0; transition: opacity .12s; }
+.rin:hover .ra, .rin:focus-within .ra, .row.acts-open .ra { opacity: 1; }
+.act { width: 32px; height: 32px; display: grid; place-items: center; border: 0; background: transparent; border-radius: 6px; color: var(--muted); flex: none; }
+.act:hover { background: var(--surface); color: var(--ink); }
+.act[aria-pressed=true] { color: var(--accent); }
+.act[aria-pressed=true] svg.fillable { fill: currentColor; }
+.mbtn { display: none; }
+/* swipe feedback (touch) */
+.row[data-sw], .part[data-sw] { background: var(--accent); border-radius: 8px; }
+.row[data-sw]::after, .part[data-sw]::after { position: absolute; top: 50%; translate: 0 -50%; color: var(--on-accent); font-weight: 700; font-size: 12px; }
+.row[data-sw=q]::after, .part[data-sw=q]::after { content: "+ Опашка"; right: 14px; }
+.row[data-sw=w]::after, .part[data-sw=w]::after { content: "✓ Изгледано"; left: 14px; }
+.row[data-sw=w], .part[data-sw=w] { background: var(--inv); }
+.row[data-sw=w]::after, .part[data-sw=w]::after { color: var(--on-inv); }
+
+/* long show = one row with its parts inside */
+.gacts { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; }
+.lnk { border: 0; background: none; padding: 0; color: var(--accent); font-weight: 600; font-size: 12.5px; display: inline-flex; align-items: center; gap: 5px; }
+.lnk:hover { color: var(--accent-h); }
+.lnk svg { width: 11px; height: 11px; }
+.parts { list-style: none; margin: -4px 0 10px calc(50px + 14px + 6px); padding: 0 0 0 12px; border-left: 2px solid var(--line2); }
+.part { position: relative; }
+.part .rin { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 5px 6px; align-items: center; }
+.pa { display: grid; grid-template-columns: 62px minmax(0, 1fr) 92px 44px; gap: 10px; align-items: baseline; text-decoration: none; color: var(--ink); min-width: 0; }
+.pa:hover .pt { color: var(--accent); }
+.pa .tc { font-size: 12px; color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 600; }
+.pa .pt { font-size: 13.5px; line-height: 1.3; overflow-wrap: anywhere; }
+.pa .pg { color: var(--muted); font-size: 12.5px; }
+.pa .pc { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.pa .pd { font-size: 12px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.part.watched .pa { opacity: .55; }
+.part.playing .pt { color: var(--accent); font-weight: 700; }
+.part.playing .tc::before { content: "▶ "; }
+.part .ra .act { width: 28px; height: 28px; }
+.more-parts { margin: 4px 0 0 6px; border: 0; background: none; padding: 4px 0; color: var(--muted); font-size: 12.5px; font-weight: 600; display: inline-flex; gap: 4px; align-items: center; }
+.more-parts:hover { color: var(--ink); }
+.more-parts svg { width: 14px; height: 14px; }
+.btn.more { align-self: center; }
+
+/* ======================================================================
+   Topic / show / saved headers
+   ====================================================================== */
+.hero { display: flex; flex-direction: column; gap: 12px; padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+.hero h1 { margin: 0; font: 700 clamp(32px, 5vw, 50px)/1 var(--serif); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.hero .stats { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--ink2); font-size: 15px; }
 .hero .stats .m { color: var(--muted); }
-.hero .acts-row { display: flex; flex-wrap: wrap; gap: 10px; }
-.hero.ruled { border-bottom: 2px solid var(--ink); padding-bottom: 18px; }
-.related { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: -14px; }
-.related .lbl { color: var(--muted); font-size: 13px; margin-right: 4px; }
-.related .chip { padding: 6px 12px; }
-.split { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
-.fbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; padding: 0; align-items: center; }
-.fbar-lbl { color: var(--muted); font-size: 13px; margin-right: 4px; }
-.day h3 .n { color: var(--muted); font-weight: 400; }
-.day h3 { margin: 0 0 4px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-.day { margin-bottom: 24px; }
-.trow-list { list-style: none; margin: 0; padding: 0; }
-.trow { display: grid; grid-template-columns: 52px 112px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--row); }
-.trow.watched { opacity: .55; }
-.trow.playing .thumb { outline: 3px solid var(--accent); outline-offset: 1px; }
-.trow .tm { color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 2px; }
-.trow .thumb { border-radius: 8px; }
-.trow .thumb::before, .trow .thumb .chn { display: none; }
-.trow .thumb .dur { right: 5px; bottom: 5px; font-size: 10.5px; padding: 1px 5px; }
-.trow .thumb .from { left: 4px; bottom: auto; top: 4px; font-size: 10px; padding: 1px 4px; }
-.trow .body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.trow .end { display: flex; align-items: center; gap: 4px; }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
-.panel h2 { margin: 0 0 12px; font-size: 15px; }
-.side { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 92px; }
-.bars { display: flex; align-items: flex-end; gap: 3px; height: 80px; }
-.bars div { flex: 1; background: var(--line2); border-radius: 2px 2px 0 0; min-height: 2px; }
-.bars div.last { background: var(--accent); }
-.bars-lbl { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
-.who { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.hero .acts-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.back { border: 0; background: none; color: var(--accent); padding: 0; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; }
+.cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+.cell { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 6px 9px 7px; text-align: left; font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.cell span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cell b { font-size: 17px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cell.y { color: var(--ink); background: color-mix(in srgb, var(--c) 13%, var(--surface)); border-color: color-mix(in srgb, var(--c) 30%, var(--surface)); }
+.cell.y b { color: var(--c); }
+.cell[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.cell:disabled { opacity: .6; cursor: default; }
+.related { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.related .lbl { color: var(--muted); font-size: 13px; margin-right: 2px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 36px; align-items: start; }
+.side { display: flex; flex-direction: column; gap: 22px; position: sticky; top: calc(var(--head) + 20px); }
+.side h2 { margin: 0 0 8px; font-size: 14px; }
+.who { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
 .who li { display: flex; justify-content: space-between; gap: 10px; }
+.who button { border: 0; background: none; padding: 0; text-align: left; color: var(--ink); font-weight: 600; }
+.who button:hover { color: var(--accent); }
 .who .r { font-size: 12.5px; color: var(--muted); }
-.chbar { display: grid; grid-template-columns: 110px 1fr 28px; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 13px; }
-.chbar span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.chbar .track { height: 8px; border-radius: 4px; background: var(--chip); }
-.chbar .track div { height: 8px; border-radius: 4px; background: var(--ink); }
-.chbar .c { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* topics list */
+.tlist { list-style: none; margin: 0; padding: 0; }
+.tlist li { display: grid; grid-template-columns: minmax(0, 1fr) 170px 90px 80px 36px; gap: 16px; align-items: center; padding: 10px 6px; border-bottom: 1px solid var(--row); }
+.tlist .c { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; text-align: right; }
+.tlist .star { color: var(--accent); margin-left: 6px; }
 
 /* shows page */
-.shows-layout { max-width: var(--max); margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: start; }
-.shows-nav { position: sticky; top: 92px; max-height: calc(100vh - 92px - var(--barh) - 16px); overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 14px; scrollbar-width: thin; }
-.shows-nav .search { max-width: none; flex: none; height: 40px; }
-.shows-nav .chips { padding-left: 0; }
-.shows-nav .chip { font-size: 12.5px; padding: 5px 10px; }
-.shows-nav h2 { margin: 0 0 6px; }
-.shows-nav .navlist button { padding: 7px 10px; }
-.shows-nav .navlist .ch { color: var(--muted); font-size: 12px; font-weight: 400; margin-left: 4px; }
-.dashed { margin-top: 6px; width: 100%; height: 36px; border-radius: 8px; border: 1px dashed var(--line2); background: transparent; color: var(--ink2); }
-.hgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-.hcard { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; position: relative; }
-.hcard.watched { opacity: .55; }
-.hcard.playing { border-color: var(--accent); }
-.hcard .thumb { border-radius: 8px; }
-.hcard .thumb::before, .hcard .thumb .chn { display: none; }
-.hcard .body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.hcard .acts { margin: auto 0 0 auto; }
-.back { border: 0; background: none; color: var(--accent); padding: 0; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
-
-/* topics page */
-.tlist { list-style: none; margin: 0; padding: 0; }
-.tlist li { display: grid; grid-template-columns: minmax(0, 1fr) 180px 90px 90px auto; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--row); }
-.tlist .story-name { font-size: 17px; }
-.tlist .cover-bar i { height: 10px; }
-.tlist .c { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; }
-.tlist .star { color: var(--accent); margin-left: 6px; font-size: 14px; }
+.shows-layout { max-width: var(--wide); margin: 0 auto; padding: 20px 24px calc(var(--barh) + 48px); display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 36px; align-items: start; }
+.shows-nav { position: sticky; top: calc(var(--head) + 16px); max-height: calc(100vh - var(--head) - var(--barh) - 32px); overflow-y: auto; display: flex; flex-direction: column; gap: 16px; scrollbar-width: thin; padding-right: 4px; }
+.shows-nav label { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line2); border-radius: 10px; padding: 0 12px; height: 38px; position: sticky; top: 0; z-index: 1; }
+.shows-nav label:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+.shows-nav label input { border: 0; outline: none; background: transparent; flex: 1; min-width: 0; }
+.shows-nav label svg { color: var(--muted); width: 16px; height: 16px; }
+.slist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+.slist button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); text-align: left; }
+.slist button:hover { background: var(--chip); }
+.slist button[aria-pressed=true] { background: var(--inv); color: var(--on-inv); }
+.slist button[aria-pressed=true] .n { color: inherit; opacity: .7; }
+.slist .n { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12.5px; }
+.slist .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sgroup h2 { margin: 0 0 4px 10px; }
 
 /* ======================================================================
-   Player bar (dark)
+   Watch view (large player, desktop)
+   ====================================================================== */
+.watch { background: var(--bar); color: var(--bar-ink); border-bottom: 1px solid var(--bar-line); }
+.watch[hidden] { display: none; }
+.wv-in { max-width: var(--wide); margin: 0 auto; padding: 14px 24px 22px; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; }
+.wv-stage { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.wv-top { display: flex; align-items: center; gap: 10px; color: var(--bar-muted); font-size: 12px; }
+.wv-slot { width: min(100%, calc((100vh - var(--head) - var(--barh) - 150px) * 16 / 9)); aspect-ratio: 16 / 9; background: #000; border-radius: 12px; }
+.wv-info { display: flex; flex-direction: column; gap: 6px; max-width: 900px; }
+.wv-kick { font-size: 12px; color: var(--bar-acc); font-weight: 600; }
+.wv-t { margin: 0; font: 700 22px/1.25 var(--serif); letter-spacing: -.01em; }
+.wv-m { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 13px; color: var(--bar-muted); align-items: center; }
+.wv-m .show { border: 0; background: none; padding: 0; color: var(--bar-ink); text-decoration: underline; text-decoration-color: var(--bar-line); text-underline-offset: 3px; font-size: inherit; }
+.wv-info p { margin: 0; font-size: 13.5px; color: var(--bar-muted); max-height: 6.2em; overflow: auto; white-space: pre-line; }
+.wv-info .guests { color: var(--bar-ink); white-space: normal; }
+.tags-dark { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.tags-dark button { border: 0; background: none; padding: 0; font-size: 12.5px; color: var(--bar-acc); }
+.tags-dark button:hover { text-decoration: underline; }
+.wv-side { background: var(--bar-sunk); border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; max-height: calc(100vh - var(--head) - var(--barh) - 40px); align-self: start; position: sticky; top: calc(var(--head) + 14px); }
+.wv-side .strip { padding: 12px 16px 0; margin: 0; }
+.obtn { height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--bar-line); background: transparent; color: var(--bar-ink); font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.obtn:hover { border-color: var(--bar-muted); }
+.obtn svg { width: 15px; height: 15px; }
+
+/* the one video element; moved over a slot with CSS only (never re-parented) */
+.plv { position: fixed; left: -9999px; top: 0; width: 320px; height: 180px; background: #000; overflow: hidden; border-radius: 6px; z-index: 31; }
+.plv[hidden] { display: none; }
+.plv.abs { border-radius: 12px; z-index: 15; }
+.plv.sheet { border-radius: 10px; z-index: 46; }
+.plv iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* ======================================================================
+   Mini player bar (dark)
    ====================================================================== */
 .player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--bar); color: var(--bar-ink); border-top: 1px solid var(--bar-line); }
 .player[hidden] { display: none; }
-.pl-in { max-width: var(--max); margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 18px; min-height: var(--barh); }
-.pl-video { width: 96px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #000; flex: none; }
-.pl-video iframe { width: 100%; height: 100%; border: 0; display: block; }
-.pl-video.big { position: fixed; right: 24px; bottom: calc(var(--barh) + 14px); width: min(520px, calc(100vw - 48px)); border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.45); z-index: 31; }
-.pl-info { flex: 1 1 240px; min-width: 0; border: 0; background: none; color: inherit; text-align: left; padding: 0; }
+.pl-in { max-width: var(--wide); margin: 0 auto; padding: 8px 24px; display: flex; align-items: center; gap: 16px; min-height: var(--barh); }
+.pl-slot { position: relative; width: 96px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #000; flex: none; border: 0; padding: 0; }
+.pl-slot img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .7; }
+.pl-slot .exp { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+.pl-info { flex: 1 1 220px; min-width: 0; border: 0; background: none; color: inherit; text-align: left; padding: 0; }
 .pl-info .t { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pl-info .s { display: block; font-size: 12px; color: var(--bar-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pl-ctrl { display: flex; align-items: center; gap: 4px; }
-.pb { width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: var(--bar-ink); font-size: 12px; font-weight: 600; display: grid; place-items: center; flex: none; }
+.pb { width: 38px; height: 38px; border-radius: 50%; border: 0; background: transparent; color: var(--bar-ink); font-size: 12px; font-weight: 600; display: grid; place-items: center; flex: none; }
 .pb:hover { background: var(--bar-sunk); }
 .pb:disabled { opacity: .35; cursor: default; background: none; }
-.pb.main { width: 44px; height: 44px; background: var(--bar-ink); color: var(--bar); }
+.pb.main { width: 42px; height: 42px; background: var(--bar-ink); color: var(--bar); }
 .pb.main:hover { opacity: .9; background: var(--bar-ink); }
-.pb svg { width: 18px; height: 18px; }
-.pb.main svg { width: 16px; height: 16px; }
-.pl-prog { flex: 1 1 200px; display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--bar-muted); font-variant-numeric: tabular-nums; }
+.pb svg { width: 17px; height: 17px; }
+.pb.main svg { width: 15px; height: 15px; }
+.pl-prog { flex: 1 1 180px; display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--bar-muted); font-variant-numeric: tabular-nums; }
 .track2 { flex: 1; height: 14px; display: flex; align-items: center; cursor: pointer; }
 .track2 > div { flex: 1; height: 4px; border-radius: 2px; background: var(--bar-line); position: relative; }
 .track2 > div > div { position: absolute; left: 0; top: 0; height: 4px; border-radius: 2px; background: var(--bar-acc); }
 .pl-extra { display: flex; align-items: center; gap: 6px; }
-.ob { height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--bar-line); background: transparent; color: var(--bar-ink); font-size: 12px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
-.ob:hover { border-color: var(--bar-muted); }
+.ob { height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--bar-line); background: transparent; color: var(--bar-ink); font-size: 12px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.ob:hover { border-color: var(--bar-muted); color: var(--bar-ink); }
 .ob[aria-pressed=true] { border-color: var(--bar-acc); color: var(--bar-acc); }
 .ob svg { width: 14px; height: 14px; }
 .ob.ic { width: 32px; padding: 0; justify-content: center; }
@@ -292,139 +348,130 @@ nav.rail { position: sticky; top: 92px; max-height: calc(100vh - 92px - var(--ba
 .pl-line { display: none; }
 .sheet-only { display: none !important; }
 
-/* now-playing panel (desktop popover; inside the sheet on phones) */
-.pl-panel { position: fixed; right: max(24px, calc((100vw - var(--max)) / 2 + 24px)); bottom: calc(var(--barh) + 12px); z-index: 32; width: 420px; max-height: calc(100vh - var(--barh) - 110px);
+/* queue drawer (desktop, mini mode) and shared dark list styles */
+.pl-panel { position: fixed; right: max(24px, calc((100vw - var(--wide)) / 2 + 24px)); bottom: calc(var(--barh) + 12px); z-index: 32; width: 420px; max-height: calc(100vh - var(--barh) - 110px);
   background: var(--bar); color: var(--bar-ink); border: 1px solid var(--bar-line); border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,.4); display: flex; flex-direction: column; overflow: hidden; }
 .pl-panel[hidden] { display: none; }
-.now { padding: 16px 18px 12px; display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid var(--bar-line); }
-.now .k { font-size: 12px; color: var(--bar-acc); font-weight: 600; }
-.now h3 { margin: 0; font-size: 16px; line-height: 1.3; }
-.now p { margin: 0; font-size: 13px; color: var(--bar-muted); max-height: 7em; overflow: auto; }
-.now .tags-dark { display: flex; flex-wrap: wrap; gap: 4px 8px; }
-.now .tags-dark button { border: 0; background: none; padding: 0; font-size: 12px; color: var(--bar-acc); }
-.now a { color: var(--bar-acc); font-size: 12.5px; font-weight: 600; text-decoration: none; }
-.strip { display: flex; gap: 2px; margin-top: 6px; }
-.strip button { height: 6px; border: 0; padding: 0; border-radius: 1px; background: var(--bar-sunk); min-width: 3px; }
-.strip button.past { background: #5A5D66; }
-.strip button.on { background: var(--bar-acc); }
-.tabs { display: flex; gap: 20px; padding: 0 18px; border-bottom: 1px solid var(--bar-line); align-items: center; }
-.tabs [role=tab] { padding: 10px 0; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--bar-muted); font-size: 13px; }
-.tabs [role=tab][aria-selected=true] { border-bottom-color: var(--bar-ink); color: var(--bar-ink); font-weight: 600; }
-.tabs .clr { margin-left: auto; border: 0; background: none; color: var(--bar-muted); font-size: 12px; text-decoration: underline; padding: 0; }
+.strip { display: flex; gap: 2px; }
+.strip button { height: 7px; border: 0; padding: 0; border-radius: 1px; background: var(--bar-line); min-width: 3px; opacity: .55; }
+.strip button.past { opacity: .3; }
+.strip button.on { opacity: 1; outline: 2px solid var(--bar-ink); outline-offset: 1px; }
+.dtabs { display: flex; gap: 20px; padding: 0 16px; border-bottom: 1px solid var(--bar-line); align-items: center; flex: none; }
+.dtabs [role=tab] { padding: 11px 0 9px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--bar-muted); font-size: 13px; }
+.dtabs [role=tab][aria-selected=true] { border-bottom-color: var(--bar-ink); color: var(--bar-ink); font-weight: 600; }
+.dtabs .clr { margin-left: auto; border: 0; background: none; color: var(--bar-muted); font-size: 12px; text-decoration: underline; padding: 0; }
 .plist { list-style: none; margin: 0; padding: 4px 0; overflow-y: auto; flex: 1 1 auto; min-height: 80px; scrollbar-width: thin; }
-.plist li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 0 12px 0 0; }
-.plist li.on { background: var(--bar-sunk); }
+.plist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: start; padding: 0 10px 0 0; }
+.plist li.on { background: var(--bar-line); }
 .plist li.past { opacity: .55; }
-.plist .go { grid-column: 1 / 3; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; text-align: left; border: 0; background: none; color: inherit; padding: 9px 0 9px 18px; }
-.plist .at { font-size: 12px; color: var(--bar-muted); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.plist .go { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; text-align: left; border: 0; background: none; color: inherit; padding: 9px 0 9px 16px; min-width: 0; }
+.plist .at { font-size: 12px; color: var(--bar-muted); font-variant-numeric: tabular-nums; padding-top: 1px; display: flex; gap: 5px; align-items: center; }
 .plist .tt { font-size: 13.5px; line-height: 1.3; }
 .plist li.on .tt { color: var(--bar-acc); font-weight: 700; }
 .plist .gg { display: block; font-size: 11.5px; color: var(--bar-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .plist .x { align-self: center; width: 28px; height: 28px; border: 0; background: none; color: var(--bar-muted); border-radius: 6px; display: grid; place-items: center; }
 .plist .x:hover { background: var(--bar-line); color: var(--bar-ink); }
-.plist .d { font-size: 11.5px; color: var(--bar-muted); padding-top: 11px; white-space: nowrap; }
-.plist .emp { display: block; padding: 14px 18px; color: var(--bar-muted); font-size: 13px; }
+.plist .d { font-size: 11.5px; color: var(--bar-muted); padding-top: 10px; white-space: nowrap; }
+.plist .emp { display: block; padding: 14px 16px; color: var(--bar-muted); font-size: 13px; }
+.cont { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--bar-line); font-size: 12.5px; color: var(--bar-muted); cursor: pointer; flex: none; }
+.cont input { accent-color: var(--bar-acc); margin: 0; }
 
 /* toast */
 .toast { position: fixed; left: 50%; bottom: calc(var(--barh) + 20px); translate: -50% 0; background: var(--inv); color: var(--on-inv); padding: 9px 16px; border-radius: 999px; font-size: 13.5px; z-index: 50; opacity: 0; pointer-events: none; transition: opacity .2s; }
 .toast.show { opacity: 1; }
 body:not(.playing-on) .toast { bottom: 24px; }
-
-/* sheet backdrop for phone filters */
 .scrim { display: none; }
 .bottom-nav { display: none; }
 
 /* ======================================================================
    Mid widths
    ====================================================================== */
-@media (max-width: 1200px) {
+@media (max-width: 1280px) { .status { display: none; } }
+@media (max-width: 1100px) {
   .split { grid-template-columns: minmax(0, 1fr); }
-  .side { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .side { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .wv-in { grid-template-columns: minmax(0, 1fr) 320px; }
   .pl-extra .wide-only { display: none; }
-  .tlist li { grid-template-columns: minmax(0, 1fr) 140px 70px auto; }
-  .tlist li .c.t { display: none; }
+  .brow { grid-template-columns: 26px minmax(0, 1fr) 130px 36px; }
+  .brow .bs { display: none; }
+  nav.tabs .n { display: none; }
 }
-@media (max-width: 1000px) {
+@media (max-width: 960px) {
   .pl-prog { display: none; }
+  .wv-in { grid-template-columns: minmax(0, 1fr); }
+  .wv-side { position: static; max-height: 420px; }
+  .tlist li { grid-template-columns: minmax(0, 1fr) 120px 70px 36px; }
+  .tlist li .c.t { display: none; }
+  .search kbd { display: none; }
+}
+@media (hover: none) {
+  .ra { display: none; }
+  .row.acts-open .ra, .part.acts-open .ra { display: flex; }
+  .mbtn { display: grid; width: 32px; height: 32px; place-items: center; border: 0; background: none; color: var(--muted); border-radius: 6px; font-size: 16px; line-height: 1; }
 }
 
 /* ======================================================================
    Phone
    ====================================================================== */
 @media (max-width: 760px) {
-  :root { --barh: 60px; --nav: 62px; }
+  :root { --barh: 60px; --nav: 60px; --head: 56px; }
   .only-phone { display: revert !important; }
   .only-desk { display: none !important; }
-  .hwrap { padding: 12px 16px 10px; gap: 10px; }
-  .brand { font-size: 20px; flex: 1; }
-  .hright { gap: 0; }
-  .hright .btn { border: 0; background: none; width: 44px; height: 44px; }
-  .seg { order: 5; flex: 1 1 100%; }
-  .seg button { flex: 1; padding: 0 8px; }
-  header .search { order: 6; flex: 1 1 100%; max-width: none; display: none; }
-  body.searching header .search { display: flex; }
-  .search kbd { display: none; }
-  .cat-strip.only-phone { display: flex !important; }
-  .status { display: none; }
-  .layout, .shows-layout { display: block; padding: 14px 16px; }
-  main { gap: 26px; padding-bottom: calc(var(--barh) + var(--nav) + 40px); }
-  nav.rail { position: fixed; z-index: 40; inset: auto 0 0 0; top: auto; max-height: 84vh; background: var(--bg); border-radius: 16px 16px 0 0;
-    padding: 0 16px 40px; box-shadow: 0 -10px 40px rgba(0,0,0,.25); transform: translateY(105%); visibility: hidden; transition: transform .22s ease; }
-  nav.rail.open { transform: none; visibility: visible; }
-  .rail .navlist.main { display: none; }
-  .sheet-head { position: sticky; top: 0; background: var(--bg); display: flex; align-items: center; justify-content: space-between; padding: 14px 0 4px; z-index: 1; }
-  .sheet-head strong { font: 700 18px/1 var(--serif); }
-  .scrim.on { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 35; }
-  .cat-strip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
-  .cat-strip::-webkit-scrollbar { display: none; }
-  .cat-strip .chip { padding: 8px 12px; }
-  .stories { display: flex; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 2px; gap: 10px; scroll-snap-type: x mandatory; scroll-padding: 0 16px; }
-  .stories::-webkit-scrollbar { display: none; }
-  .story { flex: 0 0 236px; padding: 12px; gap: 8px; scroll-snap-align: start; }
-  .story .chans { display: none; }
-  .story-name { font-size: 16px; }
-  .story .btn { height: 34px; font-size: 12.5px; }
+  .hwrap { padding: 0 12px 0 16px; gap: 6px; }
+  .brand { font-size: 19px; flex: 1; }
+  .brand .mark { width: 24px; height: 24px; }
+  nav.tabs { display: none; }
+  .search { position: absolute; left: 0; right: 0; top: 100%; max-width: none; padding: 8px 16px 10px; background: var(--bg); border-bottom: 1px solid var(--line); display: none; }
+  body.searching .search { display: block; }
+  .sugg { left: 16px; right: 16px; }
+  .sel { height: 34px; padding: 0 26px 0 10px; background-position: right 8px center; }
+  .hright { gap: 2px; }
+  .hright .btn.icon { border: 0; background: none; width: 40px; height: 40px; }
+  .page, .shows-layout { padding: 14px 16px calc(var(--barh) + var(--nav) + 40px); gap: 22px; }
+  .shows-layout { display: block; }
+  .fbar { margin: 0 -16px; }
+  .cats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 0 16px 2px 0; }
+  .cats::-webkit-scrollbar { display: none; }
+  .fwrap { order: -1; padding-left: 16px; }
+  .chip { padding: 7px 11px; }
+  .fpanel { position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: auto; border-radius: 16px 16px 0 0; z-index: 41; max-height: 82vh; overflow-y: auto; padding: 18px 16px calc(24px + env(safe-area-inset-bottom)); }
+  .scrim.on { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 40; }
+  .pills { margin-top: -10px; }
   .h-serif { font-size: 20px; }
-  .h-row { margin-bottom: 10px; }
-  .h-row .sub { display: none; }
-  .grid, .hgrid { display: flex; flex-direction: column; gap: 0; }
-  .card { display: grid; grid-template-columns: 120px minmax(0, 1fr); grid-template-areas: "th tt" "th mt" "ft ft"; gap: 3px 12px; padding: 10px 0; border-bottom: 1px solid var(--row); }
-  .card .thumb { grid-area: th; border-radius: 8px; align-self: start; }
-  .card .thumb::before, .card .thumb .chn { display: none; }
-  .card .thumb .dur { right: 4px; bottom: 4px; font-size: 10.5px; padding: 1px 5px; }
-  .card .thumb .from { left: 4px; top: 4px; bottom: auto; font-size: 10px; padding: 1px 4px; }
-  .card .ttl { grid-area: tt; font-size: 14px; }
-  .card .meta { grid-area: mt; font-size: 12px; }
-  .card .guests { display: none; }
-  .card .foot { grid-area: ft; padding-left: 132px; margin-top: -2px; }
-  .card .foot .fmt { display: none; }
-  .sec-head { margin-bottom: 4px; }
-  .sec-head h2 { font-size: 16px; }
-  .hero h1 { font-size: 34px; }
-  .hero .stats { font-size: 13.5px; gap: 4px 12px; }
-  .hero .btn.big { height: 40px; font-size: 13px; padding: 0 14px; }
-  .trow { grid-template-columns: 112px minmax(0, 1fr); gap: 4px 12px; }
-  .trow .tm { display: none; }
-  .trow .end { grid-column: 2; }
-  .hcard { background: none; border: 0; border-bottom: 1px solid var(--row); border-radius: 0; padding: 10px 0; grid-template-columns: 120px minmax(0, 1fr); }
-  .shows-nav { position: static; max-height: none; margin-bottom: 20px; }
+  .brow { grid-template-columns: 20px minmax(0, 1fr) 34px; gap: 10px; padding: 9px 12px; }
+  .brow .cover-bar { display: none; }
+  .bt > span { font-size: 14.5px; }
+  .sec .r { margin-left: 0; }
+  .rin { grid-template-columns: 112px minmax(0, 1fr) auto; gap: 4px 12px; padding: 9px 0; }
+  .rin .tm { display: none; }
+  .rin:hover { background: var(--bg); }
+  .ttl { font-size: 14px; }
+  .mt .tags { display: none; }
+  .ra { grid-column: 2 / -1; }
+  .parts { margin-left: 0; padding-left: 10px; }
+  .pa { grid-template-columns: 54px minmax(0, 1fr) 38px; }
+  .pa .pc { display: none; }
+  .gh { border-bottom-width: 1px; }
+  .hero h1 { font-size: 32px; }
+  .hero .stats { font-size: 13.5px; gap: 2px 12px; }
+  .cells { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cell { padding: 5px 6px; }
+  .shows-nav { position: static; max-height: none; padding: 0; }
   .shows-layout.has-show .shows-nav { display: none; }
   .shows-layout:not(.has-show) main { display: none; }
-  .tlist li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
-  .tlist .cover-bar { grid-column: 1; grid-row: 2; }
-  .tlist .c { display: none; }
-  .tlist li > :last-child { grid-column: 2; grid-row: 1 / span 2; }
-  .pills { margin-bottom: -12px; }
+  .tlist li { grid-template-columns: minmax(0, 1fr) 70px 34px; gap: 8px; }
+  .tlist .cover-bar { display: none; }
 
   .bottom-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 29; height: calc(var(--nav) + env(safe-area-inset-bottom)); padding: 4px 4px env(safe-area-inset-bottom); background: var(--bg); border-top: 1px solid var(--line); }
   .bottom-nav button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; background: none; color: var(--muted); font-size: 11.5px; }
-  .bottom-nav button[aria-current=page] { color: var(--ink); font-weight: 700; }
+  .bottom-nav button[aria-current=page] { color: var(--accent); font-weight: 700; }
   .bottom-nav svg { width: 22px; height: 22px; }
 
   /* mini player above the bottom nav */
   .player { left: 8px; right: 8px; bottom: calc(var(--nav) + env(safe-area-inset-bottom) + 6px); border-radius: 12px; border: 0; overflow: hidden; }
-  .pl-in { padding: 8px 8px 8px 8px; gap: 10px; min-height: 0; }
-  .pl-video { width: 72px; border-radius: 6px; }
+  .pl-in { padding: 8px; gap: 10px; min-height: 0; }
+  .pl-slot { width: 72px; }
+  .pl-slot .exp { display: none; }
   .pl-info .t { font-size: 13px; }
   .pl-info .s { font-size: 11.5px; }
   .pl-ctrl .pb:not(.main) { display: none; }
@@ -433,28 +480,29 @@ body:not(.playing-on) .toast { bottom: 24px; }
   .pl-line { display: block; position: absolute; left: 0; bottom: 0; height: 2px; background: var(--bar-acc); }
   .toast { bottom: calc(var(--barh) + var(--nav) + 20px); }
   body:not(.playing-on) .toast { bottom: calc(var(--nav) + 20px); }
+  .pl-panel, .watch { display: none !important; }
 
   /* full-screen listen sheet */
   .player.open { inset: 0; border-radius: 0; overflow-y: auto; z-index: 45; background: var(--bar); }
   .player.open .pl-in { flex-direction: column; align-items: stretch; padding: 0 0 24px; gap: 0; min-height: 100%; }
   .player.open .sheet-only { display: flex !important; }
-  .player.open .pl-line { display: none; }
-  .sh-head { align-items: center; padding: 6px 8px 6px; }
+  .player.open .pl-line, .player.open .pl-slot { display: none; }
+  .sh-head { align-items: center; padding: 6px 8px; }
   .sh-head .ctx { flex: 1; text-align: center; font-size: 12.5px; color: var(--bar-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .player.open .pl-video { width: auto; margin: 0 16px 14px; border-radius: 10px; }
-  .player.open .pl-video.hide { height: 0; margin: 0; aspect-ratio: auto; }
+  .sh-slot { margin: 0 16px 14px; aspect-ratio: 16 / 9; border-radius: 10px; background: #000; }
+  .sh-slot.hide { aspect-ratio: auto; height: 0; margin: 0; }
   .player.open .pl-info { padding: 0 20px; pointer-events: none; flex: none; }
-  .player.open .sh-head { order: 0; } .player.open .pl-video { order: 1; } .player.open .sh-kick { order: 2; }
+  .player.open .sh-head { order: 0; } .player.open .sh-slot { order: 1; } .player.open .sh-kick { order: 2; }
   .player.open .pl-info { order: 3; } .player.open .sh-sum { order: 4; } .player.open .pl-prog { order: 5; }
-  .player.open .strip { order: 6; } .player.open .pl-ctrl { order: 7; } .player.open .pl-extra { order: 8; } .player.open .sheet-list { order: 9; }
-  .player.open .pl-info .t { white-space: normal; font-size: 21px; line-height: 1.22; font-weight: 700; }
+  .player.open .sh-strip { order: 6; } .player.open .pl-ctrl { order: 7; } .player.open .pl-extra { order: 8; } .player.open .sheet-list { order: 9; }
+  .player.open .pl-info .t { white-space: normal; font: 700 21px/1.22 var(--serif); }
   .player.open .pl-info .s { display: none; }
   .sh-kick { padding: 0 20px 6px; font-size: 12px; color: var(--bar-acc); font-weight: 600; }
   .sh-sum { padding: 6px 20px 0; margin: 0; font-size: 13.5px; color: var(--bar-muted); }
   .player.open .pl-prog { display: flex; padding: 18px 20px 0; flex: none; flex-wrap: wrap; }
   .player.open .pl-prog .track2 { order: -1; flex: 1 1 100%; }
-  .player.open .pl-prog .ra { margin-left: auto; }
-  .player.open .strip { padding: 4px 20px 0; margin: 0; }
+  .player.open .pl-prog .ra2 { margin-left: auto; }
+  .player.open .sh-strip { padding: 6px 20px 0; margin: 0; }
   .player.open .pl-ctrl { justify-content: center; gap: 14px; padding: 14px 0 8px; }
   .player.open .pl-ctrl .pb:not(.main) { display: grid; width: 44px; height: 44px; font-size: 13px; }
   .player.open .pb.main { width: 64px; height: 64px; }
@@ -464,7 +512,6 @@ body:not(.playing-on) .toast { bottom: 24px; }
   .player.open .pl-extra .sheet-hide { display: none; }
   .player.open .sheet-list { flex-direction: column; flex: 1; min-height: 240px; }
   .player.open .plist { overflow: visible; }
-  .pl-panel { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
@@ -472,7 +519,6 @@ body:not(.playing-on) .toast { bottom: 24px; }
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
-  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 4v16l11-8zM17 4h3v16h-3z"/></symbol>
@@ -482,38 +528,62 @@ body:not(.playing-on) .toast { bottom: 24px; }
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L20 7"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/></symbol>
   <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></symbol>
   <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m8 2 4 4 4-4"/></symbol>
   <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/></symbol>
 </svg>
 
 <header class="top">
   <div class="hwrap">
-    <a href="#" class="brand" data-home><span class="lamp" id="lamp" aria-hidden="true"></span>Новини по теми</a>
-    <div class="seg" id="span" role="radiogroup" aria-label="Период"></div>
-    <label class="search">
-      <svg class="i"><use href="#i-search"/></svg>
-      <span class="sr">Търсене</span>
-      <input type="search" id="q" placeholder="Търси тема, гост, предаване…" autocomplete="off">
-      <kbd>/</kbd>
-    </label>
+    <a href="#" class="brand" data-home aria-label="Излъчено — начало"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><g class="lamp" id="lamp"><rect class="on" x="3.25" y="8" width="8.5" height="8" rx="1.6"/><rect class="on" x="14.25" y="8" width="8.5" height="8" rx="1.6"/><rect class="on" x="25.25" y="8" width="8.5" height="8" rx="1.6"/><rect class="on" x="36.25" y="8" width="8.5" height="8" rx="1.6"/></g><rect class="on" x="3.25" y="20" width="8.5" height="8" rx="1.6"/><rect class="on" x="14.25" y="20" width="8.5" height="8" rx="1.6"/><rect class="on" x="25.25" y="20" width="8.5" height="8" rx="1.6"/><rect class="off" x="36.25" y="20" width="8.5" height="8" rx="1.6"/><rect class="on" x="3.25" y="32" width="8.5" height="8" rx="1.6"/><rect class="on" x="14.25" y="32" width="8.5" height="8" rx="1.6"/><rect class="off" x="25.25" y="32" width="8.5" height="8" rx="1.6"/><rect class="off" x="36.25" y="32" width="8.5" height="8" rx="1.6"/></svg><span>Излъчено</span></a>
+    <nav class="tabs" id="tabs" aria-label="Страници">
+      <button data-go="">Новини</button>
+      <button data-go="topics">Теми</button>
+      <button data-go="shows">Предавания</button>
+      <button data-go="saved">Запазени <span class="n" id="saved-n"></span></button>
+    </nav>
+    <div class="search" id="search">
+      <label>
+        <svg class="i"><use href="#i-search"/></svg>
+        <span class="sr">Търсене</span>
+        <input type="search" id="q" placeholder="Тема, предаване, канал, гост…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
+        <kbd>/</kbd>
+      </label>
+      <ul class="sugg" id="sugg" role="listbox" hidden></ul>
+    </div>
     <div class="hright">
       <span class="status" id="status" aria-live="polite"></span>
+      <label class="sr" for="span">Период</label>
+      <select class="sel" id="span">
+        <option value="day">Днес</option><option value="week">Седмица</option><option value="month">Месец</option>
+      </select>
       <button class="btn icon only-phone" id="search-btn" aria-label="Търсене" aria-expanded="false"><svg class="i"><use href="#i-search"/></svg></button>
       <button class="btn icon" id="theme" aria-label="Тъмна тема"><svg class="i"><use href="#i-moon"/></svg></button>
     </div>
   </div>
 </header>
 
+<section class="watch" id="watch" hidden aria-label="Голям плейър">
+  <div class="wv-in">
+    <div class="wv-stage">
+      <div class="wv-top"><button class="obtn" id="wv-close"><svg class="i"><use href="#i-down"/></svg>Свий</button><span>Esc · F</span></div>
+      <div class="wv-slot" id="wv-slot"></div>
+      <div class="wv-info" id="wv-info"></div>
+    </div>
+    <aside class="wv-side" id="wv-side" aria-label="Части и опашка"></aside>
+  </div>
+</section>
+
 <div id="app"></div>
 
 <nav class="bottom-nav" aria-label="Основна навигация" id="bnav">
-  <button data-go=""><svg class="i"><use href="#i-home"/></svg>Днес</button>
+  <button data-go=""><svg class="i"><use href="#i-home"/></svg>Новини</button>
   <button data-go="topics"><svg class="i"><use href="#i-hash"/></svg>Теми</button>
   <button data-go="shows"><svg class="i"><use href="#i-tv"/></svg>Предавания</button>
   <button data-go="saved"><svg class="i"><use href="#i-save"/></svg>Запазени</button>
@@ -528,7 +598,8 @@ body:not(.playing-on) .toast { bottom: 24px; }
       <span class="ctx" id="sh-ctx"></span>
       <button class="ob" id="sh-video" aria-pressed="true">Видео</button>
     </div>
-    <div class="pl-video" id="pl-video"></div>
+    <button class="pl-slot" id="pl-slot" aria-label="Голям плейър (F)" title="Голям плейър (F)"><img id="pl-poster" alt=""><span class="exp">⤢</span></button>
+    <div class="sh-slot sheet-only" id="sh-slot"></div>
     <div class="sh-kick sheet-only" id="sh-kick"></div>
     <button class="pl-info" id="pl-info" aria-label="Отвори плейъра"><span class="t" id="pl-t"></span><span class="s" id="pl-s"></span></button>
     <p class="sh-sum sheet-only" id="sh-sum"></p>
@@ -542,22 +613,23 @@ body:not(.playing-on) .toast { bottom: 24px; }
     <div class="pl-prog">
       <span id="pl-cur">0:00</span>
       <div class="track2" id="pl-track" role="slider" aria-label="Позиция" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div><div id="pl-fill"></div></div></div>
-      <span class="ra" id="pl-rem">0:00</span>
+      <span class="ra2" id="pl-rem">0:00</span>
     </div>
-    <div class="strip sheet-only" id="sh-strip" aria-label="Части на предаването"></div>
+    <div class="strip sh-strip sheet-only" id="sh-strip" aria-label="Части на предаването"></div>
     <div class="pl-extra">
       <button class="ob" id="pl-rate" aria-label="Скорост">1×</button>
       <button class="ob wide-only" id="pl-timer">Таймер</button>
       <button class="ob ic" id="pl-save" aria-label="Запази" aria-pressed="false"><svg class="i fillable"><use href="#i-save"/></svg></button>
       <button class="ob sheet-hide" id="pl-queue" aria-pressed="false" aria-controls="pl-panel">Опашка</button>
-      <button class="ob sheet-hide" id="pl-big" aria-pressed="false">Видео ↗</button>
-      <a class="ob" id="pl-yt" target="_blank" rel="noopener" style="text-decoration:none">YouTube ↗</a>
+      <button class="ob sheet-hide" id="pl-big" aria-pressed="false" title="Голям плейър (F)"><svg class="i"><use href="#i-expand"/></svg>Голям</button>
+      <a class="ob" id="pl-yt" target="_blank" rel="noopener">YouTube ↗</a>
       <button class="ob ic sheet-hide" id="pl-close" aria-label="Спри и затвори"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
     <div class="sheet-only sheet-list" id="sh-list-wrap"></div>
   </div>
 </section>
-<section class="pl-panel" id="pl-panel" hidden aria-label="Сега и опашка"></section>
+<section class="pl-panel" id="pl-panel" hidden aria-label="Опашка"></section>
+<div class="plv" id="pl-video" hidden></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -567,7 +639,7 @@ body:not(.playing-on) .toast { bottom: 24px; }
 const S = { span: "day", category: "", channel: "", show: "", format: "", topic: "", q: "", view: "", len: "" };
 const SPAN = { day: ["Днес", "днес"], week: ["Седмица", "тази седмица"], month: ["Месец", "този месец"] };
 const FMT = { interview: "Интервю", panel: "Дискусия", report: "Репортаж", full_show: "Цяло предаване" };
-const LEN = { short: ["< 5 мин", 0, 300], mid: ["5–20", 300, 1200], long: ["20+ мин", 1200, 1e9] };
+const LEN = { short: ["< 5 мин", 0, 300], mid: ["5–20 мин", 300, 1200], long: ["20+ мин", 1200, 1e9] };
 const CAT_COLORS = {
   light: { economy: "#2F6F8F", domestic_politics: "#B8430E", society: "#6B5BA8", world: "#1F7A5A", incidents: "#9A6A12", justice_crime: "#7A4E3A",
     culture_lifestyle: "#A8457A", sport: "#3C7A2E", elections: "#8F2F3F", tech_science: "#3A5BA8", local: "#5F6B3A", other: "#6B6E75", pending: "#9A9DA4" },
@@ -575,9 +647,11 @@ const CAT_COLORS = {
     culture_lifestyle: "#E08AB8", sport: "#86C276", elections: "#E07A8A", tech_science: "#8AA6EE", local: "#B5C07E", other: "#A9ACB4", pending: "#7C7F87" },
 };
 let META = null, DATA = null, SIG = "";
-const PAGE = 40, PER_SECTION = 8;
-let shown = PAGE, LIST = [], STORIES = [], TOPICS = [];
-const SHOWCH = {};   // show name -> channel name, learned from responses
+const PAGE = 60;
+let shown = PAGE, LIST = [], STORIES = [], TOPICS = [], FOPEN = false, SHOWF = "";
+const SHOWCH = {};            // show name -> channel name, learned from responses
+const GROUPS = new Map();     // video id -> parts shown in the list
+const OPEN_GROUPS = new Set();
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -593,13 +667,18 @@ const PROGRESS = store.get("progress", {});
 let SAVED = store.get("saved", []);
 let QUEUE = store.get("queue", []), QI = Math.min(store.get("qi", -1), QUEUE.length - 1);
 let HIDE_WATCHED = store.get("hideWatched", false);
+let CONTINUE = store.get("continue", true);
 const FAV_SHOWS = new Set(store.get("favShows", []));
 const FOLLOW = new Set(store.get("follow", []));
-let SHOW_SORT = "count", SHOW_MORE = false;
+/* "new since your last visit": the time is saved when the page is left */
+const LASTSEEN = (() => { const s = store.get("seen", null); return s ? new Date(s) : null; })();
+addEventListener("pagehide", () => store.set("seen", new Date().toISOString()));
+addEventListener("visibilitychange", () => { if (document.hidden) store.set("seen", new Date().toISOString()); });
 
 const key = v => v.id + "@" + (v.start_s ?? "");
 const ITEMS = new Map();
 const isSaved = k => SAVED.some(v => key(v) === k);
+const isNew = v => LASTSEEN && new Date(v.published_at) > LASTSEEN;
 
 /* ======================================================================
    Theme
@@ -644,10 +723,12 @@ function total(s) {
 const clock = s => { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
   return h + ":" + String(m).padStart(2, "0") + ":" + String(x).padStart(2, "0"); };
 const hhmm = iso => new Date(iso).toLocaleTimeString("bg-BG", { hour: "2-digit", minute: "2-digit" });
+const dShort = iso => new Date(iso).toLocaleDateString("bg-BG", { day: "numeric", month: "short" });
 const ytUrl = v => `https://www.youtube.com/watch?v=${v.id}` + (v.start_s ? `&t=${v.start_s}s` : "");
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const catLabel = k => META.categories[k] || "Без категория";
 const fmtLabel = k => FMT[k] || META.formats[k] || "";
+const secsOf = l => l.reduce((a, v) => a + (v.duration_s || 0), 0);
 function shortCh(name = "") {
   const map = [[/здравей/i, "Здравей, БГ"], [/^nova/i, "NOVA"], [/btv/i, "bTV"], [/бнт|bnt/i, "БНТ"], [/bloomberg/i, "Bloomberg"],
     [/on air/i, "ON AIR"], [/euronews/i, "Euronews"], [/евроком/i, "Евроком"], [/tv1/i, "TV1"], [/дарик|darik/i, "Дарик"], [/извън/i, "Извън Ефир"]];
@@ -664,6 +745,14 @@ function dayLabel(d) {
   const wd = x.toLocaleDateString("bg-BG", { weekday: "long" });
   return `${wd[0].toUpperCase() + wd.slice(1)} · ${dm}`;
 }
+/* parts of the day for the "today" list */
+const DAYPARTS = [[0, "нощ", "00–06"], [6, "сутрин", "06–10"], [10, "предобед", "10–13"], [13, "следобед", "13–18"], [18, "вечер", "18–24"]];
+function daypart(iso) {
+  const d = new Date(iso), h = d.getHours();
+  const p = [...DAYPARTS].reverse().find(x => h >= x[0]);
+  const today = new Date().toDateString() === d.toDateString();
+  return { id: d.toDateString() + p[0], label: `${today ? "Днес" : "Вчера"}, ${p[1]}`, sub: p[2] };
+}
 
 /* ======================================================================
    URL hash
@@ -677,80 +766,146 @@ function writeHash() {
   const p = new URLSearchParams();
   for (const [k, v] of Object.entries(S)) if (v && !(k === "span" && v === "day")) p.set(k, v);
   const h = p.toString();
-  if (location.hash.slice(1) !== h) history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
+  // keep history.state: it marks an open large player (see openBig)
+  if (location.hash.slice(1) !== h) history.replaceState(history.state, "", h ? "#" + h : location.pathname + location.search);
 }
 const filtered = () => !!(S.category || S.q || S.channel || S.format || S.len);
 
 /* ======================================================================
-   Items
+   Video rows
    ====================================================================== */
 function visible(list) {
   let l = HIDE_WATCHED ? list.filter(v => !WATCHED.has(key(v))) : list;
   if (S.len) { const [, a, b] = LEN[S.len]; l = l.filter(v => v.duration_s && v.duration_s >= a && v.duration_s < b); }
   return l;
 }
-function thumb(v, k) {
+function thumb(v, k, badge) {
   const p = WATCHED.has(k) ? 1 : (PROGRESS[k] || 0);
   const playing = CUR && key(CUR) === k;
-  return `<a class="thumb" href="${esc(ytUrl(v))}" data-play="${esc(k)}" tabindex="-1" aria-hidden="true">
+  return `<a class="th" href="${esc(ytUrl(v))}" data-play="${esc(k)}" tabindex="-1" aria-hidden="true">
     ${v.thumbnail ? `<img loading="lazy" src="${esc(v.thumbnail)}" alt="">` : ""}
-    <span class="chn">${esc(shortCh(v.channel_name))}</span>
-    ${v.start_s != null ? `<span class="from">от ${clock(v.start_s)}</span>` : ""}
-    ${v.duration_s ? `<span class="dur">${dur(v.duration_s)}</span>` : ""}
+    ${v.start_s != null && !badge ? `<span class="from">от ${clock(v.start_s)}</span>` : ""}
+    ${badge || (v.duration_s ? `<span class="dur">${dur(v.duration_s)}</span>` : "")}
     ${p ? `<span class="prog" style="width:${Math.round(p * 100)}%"></span>` : ""}
     ${playing ? `<span class="eq">СЕГА</span>` : ""}
   </a>`;
 }
 function acts(k) {
   const sv = isSaved(k), w = WATCHED.has(k);
-  return `<span class="acts">
-    <button class="act" data-enqueue="${esc(k)}" aria-label="Добави в опашката" title="Добави в опашката">${icon("queue")}</button>
+  return `<div class="ra">
+    <button class="act" data-enqueue="${esc(k)}" aria-label="Добави в опашката" title="Добави в опашката (Q)">${icon("queue")}</button>
     <button class="act" data-save="${esc(k)}" aria-pressed="${sv}" aria-label="Запази" title="Запази">${icon("save", "fillable")}</button>
     <button class="act" data-watched="${esc(k)}" aria-pressed="${w}" aria-label="Изгледано" title="Изгледано">${icon("check")}</button>
-  </span>`;
+  </div>`;
 }
-const metaLine = (v, withCh = true) => [withCh ? esc(v.channel_name) : "",
-  v.show ? `<button class="show" data-show="${esc(v.show)}">${esc(v.show)}</button>` : "", ago(v.published_at)].filter(Boolean).join(" · ");
-const topicLinks = v => (v.topics || []).slice(0, 3).map(t => `<button class="tag" data-topic="${esc(t)}">#${esc(t)}</button>`).join("");
-const cls = (k, base) => base + (WATCHED.has(k) ? " watched" : "") + (CUR && key(CUR) === k ? " playing" : "");
-
-function card(v) {
-  const k = key(v); ITEMS.set(k, v);
-  return `<article class="${cls(k, "card")}" data-k="${esc(k)}">
-    ${thumb(v, k)}
-    <a class="ttl clamp2" href="${esc(ytUrl(v))}" data-play="${esc(k)}">${esc(v.title)}</a>
-    ${v.guests?.length ? `<div class="guests">${v.guests.map(esc).join("; ")}</div>` : ""}
-    <div class="meta">${metaLine(v)}</div>
-    <div class="foot">${fmtLabel(v.format) ? `<span class="fmt">${esc(fmtLabel(v.format))}</span>` : ""}${topicLinks(v)}${acts(k)}</div>
-  </article>`;
+const mbtn = `<button class="mbtn" data-acts aria-label="Действия">⋯</button>`;
+const sep = `<span class="sep" aria-hidden="true"></span>`;
+const rowCls = (k, base, v) => base + (WATCHED.has(k) ? " watched" : "") + (CUR && key(CUR) === k ? " playing" : "") + (v && isNew(v) ? " new" : "");
+function metaLine(v, { ch = true, show = true } = {}) {
+  const bits = [];
+  if (ch) bits.push(`<span class="ch">${esc(shortCh(v.channel_name))}</span>`);
+  if (show && v.show) bits.push(`<button class="show" data-show="${esc(v.show)}">${esc(v.show)}</button>`);
+  if (v.start_s != null) bits.push(`<span>от ${clock(v.start_s)}</span>`);
+  if (fmtLabel(v.format)) bits.push(`<span>${esc(fmtLabel(v.format))}</span>`);
+  const tags = (v.topics || []).slice(0, 3).map(t => `<button class="tag" data-topic="${esc(t)}">#${esc(t)}</button>`).join(" ");
+  return bits.join(sep) + (tags ? `<span class="tags">${sep} ${tags}</span>` : "");
 }
-function trow(v) {
+function row(v, timeFn, opts) {
   const k = key(v); ITEMS.set(k, v);
-  return `<li class="${cls(k, "trow")}" data-k="${esc(k)}">
-    <span class="tm">${hhmm(v.published_at)}</span>
-    ${thumb(v, k)}
-    <div class="body">
-      <a class="ttl" href="${esc(ytUrl(v))}" data-play="${esc(k)}">${esc(v.title)}</a>
-      ${v.guests?.length ? `<span class="guests" style="font-size:13px">${v.guests.map(esc).join("; ")}</span>` : ""}
-      <span class="meta">${metaLine(v)}${v.start_s != null ? " · от " + clock(v.start_s) : ""}</span>
+  return `<li class="${rowCls(k, "row", v)}" data-k="${esc(k)}">
+    <div class="rin">
+      <span class="tm">${timeFn(v)}</span>
+      ${thumb(v, k)}
+      <div class="rb">
+        <a class="ttl" href="${esc(ytUrl(v))}" data-play="${esc(k)}">${esc(v.title)}</a>
+        ${v.guests?.length ? `<span class="guests">${v.guests.map(esc).join("; ")}</span>` : ""}
+        <div class="mt">${metaLine(v, opts)}</div>
+      </div>
+      ${acts(k)}${mbtn}
     </div>
-    <div class="end">${fmtLabel(v.format) ? `<span class="fmt">${esc(fmtLabel(v.format))}</span>` : ""}${acts(k)}</div>
   </li>`;
 }
-function hcard(v) {
-  const k = key(v); ITEMS.set(k, v);
-  return `<article class="${cls(k, "hcard")}" data-k="${esc(k)}">
-    ${thumb(v, k)}
-    <div class="body">
-      <a class="ttl clamp2" href="${esc(ytUrl(v))}" data-play="${esc(k)}">${esc(v.title)}</a>
-      <span class="meta">${new Date(v.published_at).toLocaleDateString("bg-BG", { day: "numeric", month: "short" })}${fmtLabel(v.format) ? " · " + esc(fmtLabel(v.format)) : ""}${v.topics?.[0] ? ` · <button class="tag" data-topic="${esc(v.topics[0])}">#${esc(v.topics[0])}</button>` : ""}</span>
-      ${acts(k)}
+function partRow(p) {
+  const k = key(p); ITEMS.set(k, p);
+  const g = (p.guests || []).map(x => x.split(",")[0]).join(", ");
+  return `<li class="${rowCls(k, "part", p)}" data-k="${esc(k)}"><div class="rin">
+    <a class="pa" href="${esc(ytUrl(p))}" data-play="${esc(k)}">
+      <span class="tc">${clock(p.start_s)}</span>
+      <span class="pt">${esc(p.title)}${g ? ` <span class="pg">— ${esc(g)}</span>` : ""}</span>
+      <span class="pc"><span class="dot" style="background:${catColor(p.category)}"></span>${esc(fmtLabel(p.format))}</span>
+      <span class="pd">${dur(p.duration_s)}</span>
+    </a>${acts(k)}${mbtn}</div></li>`;
+}
+/* A long show split into parts: one row, with the parts inside. */
+function groupRow(parts, timeFn, opts = {}) {
+  const v0 = parts[0], gid = v0.id;
+  GROUPS.set(gid, parts);
+  const open = OPEN_GROUPS.has(gid) || parts.some(p => CUR && key(CUR) === key(p));
+  const lim = open || parts.length <= 4 ? parts.length : 3;
+  const iv = parts.filter(p => p.format === "interview" || p.format === "panel");
+  const playing = CUR && CUR.id === gid;
+  const anyNew = parts.some(isNew);
+  const head = { ...v0, start_s: null };
+  const name = v0.show || "Цяло предаване";
+  return `<li class="row grp${playing ? " playing" : ""}${anyNew ? " new" : ""}" data-g="${esc(gid)}">
+    <div class="rin">
+      <span class="tm">${timeFn(v0)}</span>
+      <a class="th" href="${esc(ytUrl(head))}" data-play-group="${esc(gid)}" tabindex="-1" aria-hidden="true">
+        ${v0.thumbnail ? `<img loading="lazy" src="${esc(v0.thumbnail)}" alt="">` : ""}<span class="dur">${parts.length} части</span>
+        ${playing ? `<span class="eq">СЕГА</span>` : ""}</a>
+      <div class="rb">
+        <a class="ttl" href="${esc(ytUrl(head))}" data-play-group="${esc(gid)}" title="${esc(v0.show_title || "")}">${esc(name)} · ${esc(dShort(v0.published_at))}</a>
+        <div class="mt"><span class="ch">${esc(shortCh(v0.channel_name))}</span>${sep}${opts.show !== false && v0.show ? `<button class="show" data-show="${esc(v0.show)}">всички издания</button>${sep}` : ""}<span>${plural(parts.length, "част", "части")} · ${total(secsOf(parts))}</span></div>
+        <div class="gacts">
+          <button class="lnk" data-play-group="${esc(gid)}">${icon("play", "f")}Пусни всички</button>
+          ${iv.length > 1 && iv.length < parts.length ? `<button class="lnk" data-play-group="${esc(gid)}" data-iv="1">${icon("play", "f")}Само интервютата · ${iv.length}</button>` : ""}
+          <button class="lnk" data-enqueue-group="${esc(gid)}">+ В опашката</button>
+        </div>
+      </div>
     </div>
-  </article>`;
+    <ol class="parts">${parts.slice(0, lim).map(partRow).join("")}</ol>
+    ${parts.length > lim || OPEN_GROUPS.has(gid) && parts.length > 4 ? `<button class="more-parts" data-toggle-group="${esc(gid)}">${open ? icon("up") + "Скрий частите" : icon("down") + `Още ${parts.length - lim} части`}</button>` : ""}
+  </li>`;
+}
+/* Split a list into units: single videos, or ≥2 adjacent parts of one show. */
+function units(vids) {
+  const out = [];
+  for (const v of vids) {
+    const last = out.at(-1);
+    if (v.start_s != null && last && last.parts && last.parts[0].id === v.id) last.parts.push(v);
+    else if (v.start_s != null) out.push({ parts: [v], v });
+    else out.push({ v });
+  }
+  return out.map(u => u.parts && u.parts.length < 2 ? { v: u.v } : u);
+}
+/* Feed: units grouped by part of day, by day, or not grouped. */
+function feedHTML(vids, mode = "day", opts = {}) {
+  const timeFn = mode === "none" ? v => dShort(v.published_at) : v => hhmm(v.published_at);
+  const all = units(vids);
+  let n = 0; const take = [];
+  for (const u of all) { if (n >= shown) break; take.push(u); n += u.parts ? u.parts.length : 1; }
+  const groups = [];
+  for (const u of take) {
+    const v = u.v;
+    const g = mode === "part" ? daypart(v.published_at) : mode === "day" ? { id: new Date(v.published_at).toDateString(), label: dayLabel(v.published_at), sub: "" } : { id: "all", label: "" };
+    if (!groups.length || groups.at(-1).id !== g.id) groups.push({ ...g, us: [] });
+    groups.at(-1).us.push(u);
+  }
+  const html = groups.map(g => {
+    const vs = g.us.flatMap(u => u.parts || [u.v]);
+    const nn = vs.filter(isNew).length;
+    return `<section class="fgroup">
+      ${g.label ? `<h3 class="gh"><span class="l">${esc(g.label)}${g.sub ? ` <span class="r">${g.sub}</span>` : ""}</span>
+        <span class="r">${nn ? `<span class="new">● ${nn} ${nn === 1 ? "ново" : "нови"}</span> · ` : ""}${plural(vs.length, "видео", "видеа")}</span></h3>` : ""}
+      <ol class="rows">${g.us.map(u => u.parts ? groupRow(u.parts, timeFn, opts) : row(u.v, timeFn, opts)).join("")}</ol>
+    </section>`;
+  }).join("");
+  const rest = vids.length - n;
+  return html + (rest > 0 ? `<button class="btn more" id="more">Покажи още (${rest})</button>` : "");
 }
 
 /* ======================================================================
-   Topic statistics (big stories, topics page)
+   Topic statistics
    ====================================================================== */
 function topicStats(videos) {
   const m = new Map();
@@ -764,252 +919,204 @@ function topicStats(videos) {
   for (const e of out) e.cat = Object.entries(e.cats).sort((a, b) => b[1] - a[1])[0][0];
   return out.sort((a, b) => (b.ch.size * 3 + b.items.length) - (a.ch.size * 3 + a.items.length));
 }
-function coverage(e, compact = false) {
+function coverBar(e) {
   const n = META.channels.length, c = catColor(e.cat);
-  const bar = `<span class="cover-bar" aria-hidden="true">${Array.from({ length: n }, (_, j) => `<i${j < e.ch.size ? ` style="background:${c}"` : ""}></i>`).join("")}</span>`;
-  if (compact) return bar;
-  return `<div class="cover">${bar}<span class="cover-lbl"><span><strong>${e.ch.size} от ${n}</strong> канала</span><span class="num">${total(e.secs)}</span></span></div>`;
+  return `<span class="cover-bar" aria-hidden="true">${Array.from({ length: n }, (_, j) => `<i${j < e.ch.size ? ` style="background:${c}"` : ""}></i>`).join("")}</span>`;
 }
-function storyCard(e, i) {
-  const chs = [...e.ch.values()].map(shortCh);
-  const useIv = e.iv.length >= 3;
-  const secs = useIv ? e.iv.reduce((a, v) => a + (v.duration_s || 0), 0) : e.secs;
-  return `<article class="story">
-    <div class="story-top"><span>${esc(catLabel(e.cat))}</span><span class="rank">№${i + 1}</span></div>
-    <button class="story-name" data-topic="${esc(e.name)}">${esc(e.name)}</button>
-    ${coverage(e)}
-    <div class="chans">${chs.slice(0, 5).map(c => `<span>${esc(c)}</span>`).join("")}${chs.length > 5 ? `<span>+${chs.length - 5}</span>` : ""}</div>
-    <div class="meta">${plural(e.items.length, "видео", "видеа")}${e.iv.length ? ` · ${plural(e.iv.length, "интервю", "интервюта")}` : ""}</div>
-    <button class="btn dark" data-play-story="${i}" data-iv="${useIv ? 1 : ""}">${icon("play", "f")}${useIv ? "Пусни интервютата" : "Пусни всички"} · ${total(secs)}</button>
-  </article>`;
+/* Briefing: the best unwatched interview (or video) of each big story. */
+function briefPicks() {
+  const seen = new Set(), out = [];
+  for (const e of STORIES) {
+    const pool = (e.iv.length ? e.iv : e.items).filter(v => !WATCHED.has(key(v)) && !seen.has(key(v)));
+    const pick = pool.filter(v => (v.duration_s || 0) <= 2400).sort((a, b) => (b.duration_s || 0) - (a.duration_s || 0))[0] || pool[0];
+    if (pick) { seen.add(key(pick)); out.push(pick); }
+  }
+  return out;
+}
+function briefHTML(vids) {
+  STORIES = topicStats(vids).filter(e => e.items.length >= 3 && e.ch.size >= 2).slice(0, 5);
+  if (!STORIES.length) return "";
+  const picks = briefPicks(), n = META.channels.length;
+  const big = { day: "Голямото днес", week: "Голямото тази седмица", month: "Голямото този месец" }[S.span];
+  return `<section aria-labelledby="big" style="display:flex;flex-direction:column;gap:12px">
+    <div class="sec"><h1 id="big" class="h-serif">${big}</h1><span class="sub">теми от най-много канали</span>
+      ${picks.length ? `<button class="btn dark r" data-play-brief title="Най-доброто неизгледано интервю от всяка тема">${icon("play", "f")}Брифинг · ${plural(picks.length, "видео", "видеа")} · ${total(secsOf(picks))}</button>` : ""}</div>
+    <ol class="brief">${STORIES.map((e, i) => {
+      const useIv = e.iv.length >= 3;
+      return `<li class="brow"><span class="n">${i + 1}</span>
+        <button class="bt" data-topic="${esc(e.name)}"><span>${esc(e.name)}</span><small><span class="dot" style="background:${catColor(e.cat)}"></span>${esc(catLabel(e.cat))} · ${e.ch.size} от ${n} канала</small></button>
+        ${coverBar(e)}
+        <span class="bs">${plural(e.items.length, "видео", "видеа")} · ${total(e.secs)}</span>
+        <button class="play" data-play-story="${i}" data-iv="${useIv ? 1 : ""}" aria-label="${useIv ? "Пусни интервютата" : "Пусни всички"} за ${esc(e.name)}" title="${useIv ? `Пусни интервютата (${e.iv.length})` : "Пусни всички"}">${icon("play", "f")}</button></li>`;
+    }).join("")}</ol>
+  </section>`;
 }
 
 /* ======================================================================
-   Navigation rail
+   Filter bar
    ====================================================================== */
-function railHTML() {
+function fbarHTML() {
   const counts = DATA?.counts || {};
   const all = Object.values(counts).reduce((a, b) => a + b, 0);
-  const cats = Object.entries(META.categories).map(([k, l]) => [k, l, counts[k] || 0]).sort((a, b) => b[2] - a[2]);
+  const cats = Object.entries(META.categories).map(([k, l]) => [k, l, counts[k] || 0]).filter(c => c[2] || c[0] === S.category).sort((a, b) => b[2] - a[2]);
   if (counts.pending) cats.push(["pending", "Без категория", counts.pending]);
-  const v = S.view, home = !v && !S.topic;
-  const chCount = {};
-  if (DATA?.channels && !S.topic) Object.assign(chCount, DATA.channels);
-  else if (DATA && !S.channel) for (const x of DATA.videos) chCount[x.channel_id] = (chCount[x.channel_id] || 0) + 1;
-  return `
-  <div class="sheet-head only-phone"><strong>Филтри</strong><button class="btn icon" data-close-rail aria-label="Затвори">${icon("x")}</button></div>
-  <ul class="navlist main">
-    <li><button data-go="" aria-pressed="${home && !S.category}"><span class="l">Преглед</span><span class="n">${all || ""}</span></button></li>
-    <li><button data-go="topics" aria-pressed="${v === "topics" || !!S.topic}"><span class="l">Теми</span><span class="n">${FOLLOW.size ? FOLLOW.size + " ★" : ""}</span></button></li>
-    <li><button data-go="shows" aria-pressed="${v === "shows"}"><span class="l">Предавания</span></button></li>
-    <li><button data-go="saved" aria-pressed="${v === "saved"}"><span class="l">Запазени</span><span class="n">${SAVED.length || ""}</span></button></li>
-    <li><button data-open-queue ${QUEUE.length ? "" : "disabled"}><span class="l">Опашка</span><span class="n">${QUEUE.length || ""}</span></button></li>
-  </ul>
-  <div><h2 class="kicker">Категории</h2><ul class="navlist">
-    <li><button data-cat="" aria-pressed="${!S.category && !v && !S.topic}"><span class="l"><span class="dot" style="background:var(--ink)"></span><span>Всички</span></span><span class="n">${all}</span></button></li>
-    ${cats.map(([k, l, n]) => `<li><button data-cat="${k}" aria-pressed="${S.category === k && !v}" ${n || S.category === k ? "" : "disabled"}><span class="l"><span class="dot" style="background:${catColor(k)}"></span><span>${esc(l)}</span></span><span class="n">${n}</span></button></li>`).join("")}
-  </ul></div>
-  <div><h2 class="kicker">Формат</h2><div class="chips">
-    <button class="chip" data-format="" aria-pressed="${!S.format}">Всички</button>
-    ${Object.keys(META.formats).map(k => `<button class="chip" data-format="${k}" aria-pressed="${S.format === k}" title="${esc(META.formats[k])}">${esc(fmtLabel(k))}</button>`).join("")}
-  </div></div>
-  <div><h2 class="kicker">Продължителност</h2><div class="chips">
-    ${Object.entries(LEN).map(([k, [l]]) => `<button class="chip" data-len="${k}" aria-pressed="${S.len === k}">${esc(l)}</button>`).join("")}
-  </div></div>
-  <label class="check"><input type="checkbox" id="hide-watched" ${HIDE_WATCHED ? "checked" : ""}>Скрий изгледаните</label>
-  <div><h2 class="kicker">Канали</h2><ul class="navlist">
-    ${META.channels.map(c => `<li><button data-channel="${esc(c.id)}" aria-pressed="${S.channel === c.id}"><span class="l"><span>${esc(c.name)}</span></span><span class="n">${chCount[c.id] || ""}</span></button></li>`).join("")}
-  </ul></div>`;
+  const nf = [S.channel, S.format, S.len].filter(Boolean).length + (HIDE_WATCHED ? 1 : 0);
+  return `<div class="fbar">
+    <div class="cats" role="group" aria-label="Категории">
+      <button class="chip" data-cat="" aria-pressed="${!S.category}">Всички <span class="n">${all}</span></button>
+      ${cats.map(([k, l, n]) => `<button class="chip" data-cat="${k}" aria-pressed="${S.category === k}"><span class="dot" style="background:${catColor(k)}"></span>${esc(l)} <span class="n">${n}</span></button>`).join("")}
+    </div>
+    <div class="fwrap">
+      <button class="chip fbtn" data-toggle-filters aria-expanded="${FOPEN}" aria-controls="fpanel">${icon("filter")}Филтри${nf ? ` <span class="badge">${nf}</span>` : ""}</button>
+      <div class="fpanel" id="fpanel" ${FOPEN ? "" : "hidden"} role="dialog" aria-label="Филтри">${fpanelHTML()}</div>
+    </div>
+  </div>${pillsHTML()}`;
+}
+function fpanelHTML() {
+  const chCount = DATA?.channels || {};
+  const chs = META.channels.map(c => [c, chCount[c.id] || 0]).sort((a, b) => b[1] - a[1]);
+  return `<div class="fhead"><strong>Филтри</strong><button class="btn icon" data-toggle-filters aria-label="Затвори">${icon("x")}</button></div>
+    <div><h3 class="kicker">Формат</h3><div class="chips">
+      ${Object.keys(FMT).map(k => `<button class="chip" data-format="${k}" aria-pressed="${S.format === k}" title="${esc(META.formats[k] || "")}">${FMT[k]}</button>`).join("")}
+    </div></div>
+    <div><h3 class="kicker">Продължителност</h3><div class="chips">
+      ${Object.entries(LEN).map(([k, [l]]) => `<button class="chip" data-len="${k}" aria-pressed="${S.len === k}">${esc(l)}</button>`).join("")}
+    </div></div>
+    <div><h3 class="kicker">Канал</h3><div class="chips">
+      ${chs.map(([c, n]) => `<button class="chip" data-channel="${esc(c.id)}" aria-pressed="${S.channel === c.id}" title="${esc(c.name)}" ${n || S.channel === c.id ? "" : "disabled"}>${esc(shortCh(c.name))} <span class="n">${n}</span></button>`).join("")}
+    </div></div>
+    <label class="check"><input type="checkbox" id="hide-watched" ${HIDE_WATCHED ? "checked" : ""}>Скрий изгледаните</label>`;
 }
 function pillsHTML() {
   const p = [];
   const pill = (k, label) => p.push(`<button class="pill" data-clear="${k}" aria-label="Махни филтъра ${esc(label)}"><span>${esc(label)}</span>${icon("x")}</button>`);
-  if (S.category) pill("category", catLabel(S.category));
   if (S.channel) pill("channel", META.channels.find(c => c.id === S.channel)?.name || S.channel);
   if (S.format) pill("format", fmtLabel(S.format));
   if (S.len) pill("len", LEN[S.len][0]);
   if (S.q) pill("q", "„" + S.q + "“");
+  if (HIDE_WATCHED) p.push(`<button class="pill" data-unhide aria-label="Покажи изгледаните"><span>Без изгледаните</span>${icon("x")}</button>`);
   if (!p.length) return "";
   return `<div class="pills">${p.join("")}${p.length > 1 ? `<button class="linkish" data-clear="all">Изчисти всички</button>` : ""}</div>`;
-}
-function catStrip() {
-  const counts = DATA?.counts || {};
-  const all = Object.values(counts).reduce((a, b) => a + b, 0);
-  const cats = Object.entries(META.categories).map(([k, l]) => [k, l, counts[k] || 0]).filter(c => c[2] || c[0] === S.category).sort((a, b) => b[2] - a[2]);
-  const nf = [S.channel, S.format, S.len].filter(Boolean).length;
-  return `<div class="cat-strip only-phone" role="group" aria-label="Категории">
-    <button class="chip" data-cat="" aria-pressed="${!S.category}">Всички <span class="n">${all}</span></button>
-    ${cats.map(([k, l, n]) => `<button class="chip" data-cat="${k}" aria-pressed="${S.category === k}">${esc(l)} <span class="n">${n}</span></button>`).join("")}
-    <button class="chip" data-open-rail aria-label="Още филтри">${icon("filter")}${nf ? " " + nf : ""}</button>
-  </div>`;
 }
 
 /* ======================================================================
    Views
    ====================================================================== */
 const emptyBox = (t, s = "") => `<div class="empty"><strong>${t}</strong>${s}</div>`;
-function playAllBtn(label = "Пусни всички", extra = "") { return `<button class="btn dark big" data-play-list ${extra}>${icon("play", "f")}${label}</button>`; }
+const playAllBtn = (label = "Пусни всички", cls = "btn dark") => `<button class="${cls}" data-play-list>${icon("play", "f")}${label}</button>`;
 
 function render() {
   if (!META) return;
   syncNav();
+  GROUPS.clear();
   const app = $("app");
-  if (S.view === "shows") { app.innerHTML = showsView(); bindRail(); return; }
-  app.innerHTML = `<div class="layout"><nav class="rail" id="rail" aria-label="Филтри">${railHTML()}</nav><main id="out" tabindex="-1">${mainHTML()}</main></div>`;
-  bindRail(); observeMore();
+  if (S.view === "shows") app.innerHTML = showsView();
+  else if (S.topic) app.innerHTML = `<div class="page wide"><main id="out" tabindex="-1">${DATA ? topicView() : emptyBox("Зареждам…")}</main></div>`;
+  else app.innerHTML = `<div class="page"><main id="out" tabindex="-1" style="display:flex;flex-direction:column;gap:26px">${mainHTML()}</main></div>`;
+  bind(); observeMore();
 }
 function syncNav() {
-  document.querySelectorAll("#span button").forEach(b => b.setAttribute("aria-checked", b.dataset.v === S.span));
+  $("span").value = S.span;
   const cur = S.view === "shows" ? "shows" : S.view === "saved" ? "saved" : (S.view === "topics" || S.topic) ? "topics" : "";
-  document.querySelectorAll("#bnav button").forEach(b => b.dataset.go === cur ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  document.querySelectorAll("#bnav button, #tabs button").forEach(b => b.dataset.go === cur ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  $("saved-n").textContent = SAVED.length || "";
 }
-function bindRail() {
+function bind() {
   const hw = $("hide-watched");
   if (hw) hw.onchange = e => { HIDE_WATCHED = e.target.checked; store.set("hideWatched", HIDE_WATCHED); render(); };
   const sf = $("show-filter");
-  if (sf) sf.oninput = () => { $("shows-list").innerHTML = showsListHTML(); };
+  if (sf) { sf.value = SHOWF; sf.oninput = () => { SHOWF = sf.value; $("shows-list").innerHTML = showsListHTML(); }; }
+  $("scrim").classList.toggle("on", FOPEN && phone());
 }
 
 function mainHTML() {
   if (S.view === "saved") return savedView();
   if (!DATA) return emptyBox("Зареждам…");
   if (S.view === "topics") return topicsView();
-  if (S.topic) return topicView();
   const st = DATA.status;
   const vids = visible(DATA.videos);
-  if (!vids.length) {
-    return catStrip() + pillsHTML() + (st.running || !st.last_refresh
-      ? emptyBox("Събирам видеата от каналите", "Ще се появят тук след минута.")
-      : emptyBox("Няма видеа с тези филтри", filtered() ? `<button class="linkish" data-clear="all">Изчисти филтрите</button>` : "Избери по-дълъг период."));
-  }
-  if (!filtered()) return catStrip() + overview(vids);
-  // flat list
   LIST = vids;
-  const secs = vids.reduce((a, v) => a + (v.duration_s || 0), 0);
-  const title = (S.category && catLabel(S.category)) || (S.q && `„${S.q}“`) || (S.channel && META.channels.find(c => c.id === S.channel)?.name) || fmtLabel(S.format) || LEN[S.len]?.[0];
-  const chCounts = DATA.channels || {};
-  return catStrip() + pillsHTML() + `<section>
-    <div class="sec-head">${S.category ? `<span class="dot" style="background:${catColor(S.category)};width:10px;height:10px"></span>` : ""}<h2>${esc(title)}</h2>
-      <span class="n">${plural(vids.length, "видео", "видеа")}${secs ? " · " + total(secs) : ""}</span>
-      <span style="margin-left:auto">${playAllBtn("Пусни всички").replace("big", "")}</span></div>
-    ${chanChips(chCounts)}
-    ${daysHTML(vids)}
-    ${vids.length > shown ? `<div style="display:flex;justify-content:center"><button class="btn more" id="more">${moreLbl()}</button></div>` : ""}
-  </section>`;
-}
-/* Videos grouped by day (newest first), as rows with the time on the left. */
-function daysHTML(vids) {
-  const days = [];
-  for (const v of vids.slice(0, shown)) {
-    const d = new Date(v.published_at).toDateString();
-    if (!days.length || days.at(-1).d !== d) days.push({ d, iso: v.published_at, rows: [] });
-    days.at(-1).rows.push(v);
+  if (!vids.length) {
+    return fbarHTML() + (st.running || !st.last_refresh
+      ? emptyBox("Събирам видеата от каналите", "Ще се появят тук след минута.")
+      : emptyBox("Няма видеа с тези филтри", filtered() || HIDE_WATCHED ? `<button class="linkish" data-clear="all">Изчисти филтрите</button>` : "Избери по-дълъг период."));
   }
-  return days.map(d => `<section class="day"><h3 class="kicker">${esc(dayLabel(d.iso))} <span class="n">· ${plural(d.rows.length, "видео", "видеа")}</span></h3><ol class="trow-list">${d.rows.map(trow).join("")}</ol></section>`).join("");
-}
-/* Channel filter chips. `counts` = {channel_id: number} with every filter except the channel. */
-function chanChips(counts) {
-  const list = META.channels.map(c => [c, counts[c.id] || 0]).filter(([c, n]) => n || c.id === S.channel).sort((a, b) => b[1] - a[1]);
-  if (list.length < 2 && !S.channel) return "";
-  const all = Object.values(counts).reduce((a, b) => a + b, 0);
-  return `<div class="fbar chips" role="group" aria-label="Канал"><span class="fbar-lbl">Канал:</span>
-    <button class="chip" data-ch="" aria-pressed="${!S.channel}">Всички <span class="n">${all}</span></button>
-    ${list.map(([c, n]) => `<button class="chip" data-ch="${esc(c.id)}" aria-pressed="${S.channel === c.id}" title="${esc(c.name)}">${esc(shortCh(c.name))} <span class="n">${n}</span></button>`).join("")}
-  </div>`;
-}
-function overview(vids) {
-  STORIES = topicStats(vids).filter(e => e.items.length >= 3 && e.ch.size >= 2).slice(0, 4);
-  const big = { day: "Голямото днес", week: "Голямото тази седмица", month: "Голямото този месец" }[S.span];
-  const groups = {};
-  for (const v of vids) (groups[v.category || "pending"] ||= []).push(v);
-  const order = Object.keys(groups).sort((a, b) => (a === "pending") - (b === "pending") || groups[b].length - groups[a].length);
-  return (STORIES.length ? `<section aria-labelledby="big">
-      <div class="h-row"><h1 id="big" class="h-serif">${big}</h1><span class="sub">Теми, отразени от най-много канали</span></div>
-      <div class="stories">${STORIES.map(storyCard).join("")}</div>
-    </section>` : "") +
-    order.map(k => `<section aria-labelledby="h-${k}">
-      <div class="sec-head"><span class="dot" style="background:${catColor(k)};width:10px;height:10px"></span><h2 id="h-${k}">${esc(catLabel(k))}</h2><span class="n">${groups[k].length}</span>
-        ${groups[k].length > PER_SECTION ? `<button class="more-link" data-cat="${k}">Виж всички →</button>` : ""}</div>
-      <div class="grid">${groups[k].slice(0, PER_SECTION).map(card).join("")}</div>
-    </section>`).join("");
+  const nn = vids.filter(isNew).length;
+  const title = (S.category && catLabel(S.category)) || (S.q && `„${S.q}“`) || (S.channel && META.channels.find(c => c.id === S.channel)?.name) || fmtLabel(S.format) || LEN[S.len]?.[0];
+  return fbarHTML() + (filtered() ? "" : briefHTML(vids)) + `<section style="display:flex;flex-direction:column;gap:14px">
+    <div class="sec">
+      ${filtered() ? `<h2 class="h-serif" style="display:flex;align-items:center;gap:10px">${S.category ? `<span class="dot" style="background:${catColor(S.category)};width:11px;height:11px"></span>` : ""}${esc(title)}</h2>`
+        : `<h2 class="h-serif">Всички видеа</h2>`}
+      <span class="sub">${plural(vids.length, "видео", "видеа")} · ${total(secsOf(vids))}${nn ? ` · <span style="color:var(--accent);font-weight:600">${nn} ${nn === 1 ? "ново" : "нови"} от последното посещение</span>` : ""}</span>
+      ${filtered() ? `<span class="r">${playAllBtn()}</span>` : ""}
+    </div>
+    <div>${feedHTML(vids, S.span === "day" ? "part" : "day")}</div>
+  </section>`;
 }
 function savedView() {
   LIST = visible(SAVED);
-  return `<section class="hero ruled"><div><span class="kicker">Моите</span><h1>Запазени</h1>
-      <div class="stats"><span><strong>${LIST.length}</strong> видеа</span><span>${total(LIST.reduce((a, v) => a + (v.duration_s || 0), 0))}</span></div></div>
-      <div class="acts-row">${LIST.length ? playAllBtn() : ""}</div></section>
-    ${LIST.length ? `<div class="grid">${LIST.map(card).join("")}</div>`
-      : emptyBox("Нищо не е запазено", `Натисни ${icon("save")} до видео, за да го пазиш тук.`)}`;
+  return `<section class="hero"><span class="kicker">Моите</span><h1>Запазени</h1>
+      <div class="stats"><span><strong>${LIST.length}</strong> видеа</span><span>${total(secsOf(LIST))}</span></div>
+      ${LIST.length ? `<div class="acts-row">${playAllBtn()}</div>` : ""}</section>
+    ${LIST.length ? `<div>${feedHTML(LIST, "none")}</div>` : emptyBox("Нищо не е запазено", `Натисни ${icon("save")} до видео, за да го пазиш тук.`)}`;
 }
 
 /* ---- Topic page ---- */
 function topicView() {
-  // The topic is loaded for all channels (for the coverage numbers); the channel filter works here.
   const inCh = v => !S.channel || v.channel_id === S.channel;
-  const chCounts = {}; for (const v of visible(DATA.videos)) chCounts[v.channel_id] = (chCounts[v.channel_id] || 0) + 1;
-  const all = (HIDE_WATCHED ? DATA.videos.filter(v => !WATCHED.has(key(v))) : DATA.videos).filter(inCh);
-  const vids = visible(DATA.videos).filter(inCh);
+  const base = visible(DATA.videos);
+  const vids = base.filter(inCh);
   LIST = vids;
   const e = topicStats(DATA.videos).find(x => x.name === S.topic) || { name: S.topic, items: [], ch: new Map(), secs: 0, iv: [], cat: "other" };
-  const iv = vids.filter(v => v.format === "interview");
+  const iv = vids.filter(v => v.format === "interview" || v.format === "panel");
   const newest = DATA.videos[0];
-  const fCount = {}; for (const v of all) fCount[v.format] = (fCount[v.format] || 0) + 1;
+  const chCount = {}; for (const v of base) chCount[v.channel_id] = (chCount[v.channel_id] || 0) + 1;
+  const fCount = {}; for (const v of (HIDE_WATCHED ? DATA.videos.filter(v => !WATCHED.has(key(v))) : DATA.videos).filter(inCh)) fCount[v.format] = (fCount[v.format] || 0) + 1;
   const rel = {}; for (const v of DATA.videos) for (const t of v.topics) if (t !== S.topic) rel[t] = (rel[t] || 0) + 1;
-  const relTop = Object.entries(rel).sort((a, b) => b[1] - a[1]).slice(0, 7);
-  const fol = FOLLOW.has(S.topic);
-  return `<section class="hero">
-      <div><span class="kicker">Тема · ${esc(catLabel(e.cat))}</span><h1>${esc(S.topic)}</h1>
-        <div class="stats"><span><strong>${e.items.length}</strong> видеа</span><span><strong>${e.ch.size}</strong> канала</span>
-          <span><strong>${e.iv.length}</strong> интервюта</span><span><strong>${total(e.secs)}</strong> общо</span>
-          ${newest ? `<span class="m">последно ${ago(newest.published_at)}</span>` : ""}</div>
-        ${e.ch.size ? `<div style="max-width:360px">${coverage(e)}</div>` : ""}
+  const relTop = Object.entries(rel).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const fol = FOLLOW.has(S.topic), c = catColor(e.cat);
+  const cells = META.channels.map(ch => [ch, chCount[ch.id] || 0]).sort((a, b) => b[1] - a[1]);
+  return `<div style="display:flex;flex-direction:column;gap:22px">
+    <section class="hero">
+      <span class="kicker">Тема · ${esc(catLabel(e.cat))}</span>
+      <h1>${esc(S.topic)}</h1>
+      <div class="stats"><span><strong>${e.items.length}</strong> видеа</span><span><strong>${e.iv.length}</strong> интервюта и дискусии</span>
+        <span><strong>${e.ch.size} от ${META.channels.length}</strong> канала</span><span><strong>${total(e.secs)}</strong> общо</span>
+        ${newest ? `<span class="m">последно ${ago(newest.published_at)}</span>` : ""}</div>
+      <div class="cells" role="group" aria-label="Отразяване по канали">
+        ${cells.map(([ch, n]) => `<button class="cell${n ? " y" : ""}" style="--c:${c}" data-ch="${esc(ch.id)}" aria-pressed="${S.channel === ch.id}" title="${esc(ch.name)}" ${n || S.channel === ch.id ? "" : "disabled"}><b>${n}</b><span>${esc(shortCh(ch.name))}</span></button>`).join("")}
       </div>
       <div class="acts-row">
-        ${iv.length ? `<button class="btn dark big" data-play-iv>${icon("play", "f")}Пусни интервютата · ${iv.length}</button>` : playAllBtn()}
-        <button class="btn big" data-enqueue-list>Добави всички в опашката</button>
-        <button class="btn big" data-follow="${esc(S.topic)}" aria-pressed="${fol}">${fol ? "★ Следиш темата" : "☆ Следи темата"}</button>
+        ${iv.length ? `<button class="btn dark" data-play-iv>${icon("play", "f")}Пусни интервютата · ${iv.length}</button>` : playAllBtn()}
+        <button class="btn" data-enqueue-list>+ Всички в опашката</button>
+        <button class="btn" data-follow="${esc(S.topic)}" aria-pressed="${fol}">${fol ? "★ Следиш темата" : "☆ Следи темата"}</button>
       </div>
     </section>
     ${relTop.length ? `<div class="related"><span class="lbl">Свързани:</span>${relTop.map(([t]) => `<button class="chip" data-topic="${esc(t)}">${esc(t)}</button>`).join("")}</div>` : ""}
     <div class="split">
-      <div>
-        <div class="fbar chips">
-          <button class="chip" data-format="" aria-pressed="${!S.format}">Всички <span class="n">${S.format ? "" : all.length}</span></button>
-          ${Object.keys(FMT).map(k => `<button class="chip" data-format="${k}" aria-pressed="${S.format === k}" ${!S.format && !fCount[k] ? "disabled" : ""}>${FMT[k]} <span class="n">${S.format ? "" : (fCount[k] || 0)}</span></button>`).join("")}
+      <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+        <div class="cats" role="group" aria-label="Формат">
+          <button class="chip" data-format="" aria-pressed="${!S.format}">Всички</button>
+          ${Object.keys(FMT).map(k => `<button class="chip" data-format="${k}" aria-pressed="${S.format === k}" ${!S.format && !fCount[k] ? "disabled" : ""}>${FMT[k]}${S.format ? "" : ` <span class="n">${fCount[k] || 0}</span>`}</button>`).join("")}
         </div>
-        ${chanChips(chCounts)}
-        ${vids.length ? daysHTML(vids)
-          : emptyBox("Няма видеа с тези филтри", `<button class="linkish" data-clear="all">Покажи всички</button>`)}
-        ${vids.length > shown ? `<div style="display:flex;justify-content:center"><button class="btn more" id="more-topic">${moreLbl()}</button></div>` : ""}
+        ${pillsHTML()}
+        <div>${vids.length ? feedHTML(vids, "day", { show: true }) : emptyBox("Няма видеа с тези филтри", `<button class="linkish" data-clear="all">Покажи всички</button>`)}</div>
       </div>
-      <aside class="side">${daysPanel(DATA.videos)}${whoPanel(DATA.videos)}${chanPanel(DATA.videos)}</aside>
-    </div>`;
-}
-function daysPanel(vids) {
-  const n = S.span === "day" ? 24 : S.span === "week" ? 7 : 30;
-  const step = S.span === "day" ? 3600e3 : 864e5;
-  const now = Date.now(), b = Array(n).fill(0);
-  for (const v of vids) { const i = n - 1 - Math.floor((now - new Date(v.published_at)) / step); if (i >= 0 && i < n) b[i]++; }
-  const max = Math.max(1, ...b);
-  const title = S.span === "day" ? "Отразяване по часове" : "Отразяване по дни";
-  const left = S.span === "day" ? "преди 24 ч" : new Date(now - (n - 1) * step).toLocaleDateString("bg-BG", { day: "numeric", month: "short" });
-  return `<section class="panel"><h2>${title}</h2>
-    <div class="bars" role="img" aria-label="${title}">${b.map((x, i) => `<div class="${i === n - 1 ? "last" : ""}" style="height:${Math.round(x / max * 100)}%" title="${x}"></div>`).join("")}</div>
-    <div class="bars-lbl"><span>${left}</span><span>${S.span === "day" ? "сега" : "днес"}</span></div></section>`;
+      <aside class="side">${whoPanel(DATA.videos)}${followedPanel()}</aside>
+    </div>
+  </div>`;
 }
 function whoPanel(vids) {
   const m = {};
   for (const v of vids) for (const g of v.guests || []) { const [n, ...r] = g.split(","); const k = n.trim(); (m[k] ||= { n: k, r: r.join(",").trim(), c: 0 }).c++; }
-  const list = Object.values(m).sort((a, b) => b.c - a.c).slice(0, 6);
+  const list = Object.values(m).sort((a, b) => b.c - a.c).slice(0, 8);
   if (!list.length) return "";
-  return `<section class="panel"><h2>Кой говори</h2><ul class="who">${list.map(g => `<li><span><button class="tag" style="color:var(--ink);font-weight:600;font-size:14px;padding:0" data-q="${esc(g.n)}">${esc(g.n)}</button>${g.r ? `<br><span class="r">${esc(g.r)}</span>` : ""}</span><span class="r num">${g.c}</span></li>`).join("")}</ul></section>`;
+  return `<section><h2>Кой говори</h2><ul class="who">${list.map(g => `<li><span><button data-q="${esc(g.n)}">${esc(g.n)}</button>${g.r ? `<br><span class="r">${esc(g.r)}</span>` : ""}</span><span class="r num">${g.c}</span></li>`).join("")}</ul></section>`;
 }
-function chanPanel(vids) {
-  const m = {}; for (const v of vids) m[v.channel_name] = (m[v.channel_name] || 0) + 1;
-  const list = Object.entries(m).sort((a, b) => b[1] - a[1]);
-  if (!list.length) return "";
-  const max = list[0][1];
-  return `<section class="panel"><h2>По канали</h2>${list.map(([n, c]) => `<div class="chbar"><span title="${esc(n)}">${esc(shortCh(n))}</span><div class="track"><div style="width:${Math.round(c / max * 100)}%"></div></div><span class="c">${c}</span></div>`).join("")}</section>`;
+function followedPanel() {
+  const l = [...FOLLOW].filter(t => t !== S.topic);
+  if (!l.length) return "";
+  return `<section><h2>★ Следени теми</h2><div class="related">${l.map(t => `<button class="chip" data-topic="${esc(t)}">${esc(t)}</button>`).join("")}</div></section>`;
 }
 
 /* ---- Topics page ---- */
@@ -1017,56 +1124,47 @@ function topicsView() {
   TOPICS = topicStats(visible(DATA.videos));
   const fol = TOPICS.filter(e => FOLLOW.has(e.name));
   const missing = [...FOLLOW].filter(t => !fol.some(e => e.name === t));
-  const rest = TOPICS.filter(e => !FOLLOW.has(e.name) && e.items.length >= 2).slice(0, 60);
+  const rest = TOPICS.filter(e => !FOLLOW.has(e.name) && e.items.length >= 2).slice(0, 80);
   const rowsOf = list => `<ul class="tlist">${list.map(e => {
     const i = TOPICS.indexOf(e);
-    return `<li><button class="story-name" data-topic="${esc(e.name)}">${esc(e.name)}${FOLLOW.has(e.name) ? '<span class="star" aria-label="следена">★</span>' : ""}</button>
-      ${coverage(e, true)}<span class="c num">${plural(e.items.length, "видео", "видеа")}</span><span class="c t num">${total(e.secs)}</span>
-      <button class="act" data-play-topic="${i}" aria-label="Пусни всички за ${esc(e.name)}">${icon("play", "f")}</button></li>`; }).join("")}</ul>`;
-  return `<section class="hero"><div><span class="kicker">${esc(SPAN[S.span][0])}</span><h1>Теми</h1>
-      <div class="stats"><span><strong>${fol.length + rest.length}</strong> теми с поне 2 видеа</span><span class="m">подредени по брой канали, които ги отразяват</span></div></div></section>
-    ${fol.length || missing.length ? `<section><div class="sec-head"><h2>★ Следени</h2></div>${rowsOf(fol)}
+    return `<li><button class="bt" data-topic="${esc(e.name)}"><span>${esc(e.name)}${FOLLOW.has(e.name) ? '<span class="star" aria-label="следена">★</span>' : ""}</span><small><span class="dot" style="background:${catColor(e.cat)}"></span>${esc(catLabel(e.cat))} · ${e.ch.size} канала</small></button>
+      ${coverBar(e)}<span class="c num">${plural(e.items.length, "видео", "видеа")}</span><span class="c t num">${total(e.secs)}</span>
+      <button class="play" data-play-topic="${i}" aria-label="Пусни всички за ${esc(e.name)}">${icon("play", "f")}</button></li>`; }).join("")}</ul>`;
+  return `<section class="hero"><span class="kicker">${esc(SPAN[S.span][0])}</span><h1>Теми</h1>
+      <div class="stats"><span><strong>${fol.length + rest.length}</strong> теми с поне 2 видеа</span><span class="m">подредени по брой канали, които ги отразяват</span></div></section>
+    ${fol.length || missing.length ? `<section><h2 class="h-serif" style="font-size:19px;margin-bottom:6px">★ Следени</h2>${rowsOf(fol)}
       ${missing.length ? `<p class="sub" style="margin:10px 0 0">Без видеа ${SPAN[S.span][1]}: ${missing.map(t => `<button class="tag" data-topic="${esc(t)}">${esc(t)}</button>`).join(", ")}</p>` : ""}</section>` : ""}
-    <section><div class="sec-head"><h2>Всички теми</h2><span class="n">${rest.length}</span></div>${rest.length ? rowsOf(rest) : emptyBox("Няма теми за периода")}</section>`;
+    <section><h2 class="h-serif" style="font-size:19px;margin-bottom:6px">Всички теми <span class="sub">${rest.length}</span></h2>${rest.length ? rowsOf(rest) : emptyBox("Няма теми за периода")}</section>`;
 }
 
 /* ---- Shows page ---- */
 function showsAll() {
-  let shows = (DATA?.shows || []).map(s => ({ ...s, ch: SHOWCH[s.name] || "" }));
+  const shows = (DATA?.shows || []).map(s => ({ ...s, ch: SHOWCH[s.name] || "" }));
   if (S.show && !shows.some(s => s.name === S.show)) shows.unshift({ name: S.show, count: 0, ch: SHOWCH[S.show] || "" });
   return shows;
 }
 function showsListHTML() {
-  const f = ($("show-filter")?.value || "").trim().toLocaleLowerCase("bg");
+  const f = SHOWF.trim().toLocaleLowerCase("bg");
   let shows = showsAll();
   if (f) shows = shows.filter(s => s.name.toLocaleLowerCase("bg").includes(f) || s.ch.toLocaleLowerCase("bg").includes(f));
-  if (SHOW_SORT === "az") shows.sort((a, b) => a.name.localeCompare(b.name, "bg"));
-  if (SHOW_SORT === "ch") shows.sort((a, b) => shortCh(a.ch).localeCompare(shortCh(b.ch), "bg") || b.count - a.count);
+  const li = s => `<li><button data-show="${esc(s.name)}" aria-pressed="${S.show === s.name}"><span class="nm">${esc(s.name)}</span><span class="n">${s.count || ""}</span></button></li>`;
   const fav = shows.filter(s => FAV_SHOWS.has(s.name));
-  let rest = shows.filter(s => !FAV_SHOWS.has(s.name));
-  const small = rest.filter(s => s.count <= 5 && s.name !== S.show);
-  const hideSmall = !f && !SHOW_MORE && SHOW_SORT === "count" && small.length > 8;
-  if (hideSmall) rest = rest.filter(s => s.count > 5 || s.name === S.show);
-  const li = s => `<li><button data-show="${esc(s.name)}" aria-pressed="${S.show === s.name}"><span class="l"><span>${esc(s.name)}${s.ch ? `<span class="ch">${esc(shortCh(s.ch))}</span>` : ""}</span></span><span class="n">${s.count || ""}</span></button></li>`;
-  return `${fav.length ? `<div><h2 class="kicker">★ Любими</h2><ul class="navlist">${fav.map(li).join("")}</ul></div>` : ""}
-    <div><h2 class="kicker">Всички</h2><ul class="navlist">${rest.map(li).join("") || `<li class="sub" style="padding:6px 10px">Няма такова предаване.</li>`}</ul>
-    ${hideSmall ? `<button class="dashed" data-show-more>Още ${small.length} предавания с 1–5 видеа</button>` : ""}</div>`;
+  const byCh = new Map();
+  for (const s of shows.filter(s => !FAV_SHOWS.has(s.name))) { const c = shortCh(s.ch) || "Друго"; if (!byCh.has(c)) byCh.set(c, []); byCh.get(c).push(s); }
+  const groups = [...byCh.entries()].sort((a, b) => b[1].reduce((x, s) => x + s.count, 0) - a[1].reduce((x, s) => x + s.count, 0));
+  if (!shows.length) return `<p class="sub" style="padding:0 10px">Няма такова предаване.</p>`;
+  return `${fav.length ? `<div class="sgroup"><h2 class="kicker">★ Любими</h2><ul class="slist">${fav.map(li).join("")}</ul></div>` : ""}
+    ${groups.map(([c, l]) => `<div class="sgroup"><h2 class="kicker">${esc(c)}</h2><ul class="slist">${l.map(li).join("")}</ul></div>`).join("")}`;
 }
 function showsView() {
-  const n = showsAll().length;
   const has = !!S.show;
   return `<div class="shows-layout ${has ? "has-show" : ""}">
     <nav class="shows-nav" aria-label="Предавания">
-      <label class="search"><svg class="i"><use href="#i-search"/></svg><span class="sr">Търси предаване</span>
-        <input id="show-filter" type="search" placeholder="Филтрирай ${n} предавания…" autocomplete="off"></label>
-      <div class="chips" role="group" aria-label="Подреди">
-        <button class="chip" data-sort="count" aria-pressed="${SHOW_SORT === "count"}">По брой</button>
-        <button class="chip" data-sort="az" aria-pressed="${SHOW_SORT === "az"}">А–Я</button>
-        <button class="chip" data-sort="ch" aria-pressed="${SHOW_SORT === "ch"}">По канал</button>
-      </div>
-      <div id="shows-list" style="display:flex;flex-direction:column;gap:14px">${showsListHTML()}</div>
+      <label><svg class="i"><use href="#i-search"/></svg><span class="sr">Търси предаване</span>
+        <input id="show-filter" type="search" placeholder="Намери предаване или канал…" autocomplete="off"></label>
+      <div id="shows-list" style="display:flex;flex-direction:column;gap:16px">${showsListHTML()}</div>
     </nav>
-    <main id="out" tabindex="-1">${has ? showMain() : emptyBox("Избери предаване", "Вляво са всички предавания за периода.")}</main>
+    <main id="out" tabindex="-1">${has ? showMain() : emptyBox("Избери предаване", "Вляво са всички предавания за периода, по канали.")}</main>
   </div>`;
 }
 function showMain() {
@@ -1078,35 +1176,28 @@ function showMain() {
   const w = allv.length - unw.length;
   const ch = allv[0]?.channel_name || SHOWCH[S.show] || "";
   const fav = FAV_SHOWS.has(S.show);
-  const groups = {};
-  for (const v of vids) (groups[v.category || "pending"] ||= []).push(v);
-  const order = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length);
-  return `<button class="back only-phone" data-go="shows" data-clear-show>${icon("left")}Всички предавания</button>
-    <section class="hero ruled"><div><span class="kicker">${esc(ch)}</span><h1>${esc(S.show)}</h1>
-      <span class="stats"><span>${plural(allv.length, "видео", "видеа")} ${SPAN[S.span][1]}</span><span>${total(allv.reduce((a, v) => a + (v.duration_s || 0), 0))}</span>${w ? `<span class="m">изгледани ${w}</span>` : ""}</span></div>
+  return `<div style="display:flex;flex-direction:column;gap:22px">
+    <button class="back only-phone" data-clear-show>${icon("left")}Всички предавания</button>
+    <section class="hero"><span class="kicker">${esc(ch)}</span><h1>${esc(S.show)}</h1>
+      <div class="stats"><span>${plural(allv.length, "видео", "видеа")} ${SPAN[S.span][1]}</span><span>${total(secsOf(allv))}</span>${w ? `<span class="m">изгледани ${w}</span>` : ""}</div>
       <div class="acts-row">
-        ${unw.length ? `<button class="btn dark big" data-play-unwatched>${icon("play", "f")}Пусни неизгледаните · ${unw.length}</button>` : ""}
-        <button class="btn big" data-fav-show="${esc(S.show)}" aria-pressed="${fav}">${fav ? "★ В любими" : "☆ В любими"}</button>
+        ${unw.length ? `<button class="btn dark" data-play-unwatched>${icon("play", "f")}Пусни неизгледаните · ${unw.length}</button>` : ""}
+        <button class="btn" data-fav-show="${esc(S.show)}" aria-pressed="${fav}">${fav ? "★ В любими" : "☆ В любими"}</button>
       </div></section>
-    ${vids.length ? order.map(k => `<section><div class="sec-head" style="border-top:0;padding-top:0"><h2><span class="dot" style="background:${catColor(k)};width:10px;height:10px"></span>${esc(catLabel(k))}</h2><span class="n">${groups[k].length}</span></div>
-      <div class="hgrid">${groups[k].map(hcard).join("")}</div></section>`).join("")
-      : emptyBox(`Няма видеа ${SPAN[S.span][1]}`, "Избери по-дълъг период.")}`;
+    ${pillsHTML()}
+    <div>${vids.length ? feedHTML(vids, "day", { show: false }) : emptyBox(`Няма видеа ${SPAN[S.span][1]}`, "Избери по-дълъг период.")}</div>
+  </div>`;
 }
 
-/* ---- paging ---- */
-const moreLbl = () => `Покажи още ${Math.min(PAGE, LIST.length - shown)} от ${LIST.length - shown}`;
+/* ---- paging (render in steps of PAGE rows) ---- */
 let io;
 function observeMore() {
   io?.disconnect();
   const b = $("more"); if (!b) return;
-  io = new IntersectionObserver(es => { if (es[0].isIntersecting) more(); }, { rootMargin: "600px" });
+  io = new IntersectionObserver(es => { if (es[0].isIntersecting) more(); }, { rootMargin: "800px" });
   io.observe(b);
 }
-function more() {
-  // The list is grouped by day, so render it again instead of appending cards.
-  shown += PAGE;
-  const y = scrollY; $("out").innerHTML = mainHTML(); scrollTo(0, y); observeMore();
-}
+function more() { shown += PAGE; const y = scrollY; render(); scrollTo(0, y); }
 
 /* ======================================================================
    Loading
@@ -1130,28 +1221,71 @@ async function load({ quiet = false } = {}) {
     const d = await r.json();
     if (S.category === "pending" && !S.view && !S.topic) d.videos = d.videos.filter(v => !v.category);
     for (const v of d.videos) if (v.show) SHOWCH[v.show] = v.channel_name;
+    learn(d);
     const sig = params() + d.videos.length + ":" + (d.videos[0]?.id || "") + ":" + JSON.stringify(d.counts);
     setStatus(d.status);
     if (quiet && sig === SIG) return;
     SIG = sig; DATA = d;
-    if (S.view === "shows" && !S.show && d.shows.length && matchMedia("(min-width: 761px)").matches) {
+    if (S.view === "shows" && !S.show && d.shows.length && !phone()) {
       S.show = [...FAV_SHOWS].find(f => d.shows.some(s => s.name === f)) || d.shows[0].name;
       return load({ quiet });
     }
-    const y = scrollY, keep = shown;
+    const y = scrollY;
     render();
-    if (quiet) { while (shown < keep && $("more")) more(); scrollTo(0, y); }
+    if (quiet) scrollTo(0, y);
   } catch (e) {
     if (e.name === "AbortError") return;
-    $("app").innerHTML = `<div class="layout" style="display:block">${emptyBox("Сървърът не отговаря", `Провери дали <code>news-app serve</code> работи. <button class="linkish" data-retry>Опитай пак</button>`)}</div>`;
+    $("app").innerHTML = `<div class="page">${emptyBox("Сървърът не отговаря", `Провери дали <code>news-app serve</code> работи. <button class="linkish" data-retry>Опитай пак</button>`)}</div>`;
   }
 }
 function setStatus(st) {
   $("lamp").classList.toggle("live", !!st.running);
   $("status").textContent = st.running ? "Обновява се…" : st.last_error ? "Грешка при обновяването" : st.last_refresh ? "Обновено " + ago(st.last_refresh) : "";
   $("status").title = st.last_error || "";
+  $("lamp").title = $("status").textContent;
   clearTimeout(pollT);
   if (st.running) pollT = setTimeout(() => load({ quiet: true }), 4000);
+}
+
+/* ======================================================================
+   Search suggestions (topics, shows, channels, guests)
+   ====================================================================== */
+const SUG = { topics: new Map(), guests: new Map() };
+function learn(d) {
+  for (const v of d.videos) {
+    const k = key(v);
+    for (const t of v.topics || []) { if (!SUG.topics.has(t)) SUG.topics.set(t, new Set()); SUG.topics.get(t).add(k); }
+    for (const g of v.guests || []) { const n = g.split(",")[0].trim(); if (!n) continue; if (!SUG.guests.has(n)) SUG.guests.set(n, new Set()); SUG.guests.get(n).add(k); }
+  }
+}
+let SUGL = [], SUGI = -1;
+function suggest(text) {
+  const f = text.trim().toLocaleLowerCase("bg");
+  if (f.length < 2) return [];
+  const has = s => s.toLocaleLowerCase("bg").includes(f);
+  const starts = s => s.toLocaleLowerCase("bg").startsWith(f) ? 0 : 1;
+  const top = (arr, n) => arr.sort((a, b) => starts(a.name) - starts(b.name) || b.count - a.count).slice(0, n);
+  const topics = top([...SUG.topics].filter(([t]) => has(t)).map(([t, s]) => ({ type: "topic", name: t, count: s.size, ty: "Тема" })), 4);
+  const shows = top(Object.keys(SHOWCH).filter(has).map(s => ({ type: "show", name: s, count: (DATA?.shows || []).find(x => x.name === s)?.count || 0, ty: "Предаване · " + shortCh(SHOWCH[s]) })), 3);
+  const chans = META.channels.filter(c => has(c.name) || has(shortCh(c.name))).slice(0, 2).map(c => ({ type: "channel", name: c.name, id: c.id, count: 0, ty: "Канал" }));
+  const guests = top([...SUG.guests].filter(([g]) => has(g)).map(([g, s]) => ({ type: "guest", name: g, count: s.size, ty: "Гост" })), 2);
+  return [...topics, ...shows, ...chans, ...guests];
+}
+function renderSugg() {
+  const box = $("sugg");
+  const open = SUGL.length > 0 && document.activeElement === $("q");
+  box.hidden = !open; $("q").setAttribute("aria-expanded", open);
+  if (!open) return;
+  box.innerHTML = SUGL.map((s, i) => `<li><button id="sg-${i}" role="option" aria-selected="${i === SUGI}" data-sug="${i}"><span class="nm">${esc(s.name)}</span><span class="ty">${esc(s.ty)}${s.count ? " · " + s.count : ""}</span></button></li>`).join("")
+    + `<li class="hint">Enter търси „${esc($("q").value.trim())}“ навсякъде</li>`;
+  $("q").setAttribute("aria-activedescendant", SUGI >= 0 ? "sg-" + SUGI : "");
+}
+function pickSugg(s) {
+  $("q").value = ""; SUGL = []; renderSugg(); $("q").blur(); document.body.classList.remove("searching");
+  if (s.type === "topic") set({ topic: s.name, view: "", category: "", channel: "", q: "", format: "", len: "" });
+  else if (s.type === "show") set({ view: "shows", show: s.name, q: "", topic: "" });
+  else if (s.type === "channel") set({ channel: s.id, view: "", topic: "", q: "" });
+  else { $("q").value = s.name; set({ q: s.name, view: "", topic: "" }); }
 }
 
 /* ======================================================================
@@ -1176,6 +1310,7 @@ function toggleSave(v) {
   store.set("saved", SAVED.slice(0, 500));
   document.querySelectorAll(`[data-save="${CSS.escape(k)}"]`).forEach(b => b.setAttribute("aria-pressed", on));
   if (CUR && key(CUR) === k) $("pl-save").setAttribute("aria-pressed", on);
+  $("saved-n").textContent = SAVED.length || "";
   toast(on ? "Запазено" : "Махнато от запазените");
   if (S.view === "saved") render();
 }
@@ -1190,9 +1325,12 @@ function toggleSet(set, name, storeKey, onMsg, offMsg) {
    Player
    youtube-nocookie embed driven through its postMessage protocol
    (enablejsapi=1): state, time, seek, rate. No YouTube JS is loaded.
+   There is ONE iframe (#pl-video). Mini bar, large view and phone sheet
+   only move it with CSS; moving it in the DOM would reload the video.
    ====================================================================== */
 let CUR = null, PARTS = [], TAB = "queue", STATE = -1, endedFired = false;
-let CURT = 0, VDUR = 0, RATE = store.get("rate", 1), TIMER = 0, timerT = null, lastSave = 0, BIG = false, SHVIDEO = true;
+let CURT = 0, VDUR = 0, RATE = store.get("rate", 1), TIMER = 0, timerT = null, lastSave = 0, SHVIDEO = true;
+let WATCH = false, SHEET = false, WVIS = true;
 const RATES = [1, 1.25, 1.5, 1.75, 2], TIMERS = [0, 15, 30, 60];
 const phone = () => matchMedia("(max-width: 760px)").matches;
 function saveQueue() { store.set("queue", QUEUE.slice(0, 300)); store.set("qi", QI); }
@@ -1210,6 +1348,7 @@ function enqueue(list, { replace = false } = {}) {
   refreshCounts();
 }
 function playNow(v) {
+  if (CUR && key(CUR) === key(v)) { if (STATE === 2) $("pl-play").click(); return; }
   let i = QUEUE.findIndex(x => key(x) === key(v));
   if (i < 0) { i = QI + 1; QUEUE.splice(i, 0, v); }
   playAt(i);
@@ -1221,15 +1360,11 @@ function playAt(i) {
   $("player").hidden = false; document.body.classList.add("playing-on");
   markPlaying(); refreshCounts();
 }
-function refreshCounts() {
-  $("pl-queue").textContent = `Опашка · ${QUEUE.length}`;
-  const b = document.querySelector("[data-open-queue]");
-  if (b) { b.disabled = !QUEUE.length; b.querySelector(".n").textContent = QUEUE.length || ""; }
-}
+function refreshCounts() { $("pl-queue").textContent = `Опашка · ${QUEUE.length}`; }
 function markPlaying() {
   const k = CUR && key(CUR);
   document.querySelectorAll(".playing[data-k]").forEach(e => { e.classList.remove("playing"); e.querySelector(".eq")?.remove(); });
-  if (k) document.querySelectorAll(`[data-k="${CSS.escape(k)}"]`).forEach(e => { e.classList.add("playing"); e.querySelector(".thumb")?.insertAdjacentHTML("beforeend", `<span class="eq">СЕГА</span>`); });
+  if (k) document.querySelectorAll(`[data-k="${CSS.escape(k)}"]`).forEach(e => { e.classList.add("playing"); e.querySelector(".th")?.insertAdjacentHTML("beforeend", `<span class="eq">СЕГА</span>`); });
 }
 function embedSrc(v) {
   const p = new URLSearchParams({ autoplay: "1", rel: "0", enablejsapi: "1", playsinline: "1", origin: location.origin });
@@ -1238,14 +1373,17 @@ function embedSrc(v) {
 }
 function partIdx() { return CUR && CUR.start_s != null ? PARTS.findIndex(p => p.start_s === CUR.start_s) : -1; }
 function loadPlayer(v) {
+  const sameShow = CUR && CUR.id === v.id && PARTS.length;
   CUR = v; endedFired = false; STATE = -1; CURT = v.start_s || 0; VDUR = v.duration_s || 0;
   $("pl-video").innerHTML = `<iframe title="${esc(v.title)}" src="${esc(embedSrc(v))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
   const f = $("pl-video").firstChild;
   f.addEventListener("load", () => { let n = 0; const t = setInterval(() => { listen(f); if (++n > 8 || STATE !== -1) clearInterval(t); }, 500); });
   $("pl-yt").href = ytUrl(v);
+  $("pl-poster").src = v.thumbnail || "";
   $("pl-save").setAttribute("aria-pressed", isSaved(key(v)));
   setPlayIcon(true); updateInfo(); updateProgress();
-  if (v.start_s != null) loadParts(v); else { PARTS = []; TAB = "queue"; renderPanel(); }
+  if (v.start_s != null) { if (!sameShow) loadParts(v); } else { PARTS = []; TAB = "queue"; renderPanel(); }
+  requestAnimationFrame(placeVideo);
 }
 function updateInfo() {
   const v = CUR; if (!v) return;
@@ -1253,15 +1391,18 @@ function updateInfo() {
   const part = pi >= 0 ? `част ${pi + 1} от ${PARTS.length}` : "";
   $("pl-t").textContent = v.title;
   $("pl-s").textContent = [shortCh(v.channel_name), v.show, part, QUEUE.length > 1 ? `опашка ${QI + 1}/${QUEUE.length}` : ""].filter(Boolean).join(" · ");
-  $("sh-ctx").textContent = [v.show || shortCh(v.channel_name), new Date(v.published_at).toLocaleDateString("bg-BG", { day: "numeric", month: "short" })].join(" · ");
-  $("sh-kick").textContent = [v.category ? catLabel(v.category) : "", fmtLabel(v.format), part].filter(Boolean).join(" · ");
+  $("sh-ctx").textContent = [v.show || shortCh(v.channel_name), dShort(v.published_at)].join(" · ");
+  $("sh-kick").textContent = kicker(v);
   $("sh-sum").textContent = v.start_s != null ? (v.description || "") : (v.guests || []).join("; ");
   $("pl-prev").disabled = QI <= 0 && pi <= 0;
   $("pl-next").disabled = QI >= QUEUE.length - 1 && (pi < 0 || pi >= PARTS.length - 1);
-  // strip of parts
-  const strip = PARTS.length > 1 ? PARTS.map((p, i) => `<button style="flex:${p.end_s - p.start_s}" class="${i === pi ? "on" : i < pi ? "past" : ""}" data-part="${i}" aria-label="Част ${i + 1}: ${esc(p.title)}"></button>`).join("") : "";
-  $("sh-strip").innerHTML = strip;
+  $("sh-strip").innerHTML = stripHTML();
   renderPanel();
+}
+const kicker = v => { const pi = partIdx(); return [v.category ? catLabel(v.category) : "", fmtLabel(v.format), pi >= 0 ? `част ${pi + 1} от ${PARTS.length}` : ""].filter(Boolean).join(" · "); };
+function stripHTML() {
+  const pi = partIdx();
+  return PARTS.length > 1 ? PARTS.map((p, i) => `<button style="flex:${p.end_s - p.start_s};background:${catColor(p.category)}" class="${i === pi ? "on" : i < pi ? "past" : ""}" data-part="${i}" aria-label="Част ${i + 1}: ${esc(p.title)}" title="${esc(p.title)}"></button>`).join("") : "";
 }
 async function loadParts(v) {
   try {
@@ -1275,39 +1416,53 @@ async function loadParts(v) {
 function listHTML() {
   const pi = partIdx();
   if (TAB === "parts" && PARTS.length > 1) {
-    return PARTS.map((s, i) => `<li class="${i === pi ? "on" : i < pi ? "past" : ""}"><button class="go" data-part="${i}"><span class="at">${dur(s.start_s)}</span><span><span class="tt">${esc(s.title)}</span><span class="gg">${esc((s.guests || []).map(g => g.split(",")[0]).join(", ") || (i === pi ? "Сега слушаш" : ""))}</span></span></button><span class="d">${Math.round((s.end_s - s.start_s) / 60)} мин</span></li>`).join("");
+    return PARTS.map((s, i) => `<li class="${i === pi ? "on" : i < pi ? "past" : ""}"><button class="go" data-part="${i}"><span class="at"><span class="dot" style="background:${catColor(s.category)}"></span>${dur(s.start_s)}</span><span><span class="tt">${esc(s.title)}</span><span class="gg">${esc((s.guests || []).map(g => g.split(",")[0]).join(", ") || fmtLabel(s.format))}</span></span></button><span class="d">${Math.round((s.end_s - s.start_s) / 60)} мин</span></li>`).join("");
   }
   if (!QUEUE.length) return `<li><span class="emp">Опашката е празна. Добави видеа с бутона ${icon("queue")}.</span></li>`;
   return QUEUE.map((v, i) => `<li class="${i === QI ? "on" : i < QI ? "past" : ""}"><button class="go" data-qi="${i}"><span class="at">${dur(v.duration_s)}</span><span><span class="tt">${esc(v.title)}</span><span class="gg">${esc(shortCh(v.channel_name))}${v.show ? " · " + esc(v.show) : ""}</span></span></button><button class="x" data-qx="${i}" aria-label="Махни от опашката">${icon("x")}</button></li>`).join("");
 }
 function tabsHTML() {
-  return `<div class="tabs" role="tablist">
-    ${PARTS.length > 1 ? `<button role="tab" data-tab="parts" aria-selected="${TAB === "parts"}">Части · ${PARTS.length}</button>` : ""}
-    <button role="tab" data-tab="queue" aria-selected="${TAB === "queue" || PARTS.length < 2}">Опашка · ${QUEUE.length}</button>
-    ${(TAB === "queue" || PARTS.length < 2) && QUEUE.length > 1 ? `<button class="clr" data-qclear>Изчисти</button>` : ""}
-  </div><ol class="plist">${listHTML()}</ol>`;
+  const qTab = TAB === "queue" || PARTS.length < 2;
+  return `<div class="dtabs" role="tablist">
+    ${PARTS.length > 1 ? `<button role="tab" data-tab="parts" aria-selected="${!qTab}">Части · ${PARTS.length}</button>` : ""}
+    <button role="tab" data-tab="queue" aria-selected="${qTab}">Опашка · ${QUEUE.length}</button>
+    ${qTab && QUEUE.length > 1 ? `<button class="clr" data-qclear>Изчисти</button>` : ""}
+  </div><ol class="plist">${listHTML()}</ol>
+  <label class="cont"><input type="checkbox" data-continue ${CONTINUE ? "checked" : ""}>След опашката: продължи със същата тема</label>`;
 }
 function renderPanel() {
   if (PARTS.length < 2 && TAB === "parts") TAB = "queue";
   $("sh-list-wrap").innerHTML = tabsHTML();
+  if (WATCH && CUR) {
+    const v = CUR;
+    $("wv-info").innerHTML = `<span class="wv-kick">${esc(kicker(v))}</span>
+      <h1 class="wv-t">${esc(v.title)}</h1>
+      <div class="wv-m"><span>${esc(v.channel_name)}</span>${v.show ? `· <button class="show" data-show="${esc(v.show)}">${esc(v.show)}</button>` : ""}<span>· ${esc(dShort(v.published_at))}</span>${v.start_s != null ? `<span>· от ${clock(v.start_s)}</span>` : ""}</div>
+      ${v.guests?.length ? `<p class="guests">${esc(v.guests.join("; "))}</p>` : ""}
+      ${v.description ? `<p>${esc(v.description.slice(0, 1200))}</p>` : ""}
+      ${v.topics?.length ? `<div class="tags-dark">${v.topics.map(t => `<button data-topic="${esc(t)}">#${esc(t)}</button>`).join("")}</div>` : ""}`;
+    $("wv-side").innerHTML = (PARTS.length > 1 ? `<div class="strip">${stripHTML()}</div>` : "") + tabsHTML();
+    $("wv-side").querySelector("li.on")?.scrollIntoView({ block: "nearest" });
+  }
   const P = $("pl-panel");
-  if (!P.hidden && CUR) {
-    const v = CUR, pi = partIdx();
-    P.innerHTML = `<div class="now"><span class="k">${esc([v.category ? catLabel(v.category) : "", fmtLabel(v.format), pi >= 0 ? `част ${pi + 1} от ${PARTS.length}` : ""].filter(Boolean).join(" · "))}</span>
-      <h3>${esc(v.title)}</h3>
-      ${v.guests?.length ? `<p style="color:var(--bar-ink)">${esc(v.guests.join("; "))}</p>` : ""}
-      ${v.start_s != null && v.description ? `<p>${esc(v.description)}</p>` : ""}
-      ${v.topics?.length ? `<div class="tags-dark">${v.topics.map(t => `<button data-topic="${esc(t)}">#${esc(t)}</button>`).join("")}</div>` : ""}
-      ${PARTS.length > 1 ? `<div class="strip">${$("sh-strip").innerHTML}</div>` : ""}
-    </div>${tabsHTML()}`;
+  if (!P.hidden && CUR && !WATCH) {
+    P.innerHTML = (PARTS.length > 1 ? `<div class="strip" style="padding:12px 16px 0">${stripHTML()}</div>` : "") + tabsHTML();
     P.querySelector("li.on")?.scrollIntoView({ block: "nearest" });
   }
-  $("pl-queue").textContent = `Опашка · ${QUEUE.length}`;
+  refreshCounts();
+}
+/* when the queue ends: continue with the next unwatched video on the same topic */
+function continueTopic() {
+  const t = CUR?.topics?.[0]; if (!t || !DATA) return null;
+  const have = new Set(QUEUE.map(key));
+  return DATA.videos.find(v => v.topics?.includes(t) && !WATCHED.has(key(v)) && !have.has(key(v))) || null;
 }
 function next() {
   const pi = partIdx();
   if (QI < QUEUE.length - 1) return playAt(QI + 1);
   if (pi >= 0 && pi < PARTS.length - 1) return playPart(pi + 1);   // queue done → continue the show
+  const c = CONTINUE && continueTopic();
+  if (c) { QUEUE.push(c); saveQueue(); toast("Продължава със същата тема"); return playAt(QUEUE.length - 1); }
   setPlayIcon(false); toast("Опашката свърши");
 }
 function prev() {
@@ -1317,16 +1472,58 @@ function prev() {
 }
 function playPart(i) { if (!PARTS[i]) return; QUEUE[QI] = PARTS[i]; saveQueue(); loadPlayer(PARTS[i]); markPlaying(); }
 function closePlayer() {
-  $("pl-video").innerHTML = ""; CUR = null; $("player").hidden = true; $("pl-panel").hidden = true;
-  $("player").classList.remove("open"); document.body.classList.remove("playing-on"); setBig(false); markPlaying();
+  openBig(false);
+  $("pl-video").innerHTML = ""; CUR = null; $("player").hidden = true; $("pl-panel").hidden = true; $("pl-video").hidden = true;
+  document.body.classList.remove("playing-on"); markPlaying();
   clearTimeout(timerT); TIMER = 0; $("pl-timer").textContent = "Таймер"; $("pl-timer").setAttribute("aria-pressed", "false");
 }
-function setBig(on) { BIG = on; $("pl-video").classList.toggle("big", on && !phone()); $("pl-big").setAttribute("aria-pressed", on); }
-function openSheet(on) {
+
+/* ---- sizes: mini bar ⇄ large view (desktop) / listen sheet (phone) ---- */
+function placeVideo() {
+  const pv = $("pl-video");
+  if (!CUR) { pv.hidden = true; return; }
+  pv.hidden = false;
+  let target, mode = "fixed";
+  if (phone()) { if (SHEET) { mode = "sheet"; target = SHVIDEO ? $("sh-slot") : null; } else target = $("pl-slot"); }
+  else if (WATCH && WVIS) { mode = "abs"; target = $("wv-slot"); }
+  else target = $("pl-slot");
+  pv.className = "plv" + (mode === "abs" ? " abs" : mode === "sheet" ? " sheet" : "");
+  if (!target || !target.offsetWidth) { Object.assign(pv.style, { position: "fixed", left: "-9999px", top: "0px", width: "320px", height: "180px" }); return; }
+  const r = target.getBoundingClientRect(), abs = mode === "abs";
+  Object.assign(pv.style, { position: abs ? "absolute" : "fixed", left: r.left + (abs ? scrollX : 0) + "px", top: r.top + (abs ? scrollY : 0) + "px", width: r.width + "px", height: r.height + "px" });
+}
+function setWatch(on) {
+  if (WATCH === on) return;
+  WATCH = on;
+  $("watch").hidden = !on;
+  $("pl-big").setAttribute("aria-pressed", on);
+  if (on) { $("pl-panel").hidden = true; $("pl-queue").setAttribute("aria-pressed", "false"); WVIS = true; renderPanel(); scrollTo({ top: 0 }); $("wv-close").focus({ preventScroll: true }); }
+  requestAnimationFrame(placeVideo);
+}
+function setSheet(on) {
+  if (SHEET === on) return;
+  SHEET = on;
   $("player").classList.toggle("open", on);
   document.body.style.overflow = on ? "hidden" : "";
   if (on) { renderPanel(); $("sh-close").focus(); }
+  requestAnimationFrame(placeVideo);
 }
+/* The browser Back button closes the large player first. */
+function openBig(on) {
+  if (on && !CUR) return;
+  if (on) {
+    phone() ? setSheet(true) : setWatch(true);
+    if (!history.state?.big) history.pushState({ big: 1 }, "", location.href);
+  } else {
+    setWatch(false); setSheet(false);
+    if (history.state?.big) history.back();
+  }
+}
+addEventListener("popstate", e => { if (!e.state?.big) { setWatch(false); setSheet(false); } });
+new IntersectionObserver(es => { WVIS = es[0].isIntersecting; placeVideo(); }, { threshold: 0.3 }).observe($("wv-slot"));
+addEventListener("resize", () => requestAnimationFrame(placeVideo));
+$("player").addEventListener("scroll", () => { if (SHEET) placeVideo(); }, { passive: true });
+new ResizeObserver(() => placeVideo()).observe(document.body);
 
 /* iframe protocol */
 function listen(f) { try { f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"); } catch {} }
@@ -1349,7 +1546,7 @@ function updateProgress() {
   $("pl-track").setAttribute("aria-valuenow", Math.round(f * 100));
   if (Date.now() - lastSave > 5000 && f > 0.02) { lastSave = Date.now(); PROGRESS[key(CUR)] = +f.toFixed(3); const ks = Object.keys(PROGRESS); if (ks.length > 1500) delete PROGRESS[ks[0]]; store.set("progress", PROGRESS); }
 }
-window.addEventListener("message", e => {
+addEventListener("message", e => {
   let host; try { host = new URL(e.origin).hostname; } catch { return; }
   if (!/(^|\.)youtube(-nocookie)?\.com$/.test(host)) return;
   let d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch { return; }
@@ -1378,9 +1575,10 @@ function seekBy(d) {
   const t = Math.min(b - 1, Math.max(a, CURT + d));
   command("seekTo", [t, true]); CURT = t; updateProgress();
 }
+function togglePlay() { if (!CUR) return; const playing = STATE !== 2; command(playing ? "pauseVideo" : "playVideo"); STATE = playing ? 2 : 1; setPlayIcon(!playing); }
 
 /* player controls */
-$("pl-play").onclick = () => { const playing = STATE !== 2; command(playing ? "pauseVideo" : "playVideo"); STATE = playing ? 2 : 1; setPlayIcon(!playing); };
+$("pl-play").onclick = togglePlay;
 $("pl-next").onclick = next;
 $("pl-prev").onclick = prev;
 $("pl-back").onclick = () => seekBy(-15);
@@ -1395,12 +1593,17 @@ $("pl-timer").onclick = () => {
   if (TIMER) timerT = setTimeout(() => { command("pauseVideo"); STATE = 2; setPlayIcon(false); TIMER = 0; $("pl-timer").textContent = "Таймер"; $("pl-timer").setAttribute("aria-pressed", "false"); toast("Таймерът спря възпроизвеждането"); }, TIMER * 60000);
 };
 $("pl-save").onclick = () => toggleSave(CUR);
-$("pl-queue").onclick = () => { const P = $("pl-panel"); P.hidden = !P.hidden; $("pl-queue").setAttribute("aria-pressed", !P.hidden); renderPanel(); };
-$("pl-big").onclick = () => setBig(!BIG);
+$("pl-queue").onclick = () => {
+  if (WATCH) { TAB = "queue"; renderPanel(); $("wv-side").scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
+  const P = $("pl-panel"); P.hidden = !P.hidden; $("pl-queue").setAttribute("aria-pressed", !P.hidden); renderPanel();
+};
+$("pl-big").onclick = () => openBig(!(WATCH || SHEET));
+$("pl-slot").onclick = () => { if (WATCH && !WVIS) scrollTo({ top: 0, behavior: "smooth" }); else openBig(!WATCH); };
+$("wv-close").onclick = () => openBig(false);
 $("pl-close").onclick = closePlayer;
-$("pl-info").onclick = () => { if (phone()) openSheet(true); else $("pl-queue").click(); };
-$("sh-close").onclick = () => openSheet(false);
-$("sh-video").onclick = () => { SHVIDEO = !SHVIDEO; $("pl-video").classList.toggle("hide", !SHVIDEO); $("sh-video").setAttribute("aria-pressed", SHVIDEO); };
+$("pl-info").onclick = () => openBig(true);
+$("sh-close").onclick = () => openBig(false);
+$("sh-video").onclick = () => { SHVIDEO = !SHVIDEO; $("sh-slot").classList.toggle("hide", !SHVIDEO); $("sh-video").setAttribute("aria-pressed", SHVIDEO); requestAnimationFrame(placeVideo); };
 $("pl-track").onclick = e => {
   if (!CUR) return;
   const r = e.currentTarget.getBoundingClientRect(), f = (e.clientX - r.left) / r.width;
@@ -1416,92 +1619,169 @@ $("pl-track").onkeydown = e => { if (e.key === "ArrowLeft") seekBy(-15); if (e.k
 function set(patch) {
   Object.assign(S, patch);
   if ("view" in patch && patch.view !== "shows") S.show = "";
-  closeRail(); openSheet(false); load(); scrollTo({ top: 0 });
+  FOPEN = false;
+  if (WATCH || SHEET) { setWatch(false); setSheet(false); if (history.state?.big) history.replaceState(null, "", location.href); }
+  load(); scrollTo({ top: 0 });
 }
-function openRail() { $("rail")?.classList.add("open"); $("scrim").classList.add("on"); }
-function closeRail() { $("rail")?.classList.remove("open"); $("scrim").classList.remove("on"); }
-$("scrim").onclick = closeRail;
+$("scrim").onclick = () => { FOPEN = false; render(); };
 
 document.addEventListener("click", e => {
-  const t = e.target.closest("button, a");
-  if (!t) return;
+  const t = e.target.closest("button, a, input[data-continue]");
+  if (!t) {
+    if (FOPEN && !e.target.closest(".fpanel")) { FOPEN = false; render(); }
+    return;
+  }
   const d = t.dataset;
   if (d.play) {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;   // let the browser open YouTube
     e.preventDefault(); const v = ITEMS.get(d.play); if (v) playNow(v); return;
   }
+  if (d.playGroup) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const g = GROUPS.get(d.playGroup) || [];
+    enqueue((d.iv ? g.filter(p => p.format === "interview" || p.format === "panel") : g).slice(), { replace: true }); return;
+  }
+  if (d.continue !== undefined) { CONTINUE = t.checked; store.set("continue", CONTINUE); return; }
   if (d.home !== undefined) { e.preventDefault(); set({ view: "", category: "", topic: "", channel: "", format: "", q: "", len: "" }); $("q").value = ""; return; }
+  if (d.sug) { pickSugg(SUGL[+d.sug]); return; }
   if (d.enqueue) { enqueue([ITEMS.get(d.enqueue)]); return; }
+  if (d.enqueueGroup) { enqueue(GROUPS.get(d.enqueueGroup) || []); return; }
+  if (d.toggleGroup) { const g = d.toggleGroup; OPEN_GROUPS.has(g) ? OPEN_GROUPS.delete(g) : OPEN_GROUPS.add(g); const y = scrollY; render(); scrollTo(0, y); return; }
   if (d.save) { toggleSave(ITEMS.get(d.save) || SAVED.find(v => key(v) === d.save)); return; }
   if (d.watched) { setWatched(d.watched, !WATCHED.has(d.watched)); return; }
+  if (d.acts !== undefined) { t.closest(".row, .part")?.classList.toggle("acts-open"); return; }
   if (d.playList !== undefined) { enqueue(LIST.slice().reverse(), { replace: true }); return; }
   if (d.enqueueList !== undefined) { enqueue(LIST.slice().reverse()); return; }
-  if (d.playIv !== undefined) { enqueue(LIST.filter(v => v.format === "interview").reverse(), { replace: true }); return; }
+  if (d.playIv !== undefined) { enqueue(LIST.filter(v => v.format === "interview" || v.format === "panel").reverse(), { replace: true }); return; }
   if (d.playUnwatched !== undefined) { enqueue(DATA.videos.filter(v => !WATCHED.has(key(v))).reverse(), { replace: true }); return; }
   if (d.playStory) { const s = STORIES[+d.playStory]; enqueue((d.iv ? s.iv : s.items).slice().reverse(), { replace: true }); return; }
+  if (d.playBrief !== undefined) { enqueue(briefPicks(), { replace: true }); return; }
   if (d.playTopic) { enqueue(TOPICS[+d.playTopic].items.slice().reverse(), { replace: true }); return; }
   if (d.qi) { playAt(+d.qi); return; }
   if (d.qx) {
     const i = +d.qx; QUEUE.splice(i, 1);
     if (i < QI) QI--;
     else if (i === QI) { if (QUEUE[i]) playAt(i); else { QI = QUEUE.length - 1; closePlayer(); } }
-    saveQueue(); renderPanel(); refreshCounts(); return;
+    saveQueue(); renderPanel(); return;
   }
-  if (d.qclear !== undefined) { const c = QUEUE[QI]; QUEUE = c ? [c] : []; QI = c ? 0 : -1; saveQueue(); renderPanel(); refreshCounts(); return; }
+  if (d.qclear !== undefined) { const c = QUEUE[QI]; QUEUE = c ? [c] : []; QI = c ? 0 : -1; saveQueue(); renderPanel(); return; }
   if (d.tab) { TAB = d.tab; renderPanel(); return; }
   if (d.part) { playPart(+d.part); return; }
-  if (d.openQueue !== undefined) {
-    closeRail();
-    if (!CUR && QUEUE.length) playAt(Math.max(0, QI));
-    if (phone()) { TAB = "queue"; openSheet(true); } else { $("pl-panel").hidden = false; TAB = "queue"; renderPanel(); $("pl-queue").setAttribute("aria-pressed", "true"); }
-    return;
-  }
-  if (d.openRail !== undefined) { openRail(); return; }
-  if (d.closeRail !== undefined) { closeRail(); return; }
+  if (d.toggleFilters !== undefined) { FOPEN = !FOPEN; render(); return; }
+  if (d.unhide !== undefined) { HIDE_WATCHED = false; store.set("hideWatched", false); render(); return; }
   if (d.retry !== undefined) { load(); return; }
   if (d.follow) { toggleSet(FOLLOW, d.follow, "follow", "Следиш темата", "Вече не следиш темата"); return; }
   if (d.favShow) { toggleSet(FAV_SHOWS, d.favShow, "favShows", "Добавено в любими", "Махнато от любими"); return; }
-  if (d.sort) { SHOW_SORT = d.sort; render(); return; }
-  if (d.showMore !== undefined) { SHOW_MORE = true; $("shows-list").innerHTML = showsListHTML(); return; }
   if (d.clearShow !== undefined) { set({ view: "shows", show: "" }); return; }
   if (d.go !== undefined) { set({ view: d.go, topic: "", category: "", channel: "", format: "", q: "", len: "" }); $("q").value = ""; return; }
-  if (d.clear) { set(d.clear === "all" ? { category: "", channel: "", format: "", q: "", len: "" } : { [d.clear]: "" }); if (d.clear === "q" || d.clear === "all") $("q").value = ""; return; }
-  if (d.ch !== undefined) { set({ channel: S.channel === d.ch ? "" : d.ch }); return; }   // keeps the topic or category
+  if (d.clear) {
+    if (d.clear === "all" && HIDE_WATCHED) { HIDE_WATCHED = false; store.set("hideWatched", false); }
+    set(d.clear === "all" ? { category: S.topic ? S.category : "", channel: "", format: "", q: S.topic ? S.q : "", len: "" } : { [d.clear]: "" });
+    if (d.clear === "q" || d.clear === "all") $("q").value = S.q; return;
+  }
+  if (d.ch !== undefined) { set({ channel: S.channel === d.ch ? "" : d.ch }); return; }   // keeps the topic
   if (d.cat !== undefined) { set({ category: d.cat, view: "", topic: "" }); return; }
-  if (d.topic) { set({ topic: d.topic, view: "", category: "", channel: "", q: "", format: "" }); $("q").value = ""; return; }
+  if (d.topic) { set({ topic: d.topic, view: "", category: "", channel: "", q: "", format: "", len: "" }); $("q").value = ""; return; }
   if (d.show) { set({ view: "shows", show: d.show }); return; }
-  if (d.channel) { set({ channel: S.channel === d.channel ? "" : d.channel, view: "", topic: "" }); return; }
-  if (d.format !== undefined) { set({ format: S.format === d.format ? "" : d.format }); return; }
-  if (d.len) { set({ len: S.len === d.len ? "" : d.len }); return; }
+  if (d.channel) { FOPEN = true; Object.assign(S, { channel: S.channel === d.channel ? "" : d.channel, view: "", topic: "" }); load(); return; }
+  if (d.format !== undefined) { const keep = !!t.closest(".fpanel"); S.format = S.format === d.format ? "" : d.format; FOPEN = keep; load(); return; }
+  if (d.len) { S.len = S.len === d.len ? "" : d.len; FOPEN = true; load(); return; }
   if (d.q) { $("q").value = d.q; set({ q: d.q, view: "", topic: "" }); return; }
-  if (d.v && t.closest("#span")) { set({ span: d.v }); return; }
-  if (t.id === "more") { more(); return; }
-  if (t.id === "more-topic") { shown += PAGE; render(); return; }
+});
+/* double-click a video: play it in the large view */
+document.addEventListener("dblclick", e => {
+  const t = e.target.closest("[data-play], [data-play-group]");
+  if (!t || !CUR) return;
+  e.preventDefault(); openBig(true);
 });
 
-$("span").innerHTML = Object.entries(SPAN).map(([k, [l]]) => `<button role="radio" data-v="${k}" aria-checked="${S.span === k}">${l}</button>`).join("");
-let qT; $("q").oninput = () => { clearTimeout(qT); qT = setTimeout(() => { S.q = $("q").value.trim(); if (S.q) { S.view = ""; S.topic = ""; S.show = ""; } load(); }, 280); };
+$("span").onchange = () => set({ span: $("span").value });
+let qT;
+$("q").oninput = () => {
+  SUGL = suggest($("q").value); SUGI = -1; renderSugg();
+  clearTimeout(qT); qT = setTimeout(() => { S.q = $("q").value.trim(); if (S.q) { S.view = ""; S.topic = ""; S.show = ""; } load(); }, 350);
+};
+$("q").onfocus = () => { SUGL = suggest($("q").value); renderSugg(); };
+$("q").onblur = () => setTimeout(renderSugg, 150);
+$("q").onkeydown = e => {
+  if (e.key === "ArrowDown" && SUGL.length) { e.preventDefault(); SUGI = (SUGI + 1) % SUGL.length; renderSugg(); }
+  else if (e.key === "ArrowUp" && SUGL.length) { e.preventDefault(); SUGI = (SUGI - 1 + SUGL.length) % SUGL.length; renderSugg(); }
+  else if (e.key === "Enter") {
+    e.preventDefault();
+    if (SUGI >= 0) return pickSugg(SUGL[SUGI]);
+    clearTimeout(qT); SUGL = []; renderSugg(); S.q = $("q").value.trim(); if (S.q) { S.view = ""; S.topic = ""; S.show = ""; } load(); $("q").blur();
+  } else if (e.key === "Escape") { SUGL = []; renderSugg(); $("q").blur(); document.body.classList.remove("searching"); }
+};
 $("search-btn").onclick = () => { const on = document.body.classList.toggle("searching"); $("search-btn").setAttribute("aria-expanded", on); if (on) $("q").focus(); };
+
+/* keyboard: / search · j/k move · Enter play · q queue · Space pause · f large player · Esc close */
+const typing = el => /INPUT|TEXTAREA|SELECT/.test(el.tagName) || el.isContentEditable;
+function focusables() { return [...document.querySelectorAll("#app .row:not(.grp) .ttl, #app .grp > .rin .ttl, #app .part .pa")]; }
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
-    if ($("player").classList.contains("open")) openSheet(false);
-    else if ($("rail")?.classList.contains("open")) closeRail();
+    if (FOPEN) { FOPEN = false; render(); }
+    else if (SHEET || WATCH) openBig(false);
     else if (!$("pl-panel").hidden) { $("pl-panel").hidden = true; $("pl-queue").setAttribute("aria-pressed", "false"); }
-    else if (BIG) setBig(false);
+    return;
   }
-  if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
-    e.preventDefault(); document.body.classList.add("searching"); $("q").focus();
+  if (typing(document.activeElement) || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (e.key === "/") { e.preventDefault(); document.body.classList.add("searching"); $("q").focus(); return; }
+  if (k === "j" || k === "k") {
+    const l = focusables(); if (!l.length) return;
+    const i = l.indexOf(document.activeElement);
+    const n = l[Math.max(0, Math.min(l.length - 1, i < 0 ? 0 : i + (k === "j" ? 1 : -1)))];
+    n.focus({ preventScroll: true }); n.scrollIntoView({ block: "nearest" }); e.preventDefault(); return;
   }
+  if (k === "q") {
+    const el = document.activeElement.closest?.("[data-k], [data-g]"); if (!el) return;
+    if (el.dataset.g && !el.dataset.k) enqueue(GROUPS.get(el.dataset.g) || []); else enqueue([ITEMS.get(el.dataset.k)]);
+    return;
+  }
+  if (k === "f" && CUR) { e.preventDefault(); openBig(!(WATCH || SHEET)); return; }
+  if (e.key === " " && CUR && !/BUTTON|A/.test(document.activeElement.tagName)) { e.preventDefault(); togglePlay(); }
 });
-window.addEventListener("hashchange", () => { readHash(); $("q").value = S.q; load(); });
-matchMedia("(max-width: 760px)").addEventListener("change", () => { setBig(BIG); if (!phone()) openSheet(false); });
+
+/* swipe a row on a touch screen: left = add to queue, right = watched */
+let sw = null;
+document.addEventListener("touchstart", e => {
+  const el = e.target.closest(".row:not(.grp) > .rin, .part > .rin"); if (!el) return;
+  const t = e.touches[0]; sw = { el, x: t.clientX, y: t.clientY, dx: 0, lock: null };
+}, { passive: true });
+document.addEventListener("touchmove", e => {
+  if (!sw) return;
+  const t = e.touches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y;
+  if (sw.lock === null && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) sw.lock = Math.abs(dx) > Math.abs(dy) * 1.4;
+  if (!sw.lock) return;
+  sw.dx = Math.max(-130, Math.min(130, dx));
+  sw.el.style.transition = "none"; sw.el.style.transform = `translateX(${sw.dx}px)`;
+  if (Math.abs(sw.dx) > 24) sw.el.parentElement.dataset.sw = sw.dx < 0 ? "q" : "w"; else delete sw.el.parentElement.dataset.sw;
+}, { passive: true });
+document.addEventListener("touchend", () => {
+  if (!sw) return;
+  const { el, dx } = sw; sw = null;
+  el.style.transition = ""; el.style.transform = "";
+  setTimeout(() => delete el.parentElement.dataset.sw, 180);
+  const k = el.parentElement.dataset.k; if (!k) return;
+  if (dx < -80) enqueue([ITEMS.get(k)]);
+  else if (dx > 80) { const on = !WATCHED.has(k); setWatched(k, on); toast(on ? "Отбелязано като изгледано" : "Махнато от изгледаните"); }
+});
+
+addEventListener("hashchange", () => { readHash(); $("q").value = S.q; load(); });
+matchMedia("(max-width: 760px)").addEventListener("change", () => {
+  if (WATCH && phone()) { setWatch(false); setSheet(true); }
+  else if (SHEET && !phone()) { setSheet(false); setWatch(true); }
+  render(); requestAnimationFrame(placeVideo);
+});
 
 async function init() {
   syncThemeBtn();
   try { META = await (await fetch("/api/meta")).json(); }
-  catch { $("app").innerHTML = `<div class="layout" style="display:block">${emptyBox("Сървърът не отговаря", "Провери дали <code>news-app serve</code> работи.")}</div>`; return; }
+  catch { $("app").innerHTML = `<div class="page">${emptyBox("Сървърът не отговаря", "Провери дали <code>news-app serve</code> работи.")}</div>`; return; }
+  if (history.state?.big) history.replaceState(null, "", location.href);
   readHash(); $("q").value = S.q; render(); load();
-  setInterval(() => { if (!document.hidden) load({ quiet: true }); }, 60_000);
+  setInterval(() => { if (!document.hidden && !FOPEN) load({ quiet: true }); }, 60_000);
 }
 init();
 </script>

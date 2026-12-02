@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Header, HTTPException
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse
 
 from . import classifier, db, fetcher, segmenter
@@ -51,6 +52,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Bulgarian news sorter", lifespan=lifespan)
+# The month list is ~4 MB of JSON; compressed it is a small fraction of that.
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 
 
 @app.get("/")
