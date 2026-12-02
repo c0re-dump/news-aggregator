@@ -1,0 +1,64 @@
+{
+ "duration": [
+  {
+   "in": "PT1H2M3S",
+   "out": 3723
+  },
+  {
+   "in": "PT45S",
+   "out": 45
+  },
+  {
+   "in": "P1DT2H",
+   "out": 93600
+  },
+  {
+   "in": "P0D",
+   "out": 0
+  },
+  {
+   "in": "P",
+   "out": 0
+  },
+  {
+   "in": "PT",
+   "out": 0
+  },
+  {
+   "in": "",
+   "out": null
+  },
+  {
+   "in": "P1W",
+   "out": null
+  },
+  {
+   "in": "PT1.5S",
+   "out": null
+  },
+  {
+   "in": "P1M",
+   "out": 60
+  },
+  {
+   "in": "PT10M",
+   "out": 600
+  },
+  {
+   "in": "PT2H31M5S",
+   "out": 9065
+  },
+  {
+   "in": "PT36H",
+   "out": 129600
+  },
+  {
+   "in": "1H",
+   "out": null
+  },
+  {
+   "in": "pt1h",
+   "out": null
+  }
+ ]
+}

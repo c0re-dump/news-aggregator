@@ -48,3 +48,29 @@ Make a token with `python3 -c "import secrets; print(secrets.token_urlsafe(32))"
 
 Put keys in a `.env` file in the project folder (one `KEY=value` per line). The file is in `.gitignore`.
 Channels are in `channels.toml`. Data is in `data/news.db` (SQLite).
+
+## Go version (in progress)
+
+The backend is being rewritten in Go, one step at a time, next to the Python code.
+The plan and the decisions behind it are in [docs/go-rewrite.md](docs/go-rewrite.md).
+Until a step is finished, use the Python command for it.
+
+```bash
+go test ./...                    # tests; several compare the Go output with the Python output
+go run ./cmd/news-app check      # load .env, channels.toml and data/news.db, print a summary
+go build -o news-app ./cmd/news-app
+```
+
+Run it from the project folder: it looks for `.env`, `channels.toml` and `data/news.db`
+relative to the working directory. (The Python version always used the project folder.)
+
+| Folder | What is in it |
+|---|---|
+| `cmd/news-app` | The command line: one binary with subcommands (`check` now; `serve`, `refresh`, `segment` later) |
+| `internal/config` | Settings from environment variables and `.env`; `channels.toml`; categories, formats, show aliases |
+| `internal/db` | The SQLite schema (same as the Python one) and the date format |
+| `internal/classify` | Topic and show-name clean-up, show hints, the keyword classifier |
+| `internal/segment` | Subtitles (json3) to timed transcript |
+| `internal/youtube` | YouTube Data API helpers |
+| `internal/textutil` | Python-compatible string helpers (Unicode `\w`, `\s`, `strip`, `casefold`) |
+| `scripts/golden.py` | Writes the Python outputs the Go tests compare against |
