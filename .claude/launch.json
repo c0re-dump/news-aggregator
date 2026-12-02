@@ -4,8 +4,26 @@
     {
       "name": "news-app",
       "runtimeExecutable": "uv",
-      "runtimeArgs": ["run", "news-app", "serve", "--port", "8000"],
+      "runtimeArgs": [
+        "run",
+        "news-app",
+        "serve",
+        "--port",
+        "8000"
+      ],
       "port": 8000
+    },
+    {
+      "name": "news-app-test",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": [
+        "run",
+        "news-app",
+        "serve",
+        "--port",
+        "8001"
+      ],
+      "port": 8001
     }
   ]
 }

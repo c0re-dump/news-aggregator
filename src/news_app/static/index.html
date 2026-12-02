@@ -198,7 +198,9 @@ nav.rail { position: sticky; top: 92px; max-height: calc(100vh - 92px - var(--ba
 .related .lbl { color: var(--muted); font-size: 13px; margin-right: 4px; }
 .related .chip { padding: 6px 12px; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
-.fbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; padding: 0; }
+.fbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; padding: 0; align-items: center; }
+.fbar-lbl { color: var(--muted); font-size: 13px; margin-right: 4px; }
+.day h3 .n { color: var(--muted); font-weight: 400; }
 .day h3 { margin: 0 0 4px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 .day { margin-bottom: 24px; }
 .trow-list { list-style: none; margin: 0; padding: 0; }
@@ -504,7 +506,6 @@ body:not(.playing-on) .toast { bottom: 24px; }
       <span class="status" id="status" aria-live="polite"></span>
       <button class="btn icon only-phone" id="search-btn" aria-label="Търсене" aria-expanded="false"><svg class="i"><use href="#i-search"/></svg></button>
       <button class="btn icon" id="theme" aria-label="Тъмна тема"><svg class="i"><use href="#i-moon"/></svg></button>
-      <button class="btn" id="refresh" aria-label="Обнови"><svg class="i"><use href="#i-refresh"/></svg><span class="only-desk">Обнови</span></button>
     </div>
   </div>
 </header>
@@ -793,7 +794,8 @@ function railHTML() {
   if (counts.pending) cats.push(["pending", "Без категория", counts.pending]);
   const v = S.view, home = !v && !S.topic;
   const chCount = {};
-  if (DATA && !S.channel) for (const x of DATA.videos) chCount[x.channel_id] = (chCount[x.channel_id] || 0) + 1;
+  if (DATA?.channels && !S.topic) Object.assign(chCount, DATA.channels);
+  else if (DATA && !S.channel) for (const x of DATA.videos) chCount[x.channel_id] = (chCount[x.channel_id] || 0) + 1;
   return `
   <div class="sheet-head only-phone"><strong>Филтри</strong><button class="btn icon" data-close-rail aria-label="Затвори">${icon("x")}</button></div>
   <ul class="navlist main">
@@ -816,7 +818,7 @@ function railHTML() {
   </div></div>
   <label class="check"><input type="checkbox" id="hide-watched" ${HIDE_WATCHED ? "checked" : ""}>Скрий изгледаните</label>
   <div><h2 class="kicker">Канали</h2><ul class="navlist">
-    ${META.channels.map(c => `<li><button data-channel="${esc(c.id)}" aria-pressed="${S.channel === c.id}"><span class="l"><span>${esc(c.name)}</span></span><span class="n">${S.channel ? "" : (chCount[c.id] || "")}</span></button></li>`).join("")}
+    ${META.channels.map(c => `<li><button data-channel="${esc(c.id)}" aria-pressed="${S.channel === c.id}"><span class="l"><span>${esc(c.name)}</span></span><span class="n">${chCount[c.id] || ""}</span></button></li>`).join("")}
   </ul></div>`;
 }
 function pillsHTML() {
@@ -885,13 +887,35 @@ function mainHTML() {
   LIST = vids;
   const secs = vids.reduce((a, v) => a + (v.duration_s || 0), 0);
   const title = (S.category && catLabel(S.category)) || (S.q && `„${S.q}“`) || (S.channel && META.channels.find(c => c.id === S.channel)?.name) || fmtLabel(S.format) || LEN[S.len]?.[0];
+  const chCounts = DATA.channels || {};
   return catStrip() + pillsHTML() + `<section>
     <div class="sec-head">${S.category ? `<span class="dot" style="background:${catColor(S.category)};width:10px;height:10px"></span>` : ""}<h2>${esc(title)}</h2>
       <span class="n">${plural(vids.length, "видео", "видеа")}${secs ? " · " + total(secs) : ""}</span>
       <span style="margin-left:auto">${playAllBtn("Пусни всички").replace("big", "")}</span></div>
-    <div class="grid" id="paged">${vids.slice(0, shown).map(card).join("")}</div>
-    ${vids.length > shown ? `<div style="display:flex"><button class="btn more" id="more">${moreLbl()}</button></div>` : ""}
+    ${chanChips(chCounts)}
+    ${daysHTML(vids)}
+    ${vids.length > shown ? `<div style="display:flex;justify-content:center"><button class="btn more" id="more">${moreLbl()}</button></div>` : ""}
   </section>`;
+}
+/* Videos grouped by day (newest first), as rows with the time on the left. */
+function daysHTML(vids) {
+  const days = [];
+  for (const v of vids.slice(0, shown)) {
+    const d = new Date(v.published_at).toDateString();
+    if (!days.length || days.at(-1).d !== d) days.push({ d, iso: v.published_at, rows: [] });
+    days.at(-1).rows.push(v);
+  }
+  return days.map(d => `<section class="day"><h3 class="kicker">${esc(dayLabel(d.iso))} <span class="n">· ${plural(d.rows.length, "видео", "видеа")}</span></h3><ol class="trow-list">${d.rows.map(trow).join("")}</ol></section>`).join("");
+}
+/* Channel filter chips. `counts` = {channel_id: number} with every filter except the channel. */
+function chanChips(counts) {
+  const list = META.channels.map(c => [c, counts[c.id] || 0]).filter(([c, n]) => n || c.id === S.channel).sort((a, b) => b[1] - a[1]);
+  if (list.length < 2 && !S.channel) return "";
+  const all = Object.values(counts).reduce((a, b) => a + b, 0);
+  return `<div class="fbar chips" role="group" aria-label="Канал"><span class="fbar-lbl">Канал:</span>
+    <button class="chip" data-ch="" aria-pressed="${!S.channel}">Всички <span class="n">${all}</span></button>
+    ${list.map(([c, n]) => `<button class="chip" data-ch="${esc(c.id)}" aria-pressed="${S.channel === c.id}" title="${esc(c.name)}">${esc(shortCh(c.name))} <span class="n">${n}</span></button>`).join("")}
+  </div>`;
 }
 function overview(vids) {
   STORIES = topicStats(vids).filter(e => e.items.length >= 3 && e.ch.size >= 2).slice(0, 4);
@@ -920,8 +944,11 @@ function savedView() {
 
 /* ---- Topic page ---- */
 function topicView() {
-  const all = HIDE_WATCHED ? DATA.videos.filter(v => !WATCHED.has(key(v))) : DATA.videos;
-  const vids = visible(DATA.videos);
+  // The topic is loaded for all channels (for the coverage numbers); the channel filter works here.
+  const inCh = v => !S.channel || v.channel_id === S.channel;
+  const chCounts = {}; for (const v of visible(DATA.videos)) chCounts[v.channel_id] = (chCounts[v.channel_id] || 0) + 1;
+  const all = (HIDE_WATCHED ? DATA.videos.filter(v => !WATCHED.has(key(v))) : DATA.videos).filter(inCh);
+  const vids = visible(DATA.videos).filter(inCh);
   LIST = vids;
   const e = topicStats(DATA.videos).find(x => x.name === S.topic) || { name: S.topic, items: [], ch: new Map(), secs: 0, iv: [], cat: "other" };
   const iv = vids.filter(v => v.format === "interview");
@@ -930,14 +957,6 @@ function topicView() {
   const rel = {}; for (const v of DATA.videos) for (const t of v.topics) if (t !== S.topic) rel[t] = (rel[t] || 0) + 1;
   const relTop = Object.entries(rel).sort((a, b) => b[1] - a[1]).slice(0, 7);
   const fol = FOLLOW.has(S.topic);
-
-  // grouped by day
-  const days = [];
-  for (const v of vids.slice(0, shown)) {
-    const d = new Date(v.published_at).toDateString();
-    if (!days.length || days.at(-1).d !== d) days.push({ d, iso: v.published_at, rows: [] });
-    days.at(-1).rows.push(v);
-  }
   return `<section class="hero">
       <div><span class="kicker">Тема · ${esc(catLabel(e.cat))}</span><h1>${esc(S.topic)}</h1>
         <div class="stats"><span><strong>${e.items.length}</strong> видеа</span><span><strong>${e.ch.size}</strong> канала</span>
@@ -958,8 +977,9 @@ function topicView() {
           <button class="chip" data-format="" aria-pressed="${!S.format}">Всички <span class="n">${S.format ? "" : all.length}</span></button>
           ${Object.keys(FMT).map(k => `<button class="chip" data-format="${k}" aria-pressed="${S.format === k}" ${!S.format && !fCount[k] ? "disabled" : ""}>${FMT[k]} <span class="n">${S.format ? "" : (fCount[k] || 0)}</span></button>`).join("")}
         </div>
-        ${vids.length ? days.map(d => `<section class="day"><h3 class="kicker">${esc(dayLabel(d.iso))}</h3><ol class="trow-list">${d.rows.map(trow).join("")}</ol></section>`).join("")
-          : emptyBox("Няма видеа с този формат", `<button class="linkish" data-format="">Покажи всички</button>`)}
+        ${chanChips(chCounts)}
+        ${vids.length ? daysHTML(vids)
+          : emptyBox("Няма видеа с тези филтри", `<button class="linkish" data-clear="all">Покажи всички</button>`)}
         ${vids.length > shown ? `<div style="display:flex;justify-content:center"><button class="btn more" id="more-topic">${moreLbl()}</button></div>` : ""}
       </div>
       <aside class="side">${daysPanel(DATA.videos)}${whoPanel(DATA.videos)}${chanPanel(DATA.videos)}</aside>
@@ -1083,10 +1103,9 @@ function observeMore() {
   io.observe(b);
 }
 function more() {
-  const from = shown; shown += PAGE;
-  $("paged")?.insertAdjacentHTML("beforeend", LIST.slice(from, shown).map(card).join(""));
-  if (LIST.length > shown) $("more").textContent = moreLbl();
-  else { $("more")?.parentElement.remove(); io?.disconnect(); }
+  // The list is grouped by day, so render it again instead of appending cards.
+  shown += PAGE;
+  const y = scrollY; $("out").innerHTML = mainHTML(); scrollTo(0, y); observeMore();
 }
 
 /* ======================================================================
@@ -1131,7 +1150,6 @@ function setStatus(st) {
   $("lamp").classList.toggle("live", !!st.running);
   $("status").textContent = st.running ? "Обновява се…" : st.last_error ? "Грешка при обновяването" : st.last_refresh ? "Обновено " + ago(st.last_refresh) : "";
   $("status").title = st.last_error || "";
-  $("refresh").disabled = !!st.running;
   clearTimeout(pollT);
   if (st.running) pollT = setTimeout(() => load({ quiet: true }), 4000);
 }
@@ -1448,6 +1466,7 @@ document.addEventListener("click", e => {
   if (d.clearShow !== undefined) { set({ view: "shows", show: "" }); return; }
   if (d.go !== undefined) { set({ view: d.go, topic: "", category: "", channel: "", format: "", q: "", len: "" }); $("q").value = ""; return; }
   if (d.clear) { set(d.clear === "all" ? { category: "", channel: "", format: "", q: "", len: "" } : { [d.clear]: "" }); if (d.clear === "q" || d.clear === "all") $("q").value = ""; return; }
+  if (d.ch !== undefined) { set({ channel: S.channel === d.ch ? "" : d.ch }); return; }   // keeps the topic or category
   if (d.cat !== undefined) { set({ category: d.cat, view: "", topic: "" }); return; }
   if (d.topic) { set({ topic: d.topic, view: "", category: "", channel: "", q: "", format: "" }); $("q").value = ""; return; }
   if (d.show) { set({ view: "shows", show: d.show }); return; }
@@ -1463,11 +1482,6 @@ document.addEventListener("click", e => {
 $("span").innerHTML = Object.entries(SPAN).map(([k, [l]]) => `<button role="radio" data-v="${k}" aria-checked="${S.span === k}">${l}</button>`).join("");
 let qT; $("q").oninput = () => { clearTimeout(qT); qT = setTimeout(() => { S.q = $("q").value.trim(); if (S.q) { S.view = ""; S.topic = ""; S.show = ""; } load(); }, 280); };
 $("search-btn").onclick = () => { const on = document.body.classList.toggle("searching"); $("search-btn").setAttribute("aria-expanded", on); if (on) $("q").focus(); };
-$("refresh").onclick = async () => {
-  $("refresh").disabled = true;
-  try { await fetch("/api/refresh", { method: "POST" }); } catch {}
-  setStatus({ running: true });
-};
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
     if ($("player").classList.contains("open")) openSheet(false);

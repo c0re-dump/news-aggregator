@@ -1,14 +1,15 @@
+import hmac
 import logging
 import threading
 from collections import Counter
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Header, HTTPException
 from fastapi.responses import FileResponse
 
 from . import classifier, db, fetcher, segmenter
-from .config import CATEGORIES, FORMATS, REFRESH_MINUTES, load_channels
+from .config import ADMIN_TOKEN, CATEGORIES, FORMATS, REFRESH_MINUTES, load_channels
 
 log = logging.getLogger(__name__)
 STATIC = Path(__file__).parent / "static"
@@ -74,9 +75,14 @@ def videos(span: str = "day", category: str | None = None, channel: str | None =
            format: str | None = None, show: str | None = None):
     # Counts and topic list use every filter except the category itself,
     # so the category chips show how many videos each tab would contain.
-    base = db.query_videos(span, None, channel, topic, q)
+    every = db.query_videos(span, None, None, topic, q)
     if format:
-        base = [v for v in base if v["format"] == format]
+        every = [v for v in every if v["format"] == format]
+    # Channel counts use every filter except the channel itself,
+    # so the user can switch to another channel.
+    channels = Counter(v["channel_id"] for v in every
+                       if (not show or v["show"] == show) and (not category or v["category"] == category))
+    base = [v for v in every if not channel or v["channel_id"] == channel]
     # The show list ignores the show filter, so the user can switch to another show.
     shows = Counter(v["show"] for v in base if v["show"])
     if show:
@@ -87,6 +93,7 @@ def videos(span: str = "day", category: str | None = None, channel: str | None =
     return {
         "videos": rows,
         "counts": counts,
+        "channels": channels,
         "topics": [{"name": t, "count": n} for t, n in topics.most_common(40) if n > 1 or len(topics) < 15],
         "shows": [{"name": s, "count": n} for s, n in sorted(shows.items(), key=lambda x: (-x[1], x[0]))],
         "status": status,
@@ -99,6 +106,14 @@ def show(video_id: str):
 
 
 @app.post("/api/refresh")
-def refresh():
+def refresh(authorization: str = Header(default="")):
+    """Manual refresh for the owner only: needs `Authorization: Bearer <NEWS_APP_ADMIN_TOKEN>`.
+    The background updater already refreshes every REFRESH_MINUTES."""
+    if not ADMIN_TOKEN:
+        raise HTTPException(404, "manual refresh is turned off (set NEWS_APP_ADMIN_TOKEN)")
+    if not hmac.compare_digest(authorization.encode(), f"Bearer {ADMIN_TOKEN}".encode()):
+        raise HTTPException(401, "missing or wrong token", headers={"WWW-Authenticate": "Bearer"})
+    if status["running"]:
+        return {"started": False, "reason": "an update is already running"}
     threading.Thread(target=run_update, daemon=True).start()
     return {"started": True}

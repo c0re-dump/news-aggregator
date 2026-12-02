@@ -23,7 +23,9 @@ DB_PATH = Path(os.environ.get("NEWS_APP_DB", ROOT / "data" / "news.db"))
 
 YOUTUBE_API_KEY = os.environ.get("YOUTUBE_API_KEY") or None
 CLAUDE_MODEL = os.environ.get("NEWS_APP_MODEL", "claude-opus-5-5")
-REFRESH_MINUTES = int(os.environ.get("NEWS_APP_REFRESH_MINUTES", "30"))
+REFRESH_MINUTES = int(os.environ.get("NEWS_APP_REFRESH_MINUTES", "60"))
+# Secret for POST /api/refresh. Without it, manual refresh over HTTP is turned off.
+ADMIN_TOKEN = os.environ.get("NEWS_APP_ADMIN_TOKEN") or None
 # With the YouTube Data API key: how many days of history to load per channel,
 # and a safety cap on videos per channel.
 BACKFILL_DAYS = int(os.environ.get("NEWS_APP_BACKFILL_DAYS", "31"))

@@ -131,10 +131,18 @@ def refresh(backfill: bool = False) -> int:
     with connect_known() as known, _client() as client:
         for ch in load_channels():
             try:
-                if YOUTUBE_API_KEY and (backfill or not known.get(ch.id)):
+                seen = known.get(ch.id, set())
+                if YOUTUBE_API_KEY and (backfill or not seen):
                     videos = fetch_api(client, ch, BACKFILL_DAYS)
                 else:
                     videos = fetch_rss(client, ch)
+                    # The feed has only the newest 15 videos. When even the oldest of them is newer
+                    # than the newest stored video, the app was off for a while: fill the gap.
+                    newest = _dt(known.newest.get(ch.id, ""))
+                    if YOUTUBE_API_KEY and newest and videos and min(_dt(v["published_at"]) for v in videos) > newest:
+                        days = min(BACKFILL_DAYS, (datetime.now(timezone.utc) - newest).days + 2)
+                        log.info("%s: gap since %s, loading %d days from the API", ch.name, newest.date(), days)
+                        videos = fetch_api(client, ch, days)
                 if ch.include:
                     videos = [v for v in videos if ch.include.casefold() in v["title"].casefold()]
                 fresh = [v for v in videos if v["id"] not in known.get(ch.id, set())]
@@ -148,14 +156,29 @@ def refresh(backfill: bool = False) -> int:
     return total_new
 
 
+def _dt(iso: str) -> datetime | None:
+    try:
+        return datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+class _Known(dict):
+    """channel_id -> set of stored video ids; `.newest` = channel_id -> newest published_at."""
+    newest: dict[str, str]
+
+
 class connect_known:
     """Map of channel_id -> set of video ids already in the database."""
 
-    def __enter__(self) -> dict[str, set[str]]:
-        known: dict[str, set[str]] = {}
+    def __enter__(self) -> _Known:
+        known = _Known()
+        known.newest = {}
         with db.connect() as conn:
-            for cid, vid in conn.execute("SELECT channel_id, id FROM videos"):
+            for cid, vid, pub in conn.execute("SELECT channel_id, id, published_at FROM videos"):
                 known.setdefault(cid, set()).add(vid)
+                if pub > known.newest.get(cid, ""):
+                    known.newest[cid] = pub
         return known
 
     def __exit__(self, *exc) -> None:
