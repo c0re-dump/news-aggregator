@@ -4,16 +4,20 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
+
+	"google.golang.org/api/option"
 )
 
 func TestChannelFetch(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Header.Get("X-Goog-Api-Key") != "k" {
-			t.Errorf("missing api key header")
+		if r.URL.Query().Get("key") != "k" {
+			t.Errorf("missing api key")
 		}
-		switch r.URL.Path + "?" + r.URL.Query().Get("playlistId") + r.URL.Query().Get("id") {
+		path := strings.TrimPrefix(r.URL.Path, "/youtube/v3")
+		switch path + "?" + r.URL.Query().Get("playlistId") + strings.Join(r.URL.Query()["id"], ",") {
 		case "/playlistItems?UUabc":
 			w.Write([]byte(`{"items":[
 			 {"contentDetails":{"videoId":"new1","videoPublishedAt":"2026-12-03T10:00:00Z"}},
@@ -35,7 +39,11 @@ func TestChannelFetch(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	ch := &Channel{Client: &Client{HTTP: srv.Client(), BaseURL: srv.URL, APIKey: "k"}, ChannelID: "UCabc", Title: "Test"}
+	api, err := NewService(context.Background(), "k", option.WithEndpoint(srv.URL+"/"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ch := &Channel{API: api, ChannelID: "UCabc", Title: "Test"}
 	items, err := ch.Fetch(context.Background(), time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC))
 	if err != nil {
 		t.Fatal(err)

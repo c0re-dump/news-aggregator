@@ -26,7 +26,11 @@ func main() {
 	}
 
 	ctx := context.Background()
-	ch := &youtube.Channel{Client: youtube.NewClient(key), ChannelID: *channelID, Title: *channelID}
+	api, err := youtube.NewService(ctx, key)
+	if err != nil {
+		log.Fatal(err)
+	}
+	ch := &youtube.Channel{API: api, ChannelID: *channelID, Title: *channelID}
 	items, err := ch.Fetch(ctx, time.Now().Add(-*since))
 	if err != nil {
 		log.Fatal(err)
